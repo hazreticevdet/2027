@@ -24,6 +24,8 @@
             --kahve-buton-basili: #3E2C20;
             --sinir: #E2D5C5;
             --hata: #9E3B33;
+            --pasif-bg: #DFD3C3;
+            --pasif-yazi: #9C8570;
         }
 
         * {
@@ -211,9 +213,16 @@
             max-width: 260px;
         }
 
-        .ana-buton:active {
+        .ana-buton:active:not(:disabled) {
             transform: translateY(4px);
             box-shadow: 0 2px 0 var(--kahve-buton-basili);
+        }
+
+        .ana-buton:disabled {
+            background-color: var(--pasif-bg);
+            color: var(--pasif-yazi);
+            box-shadow: 0 4px 0 #C7B8A5;
+            cursor: not-allowed;
         }
 
         /* === SIFRE EKRANI === */
@@ -286,7 +295,7 @@
             color: var(--kahve-orta);
         }
 
-        /* === MOLA / OPUCUK EKRANI (DETAYLI & INCELEMELIK) === */
+        /* === MOLA / OPUCUK EKRANI === */
         .mola-cerceve {
             background-color: var(--kart-krem);
             border: 1px solid var(--sinir);
@@ -372,7 +381,7 @@
             padding-top: 12px;
         }
 
-        /* === ANILAR KARTLARI (HAFIF ASAGIDA, DENGELI & KIRPILMAYAN GORSEL) === */
+        /* === ANILAR KARTLARI === */
         #ekran-anilar.aktif {
             justify-content: center;
             padding-top: 44px;
@@ -502,26 +511,140 @@
             cursor: pointer;
         }
 
-        /* === FINAL EKRANI === */
-        .final-kutu {
+        /* === YENI YIL MESAJ KARTI === */
+        .not-kutu {
+            background-color: var(--kart-krem);
+            border: 1px solid var(--sinir);
+            border-radius: 28px;
+            padding: 30px 22px;
+            width: 100%;
+            margin-bottom: 24px;
+            box-shadow: 0 12px 24px rgba(74, 55, 40, 0.07);
+        }
+
+        .not-baslik {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--kahve-orta);
+            margin-bottom: 14px;
+        }
+
+        .not-metin {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--kahve-koyu);
+            line-height: 1.65;
+        }
+
+        /* === TEST YER TUTUCU EKRANI === */
+        .test-kutu {
+            background-color: var(--kart-krem);
+            border: 1px solid var(--sinir);
+            border-radius: 28px;
+            padding: 32px 22px;
+            width: 100%;
+            margin-bottom: 24px;
+            box-shadow: 0 12px 24px rgba(74, 55, 40, 0.07);
+        }
+
+        .test-kutu h2 {
+            font-size: 1.45rem;
+            color: var(--kahve-koyu);
+            margin-bottom: 10px;
+        }
+
+        .test-kutu p {
+            font-size: 0.92rem;
+            color: var(--kahve-orta);
+            line-height: 1.55;
+        }
+
+        /* === 2027 GERI SAYIM & DILEK EKRANI === */
+        .sayim-kutu {
+            background-color: var(--kart-krem);
+            border: 1px solid var(--sinir);
+            border-radius: 28px;
+            padding: 28px 18px;
+            width: 100%;
+            margin-bottom: 20px;
+            box-shadow: 0 12px 24px rgba(74, 55, 40, 0.08);
+        }
+
+        .sayim-baslik {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--kahve-orta);
+            margin-bottom: 18px;
+        }
+
+        .sayim-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .sayim-birim {
+            background-color: var(--bg-vanilya);
+            border: 1px solid var(--sinir);
+            border-radius: 16px;
+            padding: 12px 6px;
+        }
+
+        .sayim-sayi {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--kahve-koyu);
+            line-height: 1.2;
+        }
+
+        .sayim-etiket {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--kahve-orta);
+            margin-top: 4px;
+        }
+
+        .sayim-durum {
+            font-size: 0.82rem;
+            color: var(--kahve-orta);
+            line-height: 1.45;
+        }
+
+        .dilek-kutu {
+            display: none;
             background-color: var(--kart-krem);
             border: 1px solid var(--sinir);
             border-radius: 24px;
-            padding: 34px 22px;
+            padding: 26px 20px;
             width: 100%;
-            margin-bottom: 22px;
+            margin-top: 18px;
+            box-shadow: 0 12px 24px rgba(74, 55, 40, 0.08);
         }
 
-        .final-kutu h2 {
-            font-size: 1.55rem;
-            color: var(--kahve-koyu);
-            margin-bottom: 12px;
+        .dilek-kutu.acik {
+            display: block;
+            animation: yumusakGecis 0.45s ease forwards;
         }
 
-        .final-kutu p {
-            font-size: 0.95rem;
+        .dilek-etiket {
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
             color: var(--kahve-orta);
-            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .dilek-metin {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--kahve-koyu);
+            line-height: 1.55;
         }
 
         .ikincil-buton {
@@ -533,7 +656,7 @@
             font-size: 0.86rem;
             font-weight: 600;
             cursor: pointer;
-            margin-top: 10px;
+            margin-top: 18px;
         }
     </style>
 </head>
@@ -566,7 +689,7 @@
         <div class="intro-metin">İBRAHİM CEVDET BOZKURT GURURLA SUNAR</div>
     </section>
 
-    <!-- ANA MENU (ANA EKRANDAKI IKONDAN GIRILINCE INTRO'DAN SONRA BURASI ACILIR) -->
+    <!-- ANA MENU -->
     <main class="ekran" id="ekran-giris">
         <span class="minik-etiket">Melike Ebrar</span>
         <h1 class="ana-baslik">2027'ye Hoş Geldin</h1>
@@ -651,20 +774,68 @@
         <button type="button" class="kapat-buton" onclick="buyukGorselKapat()">Kapat</button>
     </div>
 
-    <!-- FINAL EKRANI -->
-    <section class="ekran" id="ekran-final">
-        <div class="final-kutu">
-            <h2>İyi ki Varsın</h2>
-            <p>2027'de de her yeni günde yan yana, el ele nice güzel anılarımız olsun.</p>
+    <!-- ANILAR SONRASI YENI YIL MESAJ EKRANI -->
+    <section class="ekran" id="ekran-yeniyil-not">
+        <div class="not-kutu">
+            <div class="not-baslik">Yeni Yıla Girerken</div>
+            <p class="not-metin">Yeni yıla girerken aramızdaki kilometreleri hiç sevmiyorum ama bu yılın da en güzel yanının sen olacağını biliyorum. Bugün yan yana olamasak da aklımın ve kalbimin en sakin, en sıcak yeri yine sensin.</p>
         </div>
 
-        <button class="ana-buton" onclick="anilariBaslat()">ANILARI TEKRAR İZLE</button>
+        <button class="ana-buton" onclick="ekranDegistir('ekran-test', true)">TESTE GEÇ</button>
+    </section>
+
+    <!-- MINI TEST EKRANI (SORULAR SONRA EKLENECEK) -->
+    <section class="ekran" id="ekran-test">
+        <div class="test-kutu">
+            <h2>Mini Test</h2>
+            <p>Bu bölümün soruları ve detayları için hazırlık aşamasındayız. Hazır olunca buradan devam edeceğiz.</p>
+        </div>
+
+        <button class="ana-buton" onclick="ekranDegistir('ekran-gerisayim', true)">GERİ SAYIMA GEÇ</button>
+    </section>
+
+    <!-- EN SON: 2027 GERI SAYIM & DILEK EKRANI -->
+    <section class="ekran" id="ekran-gerisayim">
+        <div class="sayim-kutu">
+            <div class="sayim-baslik">2027'ye Geri Sayım</div>
+
+            <div class="sayim-grid">
+                <div class="sayim-birim">
+                    <div class="sayim-sayi" id="sayimGun">00</div>
+                    <div class="sayim-etiket">GÜN</div>
+                </div>
+                <div class="sayim-birim">
+                    <div class="sayim-sayi" id="sayimSaat">00</div>
+                    <div class="sayim-etiket">SAAT</div>
+                </div>
+                <div class="sayim-birim">
+                    <div class="sayim-sayi" id="sayimDakika">00</div>
+                    <div class="sayim-etiket">DAKİKA</div>
+                </div>
+                <div class="sayim-birim">
+                    <div class="sayim-sayi" id="sayimSaniye">00</div>
+                    <div class="sayim-etiket">SANİYE</div>
+                </div>
+            </div>
+
+            <div class="sayim-durum" id="sayimDurum">00:00 olduğunda dilek butonu açılacak.</div>
+        </div>
+
+        <button class="ana-buton" id="dilekGorButon" onclick="dilegiAc()" disabled>DİLEĞİ GÖR</button>
+
+        <div class="dilek-kutu" id="dilekKutu">
+            <div class="dilek-etiket">2027 Dileğim</div>
+            <div class="dilek-metin">2027den tek dileğim umarım bu yıl seninle buluşabiliriz</div>
+        </div>
+
         <button class="ikincil-buton" onclick="ekranDegistir('ekran-giris', true)">Ana Menüye Dön</button>
     </section>
 
     <script>
         const BASLANGIC_TARIHI = new Date(2025, 5, 26); // 26 Haziran 2025
-        const MOLA_SONRASI_INDEKS = 2; // 2.jpg (indeks 1) gecildikten sonra 3.jpg (indeks 2)
+        const HEDEF_2027 = new Date(2027, 0, 1, 0, 0, 0); // 1 Ocak 2027 00:00:00
+        const MOLA_SONRASI_INDEKS = 2; // 2.jpg gecildikten sonra 3.jpg
+        const TEST_MODU_DILEK_ACIK = false; // 00:00 beklemeden dilegi test etmek istersen true yap
 
         // Sirasiyla 1.jpg -> 2.jpg -> [MOLA EKRANI] -> 3.jpg -> 4.jpg -> 5.jpg
         const ANILAR = [
@@ -709,6 +880,7 @@
         let molaGosterildi = false;
         let gecisKilidi = false;
         let opucukSayisi = 0;
+        let geriSayimTamamlandi = false;
 
         function birliktelikSuresiniGuncelle() {
             const simdi = new Date();
@@ -753,6 +925,60 @@
             }
         }
 
+        function geriSayimiGuncelle() {
+            const simdi = new Date();
+            const farkMs = HEDEF_2027.getTime() - simdi.getTime();
+
+            const gunEl = document.getElementById('sayimGun');
+            const saatEl = document.getElementById('sayimSaat');
+            const dakikaEl = document.getElementById('sayimDakika');
+            const saniyeEl = document.getElementById('sayimSaniye');
+            const durumEl = document.getElementById('sayimDurum');
+            const butonEl = document.getElementById('dilekGorButon');
+
+            const ikiBasamak = (n) => String(Math.max(0, n)).padStart(2, '0');
+
+            if (farkMs <= 0) {
+                if (gunEl) gunEl.textContent = '00';
+                if (saatEl) saatEl.textContent = '00';
+                if (dakikaEl) dakikaEl.textContent = '00';
+                if (saniyeEl) saniyeEl.textContent = '00';
+
+                geriSayimTamamlandi = true;
+                if (butonEl) butonEl.disabled = false;
+                if (durumEl) durumEl.textContent = '00:00 oldu! Dileğini görebilirsin.';
+                return;
+            }
+
+            const toplamSaniye = Math.floor(farkMs / 1000);
+            const gun = Math.floor(toplamSaniye / 86400);
+            const saat = Math.floor((toplamSaniye % 86400) / 3600);
+            const dakika = Math.floor((toplamSaniye % 3600) / 60);
+            const saniye = toplamSaniye % 60;
+
+            if (gunEl) gunEl.textContent = ikiBasamak(gun);
+            if (saatEl) saatEl.textContent = ikiBasamak(saat);
+            if (dakikaEl) dakikaEl.textContent = ikiBasamak(dakika);
+            if (saniyeEl) saniyeEl.textContent = ikiBasamak(saniye);
+
+            if (TEST_MODU_DILEK_ACIK) {
+                if (butonEl) butonEl.disabled = false;
+                if (durumEl) durumEl.textContent = 'Test modu açık: Dileği Gör butonu aktif.';
+            } else {
+                geriSayimTamamlandi = false;
+                if (butonEl) butonEl.disabled = true;
+                if (durumEl) durumEl.textContent = '00:00 olmadan bu buton açılmaz.';
+            }
+        }
+
+        function dilegiAc() {
+            if (!geriSayimTamamlandi && !TEST_MODU_DILEK_ACIK) return;
+            const dilekKutu = document.getElementById('dilekKutu');
+            if (dilekKutu) {
+                dilekKutu.classList.add('acik');
+            }
+        }
+
         function aniKartiniGoster(indeks) {
             const ani = ANILAR[indeks];
             if (!ani) return;
@@ -772,7 +998,7 @@
             if (tarihEl) tarihEl.textContent = ani.tarih;
             if (notEl) notEl.textContent = ani.not;
             if (sayacEl) sayacEl.textContent = `${indeks + 1} / ${ANILAR.length}`;
-            if (ileriButon) ileriButon.textContent = indeks === ANILAR.length - 1 ? 'BİTİR' : 'SONRAKİ';
+            if (ileriButon) ileriButon.textContent = indeks === ANILAR.length - 1 ? 'DEVAM' : 'SONRAKİ';
         }
 
         function molaEkraniniSifirla() {
@@ -844,7 +1070,7 @@
                 aktifAniIndeksi += 1;
                 aniKartiniGoster(aktifAniIndeksi);
             } else {
-                ekranDegistir('ekran-final', true);
+                ekranDegistir('ekran-yeniyil-not', true);
             }
         }
 
@@ -854,6 +1080,8 @@
             const uygula = () => {
                 if (hedefEkranId === 'ekran-tarih') {
                     birliktelikSuresiniGuncelle();
+                } else if (hedefEkranId === 'ekran-gerisayim') {
+                    geriSayimiGuncelle();
                 }
 
                 const tumEkranlar = document.querySelectorAll('.ekran');
@@ -930,6 +1158,8 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             birliktelikSuresiniGuncelle();
+            geriSayimiGuncelle();
+            setInterval(geriSayimiGuncelle, 1000);
             uygulamaModunuKontrolEt();
         });
     </script>
