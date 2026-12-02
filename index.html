@@ -44,7 +44,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 18px;
             overflow-x: hidden;
             user-select: none;
         }
@@ -91,7 +91,7 @@
         .ekran {
             display: none;
             width: 100%;
-            max-width: 390px;
+            max-width: 400px;
             text-align: center;
             animation: yumusakGecis 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
@@ -561,6 +561,199 @@
             line-height: 1.55;
         }
 
+        /* === 2D HARITA YOLCULUK OYUNU (BAGIMSIZ HARITA RENKLERI) === */
+        .oyun-govde {
+            width: 100%;
+            background-color: #1B3B2B;
+            border: 2px solid #2E5A44;
+            border-radius: 26px;
+            padding: 14px;
+            box-shadow: 0 14px 28px rgba(15, 32, 24, 0.25);
+            color: #FFFFFF;
+        }
+
+        .oyun-ust-panel {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .oyun-rozet {
+            background-color: #12281E;
+            border: 1px solid #3D7358;
+            color: #E8F5E9;
+            padding: 5px 10px;
+            border-radius: 99px;
+        }
+
+        .benzin-kutusu {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #12281E;
+            border: 1px solid #3D7358;
+            padding: 5px 10px;
+            border-radius: 99px;
+            color: #FFF8E1;
+        }
+
+        .benzin-bar-dis {
+            width: 66px;
+            height: 9px;
+            background-color: #37474F;
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .benzin-bar-ic {
+            height: 100%;
+            width: 100%;
+            background-color: #4CAF50;
+            transition: width 0.2s ease, background-color 0.2s ease;
+        }
+
+        .oyun-canvas {
+            width: 100%;
+            height: 270px;
+            display: block;
+            border-radius: 18px;
+            background-color: #66BB6A;
+            border: 2px solid #81C784;
+            margin-bottom: 10px;
+        }
+
+        .oyun-olay-alani {
+            min-height: 68px;
+            background-color: #12281E;
+            border: 1px solid #3D7358;
+            border-radius: 16px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .oyun-durum-yazi {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #FFFDE7;
+            line-height: 1.35;
+        }
+
+        .selam-buton {
+            background-color: #FBC02D;
+            color: #1B2631;
+            border: none;
+            border-radius: 12px;
+            padding: 9px 16px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #C49000;
+        }
+
+        .selam-buton:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #C49000;
+        }
+
+        .op-blok {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .op-buton {
+            background-color: #E53935;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 12px;
+            padding: 9px 22px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #9A0007;
+        }
+
+        .op-buton:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #9A0007;
+        }
+
+        .op-alt-yazi {
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: #FFCDD2;
+        }
+
+        .pedal-grubu {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .pedal-buton {
+            border: none;
+            border-radius: 16px;
+            padding: 15px 12px;
+            font-size: 0.98rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            cursor: pointer;
+            touch-action: none;
+        }
+
+        .fren-buton {
+            background-color: #D32F2F;
+            color: #FFFFFF;
+            box-shadow: 0 5px 0 #8E0000;
+        }
+
+        .fren-buton:active, .fren-buton.basili {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #8E0000;
+        }
+
+        .gaz-buton {
+            background-color: #2E7D32;
+            color: #FFFFFF;
+            box-shadow: 0 5px 0 #1B5E20;
+        }
+
+        .gaz-buton:active, .gaz-buton.basili {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #1B5E20;
+        }
+
+        .oyun-gecis-buton {
+            margin-top: 12px;
+            background-color: #0277BD;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 16px;
+            padding: 14px 24px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 5px 0 #004C8C;
+        }
+
+        .oyun-gecis-buton:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #004C8C;
+        }
+
         /* === 2027 GERI SAYIM & DILEK EKRANI === */
         .sayim-kutu {
             background-color: var(--kart-krem);
@@ -784,14 +977,65 @@
         <button class="ana-buton" onclick="ekranDegistir('ekran-test', true)">TESTE GEÇ</button>
     </section>
 
-    <!-- MINI TEST EKRANI (SORULAR SONRA EKLENECEK) -->
+    <!-- MINI TEST EKRANI -->
     <section class="ekran" id="ekran-test">
         <div class="test-kutu">
             <h2>Mini Test</h2>
             <p>Bu bölümün soruları ve detayları için hazırlık aşamasındayız. Hazır olunca buradan devam edeceğiz.</p>
         </div>
 
-        <button class="ana-buton" onclick="ekranDegistir('ekran-gerisayim', true)">GERİ SAYIMA GEÇ</button>
+        <button class="ana-buton" onclick="oyunuBaslat()">OYUNA GEÇ</button>
+    </section>
+
+    <!-- TESTTEN HEMEN SONRA: 2D BATMAN - ISTANBUL YOLCULUK OYUNU -->
+    <section class="ekran" id="ekran-oyun">
+        <div class="oyun-govde">
+            <div class="oyun-ust-panel">
+                <span class="oyun-rozet" id="oyunMesafeRozet">Batman → İstanbul • %0</span>
+                <div class="benzin-kutusu">
+                    <span>⛽</span>
+                    <div class="benzin-bar-dis">
+                        <div class="benzin-bar-ic" id="benzinBarIc"></div>
+                    </div>
+                    <span id="benzinYuzde">100%</span>
+                </div>
+            </div>
+
+            <canvas id="haritaCanvas" class="oyun-canvas" width="360" height="270"></canvas>
+
+            <div class="oyun-olay-alani" id="oyunOlayAlani">
+                <div class="oyun-durum-yazi" id="oyunDurumYazi">GAZ'a basılı tut, Batman'den İstanbul'a sür!</div>
+            </div>
+
+            <div class="pedal-grubu" id="pedalGrubu">
+                <button
+                    type="button"
+                    class="pedal-buton fren-buton"
+                    id="frenButon"
+                    onpointerdown="frenBas(true)"
+                    onpointerup="frenBas(false)"
+                    onpointerleave="frenBas(false)"
+                    onpointercancel="frenBas(false)"
+                >FREN</button>
+                <button
+                    type="button"
+                    class="pedal-buton gaz-buton"
+                    id="gazButon"
+                    onpointerdown="gazBas(true)"
+                    onpointerup="gazBas(false)"
+                    onpointerleave="gazBas(false)"
+                    onpointercancel="gazBas(false)"
+                >GAZ</button>
+            </div>
+
+            <button
+                type="button"
+                class="oyun-gecis-buton"
+                id="geriSayimaGecButon"
+                style="display: none;"
+                onclick="ekranDegistir('ekran-gerisayim', true)"
+            >Geri Sayıma Geç</button>
+        </div>
     </section>
 
     <!-- EN SON: 2027 GERI SAYIM & DILEK EKRANI -->
@@ -881,6 +1125,53 @@
         let gecisKilidi = false;
         let opucukSayisi = 0;
         let geriSayimTamamlandi = false;
+
+        // === OYUN DURUMU ===
+        const SIVAS_ESIK = 0.42;     // Sivas duragi (%42)
+        const BENZIN_BITIS_ESIK = 0.70; // Sivas'tan sonra yolun %70'inde benzin biter
+
+        let oyun = {
+            aktif: false,
+            ilerleme: 0,       // 0.0 (Batman) -> 1.0 (Istanbul)
+            hiz: 0,           // mevcut hiz
+            gazBasili: false,
+            frenBasili: false,
+            benzin: 100,      // 0 - 100
+            sivasDurdu: false,
+            sivasSelamVerildi: false,
+            benzinBittiDurdu: false,
+            benzinFullendi: false,
+            istanbulBulusma: false,
+            kornaSayac: 0,
+            ziplamaZaman: 0,
+            rafId: null,
+            sonZaman: 0
+        };
+
+        function kornaCal() {
+            oyun.kornaSayac = 24;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const now = ctx.currentTime;
+
+                [390, 465].forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+                    gain.gain.setValueAtTime(0.08, now + idx * 0.14);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.13);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + idx * 0.14);
+                    osc.stop(now + idx * 0.14 + 0.14);
+                });
+            } catch (e) {
+                // Ses izni yoksa sessiz devam et
+            }
+        }
 
         function birliktelikSuresiniGuncelle() {
             const simdi = new Date();
@@ -979,189 +1270,382 @@
             }
         }
 
-        function aniKartiniGoster(indeks) {
-            const ani = ANILAR[indeks];
-            if (!ani) return;
-
-            const kartEl = document.getElementById('aniKart');
-            const fotoEl = document.getElementById('aniFoto');
-            const tarihEl = document.getElementById('aniTarih');
-            const notEl = document.getElementById('aniNot');
-            const sayacEl = document.getElementById('aniSayac');
-            const ileriButon = document.getElementById('aniIleriButon');
-
-            if (kartEl) kartEl.style.transform = `translateX(${ani.kaydirX}) rotate(${ani.egim})`;
-            if (fotoEl) {
-                fotoEl.src = ani.foto;
-                fotoEl.alt = `${ani.tarih} fotoğrafı`;
-            }
-            if (tarihEl) tarihEl.textContent = ani.tarih;
-            if (notEl) notEl.textContent = ani.not;
-            if (sayacEl) sayacEl.textContent = `${indeks + 1} / ${ANILAR.length}`;
-            if (ileriButon) ileriButon.textContent = indeks === ANILAR.length - 1 ? 'DEVAM' : 'SONRAKİ';
-        }
-
-        function molaEkraniniSifirla() {
-            opucukSayisi = 0;
-            const simge = document.getElementById('opucukSimge');
-            const durum = document.getElementById('opucukDurum');
-            if (simge) simge.classList.remove('dokunuldu');
-            if (durum) durum.textContent = 'Öpücüğüne dokunup incele';
-        }
-
-        function opucukCondur() {
-            opucukSayisi += 1;
-            const simge = document.getElementById('opucukSimge');
-            const durum = document.getElementById('opucukDurum');
-
-            if (simge) {
-                simge.classList.add('dokunuldu');
-                setTimeout(() => simge.classList.remove('dokunuldu'), 240);
+        // === OYUN FONKSIYONLARI ===
+        function oyunuSifirla() {
+            if (oyun.rafId) {
+                cancelAnimationFrame(oyun.rafId);
+                oyun.rafId = null;
             }
 
-            if (durum) {
-                if (opucukSayisi === 1) {
-                    durum.textContent = 'Öpücük kabul edildi :)';
-                } else if (opucukSayisi === 2) {
-                    durum.textContent = 'Bir tane daha aldın, tamamdır';
+            oyun.aktif = true;
+            oyun.ilerleme = 0;
+            oyun.hiz = 0;
+            oyun.gazBasili = false;
+            oyun.frenBasili = false;
+            oyun.benzin = 100;
+            oyun.sivasDurdu = false;
+            oyun.sivasSelamVerildi = false;
+            oyun.benzinBittiDurdu = false;
+            oyun.benzinFullendi = false;
+            oyun.istanbulBulusma = false;
+            oyun.kornaSayac = 0;
+            oyun.ziplamaZaman = 0;
+            oyun.sonZaman = performance.now();
+
+            const pedalGrubu = document.getElementById('pedalGrubu');
+            const gecisBtn = document.getElementById('geriSayimaGecButon');
+            if (pedalGrubu) pedalGrubu.style.display = 'grid';
+            if (gecisBtn) gecisBtn.style.display = 'none';
+
+            oyunDurumAyarla('GAZ\'a basılı tut, Batman\'den İstanbul\'a sür!');
+            oyunPanelGuncelle();
+            oyunDongusu(performance.now());
+        }
+
+        function oyunuBaslat() {
+            ekranDegistir('ekran-oyun', true);
+            setTimeout(() => {
+                oyunuSifirla();
+            }, 280);
+        }
+
+        function gazBas(durum) {
+            oyun.gazBasili = durum;
+            const btn = document.getElementById('gazButon');
+            if (btn) btn.classList.toggle('basili', durum);
+        }
+
+        function frenBas(durum) {
+            oyun.frenBasili = durum;
+            const btn = document.getElementById('frenButon');
+            if (btn) btn.classList.toggle('basili', durum);
+        }
+
+        function oyunDurumAyarla(mesaj, aksiyonHtml = '') {
+            const alan = document.getElementById('oyunOlayAlani');
+            if (!alan) return;
+            alan.innerHTML = `<div class="oyun-durum-yazi">${mesaj}</div>${aksiyonHtml}`;
+        }
+
+        function sivasSelamVer() {
+            if (oyun.sivasSelamVerildi) return;
+            oyun.sivasSelamVerildi = true;
+            kornaCal();
+            oyunDurumAyarla('Düt düüt! Sivas\'a selam verildi! Şimdi GAZ\'a basıp %70\'e doğru devam et.');
+        }
+
+        function benziniOperekFulle() {
+            oyun.benzin = 100;
+            oyun.benzinBittiDurdu = false;
+            oyun.benzinFullendi = true;
+            oyunPanelGuncelle();
+            oyunDurumAyarla('Benzin fullendi! İstanbul\'a az kaldı, GAZ\'a bas!');
+        }
+
+        function oyunPanelGuncelle() {
+            const rozet = document.getElementById('oyunMesafeRozet');
+            const barIc = document.getElementById('benzinBarIc');
+            const benzinYuzde = document.getElementById('benzinYuzde');
+
+            const yuzde = Math.min(100, Math.round(oyun.ilerleme * 100));
+            if (rozet) rozet.textContent = `Batman → İstanbul • %${yuzde}`;
+
+            const b = Math.max(0, Math.min(100, oyun.benzin));
+            if (benzinYuzde) benzinYuzde.textContent = `${Math.round(b)}%`;
+            if (barIc) {
+                barIc.style.width = `${b}%`;
+                if (b > 45) {
+                    barIc.style.backgroundColor = '#4CAF50';
+                } else if (b > 20) {
+                    barIc.style.backgroundColor = '#FFB300';
                 } else {
-                    durum.textContent = `${opucukSayisi} öpücük oldu, yetmez mi?`;
+                    barIc.style.backgroundColor = '#E53935';
                 }
             }
         }
 
-        function molaSonrasiDevam() {
-            aktifAniIndeksi = MOLA_SONRASI_INDEKS;
-            aniKartiniGoster(aktifAniIndeksi);
-            ekranDegistir('ekran-anilar', true);
+        function guzergahNoktasi(t) {
+            // 2D harita güzergahi: Batman (sol alt) -> Sivas (orta) -> Istanbul (sol ust)
+            const p0 = { x: 56, y: 224 };
+            const p1 = { x: 145, y: 175 };
+            const p2 = { x: 245, y: 122 };
+            const p3 = { x: 82, y: 54 };
+
+            const u = 1 - t;
+            const tt = t * t;
+            const uu = u * u;
+            const uuu = uu * u;
+            const ttt = tt * t;
+
+            return {
+                x: uuu * p0.x + 3 * uu * t * p1.x + 3 * u * tt * p2.x + ttt * p3.x,
+                y: uuu * p0.y + 3 * uu * t * p1.y + 3 * u * tt * p2.y + ttt * p3.y
+            };
         }
 
-        function buyukGorselAc() {
-            const ani = ANILAR[aktifAniIndeksi];
-            if (!ani) return;
-            const gorsel = document.getElementById('buyukGorsel');
-            const pencere = document.getElementById('buyukPencere');
-            if (gorsel) gorsel.src = ani.foto;
-            if (pencere) pencere.classList.add('acik');
-        }
+        function haritayiCiz() {
+            const canvas = document.getElementById('haritaCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
 
-        function buyukGorselKapat() {
-            const pencere = document.getElementById('buyukPencere');
-            if (pencere) pencere.classList.remove('acik');
-        }
+            const w = canvas.width;
+            const h = canvas.height;
 
-        function anilariBaslat() {
-            aktifAniIndeksi = 0;
-            molaGosterildi = false;
-            molaEkraniniSifirla();
-            aniKartiniGoster(aktifAniIndeksi);
-            ekranDegistir('ekran-anilar', true);
-        }
+            // 1. Yesil cimen zemin
+            ctx.fillStyle = '#558B2F';
+            ctx.fillRect(0, 0, w, h);
 
-        function sonrakiAni() {
-            if (!molaGosterildi && aktifAniIndeksi === 1) {
-                molaGosterildi = true;
-                molaEkraniniSifirla();
-                ekranDegistir('ekran-mola', true);
-                return;
+            // Cimen dokusu / hafif parseller
+            ctx.fillStyle = '#689F38';
+            ctx.beginPath();
+            ctx.ellipse(275, 210, 82, 48, -0.2, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 2. Mavi deniz / bogaz alani (kuzeybati / sol ust cevresinde)
+            ctx.fillStyle = '#1E88E5';
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(175, 0);
+            ctx.quadraticCurveTo(135, 52, 58, 86);
+            ctx.lineTo(0, 106);
+            ctx.closePath();
+            ctx.fill();
+
+            // Deniz dalga cizgileri
+            ctx.strokeStyle = '#90CAF9';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(22, 26);
+            ctx.lineTo(68, 26);
+            ctx.moveTo(35, 48);
+            ctx.lineTo(86, 48);
+            ctx.stroke();
+
+            // 3. Kahverengi daglar / tepeler
+            ctx.fillStyle = '#6D4C41';
+            ctx.beginPath();
+            ctx.moveTo(195, 270);
+            ctx.lineTo(255, 175);
+            ctx.lineTo(315, 270);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#5D4037';
+            ctx.beginPath();
+            ctx.moveTo(265, 270);
+            ctx.lineTo(322, 188);
+            ctx.lineTo(360, 248);
+            ctx.lineTo(360, 270);
+            ctx.closePath();
+            ctx.fill();
+
+            // 4. Gri guzergah yolu (dis kenarlik + asfalt)
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            ctx.beginPath();
+            for (let i = 0; i <= 60; i++) {
+                const pt = guzergahNoktasi(i / 60);
+                if (i === 0) ctx.moveTo(pt.x, pt.y);
+                else ctx.lineTo(pt.x, pt.y);
             }
+            ctx.strokeStyle = '#263238';
+            ctx.lineWidth = 16;
+            ctx.stroke();
 
-            if (aktifAniIndeksi < ANILAR.length - 1) {
-                aktifAniIndeksi += 1;
-                aniKartiniGoster(aktifAniIndeksi);
-            } else {
-                ekranDegistir('ekran-yeniyil-not', true);
+            ctx.beginPath();
+            for (let i = 0; i <= 60; i++) {
+                const pt = guzergahNoktasi(i / 60);
+                if (i === 0) ctx.moveTo(pt.x, pt.y);
+                else ctx.lineTo(pt.x, pt.y);
             }
-        }
+            ctx.strokeStyle = '#78909C';
+            ctx.lineWidth = 11;
+            ctx.stroke();
 
-        function ekranDegistir(hedefEkranId, sahneArasiKullan = false) {
-            if (gecisKilidi) return;
+            // Kesikli orta serit
+            ctx.setLineDash([7, 7]);
+            ctx.beginPath();
+            for (let i = 0; i <= 60; i++) {
+                const pt = guzergahNoktasi(i / 60);
+                if (i === 0) ctx.moveTo(pt.x, pt.y);
+                else ctx.lineTo(pt.x, pt.y);
+            }
+            ctx.strokeStyle = '#ECEFF1';
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+            ctx.setLineDash([]);
 
-            const uygula = () => {
-                if (hedefEkranId === 'ekran-tarih') {
-                    birliktelikSuresiniGuncelle();
-                } else if (hedefEkranId === 'ekran-gerisayim') {
-                    geriSayimiGuncelle();
-                }
+            // 5. Sehir isaretleri: Batman, Sivas, Istanbul
+            const batmanPt = guzergahNoktasi(0);
+            const sivasPt = guzergahNoktasi(SIVAS_ESIK);
+            const istPt = guzergahNoktasi(1);
 
-                const tumEkranlar = document.querySelectorAll('.ekran');
-                tumEkranlar.forEach(ekran => {
-                    ekran.classList.remove('aktif');
-                });
+            const sehirCiz = (pt, ad, renk) => {
+                ctx.fillStyle = renk;
+                ctx.beginPath();
+                ctx.arc(pt.x, pt.y, 6, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.lineWidth = 2;
+                ctx.stroke();
 
-                const hedef = document.getElementById(hedefEkranId) || document.getElementById('ekran-giris');
-                if (hedef) {
-                    hedef.classList.add('aktif');
-                }
+                ctx.font = 'bold 11px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillText(ad, pt.x, pt.y - 11);
             };
 
-            if (!sahneArasiKullan) {
-                uygula();
-                return;
+            sehirCiz(batmanPt, 'Batman', '#FF7043');
+            sehirCiz(sivasPt, 'Sivas', '#FDD835');
+            sehirCiz(istPt, 'İstanbul', '#E53935');
+
+            // 6. Araba veya Istanbul'da el ele ziplamali bulusma
+            if (!oyun.istanbulBulusma) {
+                const arabaPt = guzergahNoktasi(oyun.ilerleme);
+                ctx.save();
+                ctx.translate(arabaPt.x, arabaPt.y);
+
+                // Araba govdesi
+                ctx.fillStyle = '#FF5252';
+                ctx.beginPath();
+                ctx.roundRect(-12, -7, 24, 14, 4);
+                ctx.fill();
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                // Cam
+                ctx.fillStyle = '#E1F5FE';
+                ctx.fillRect(-4, -4.5, 9, 9);
+
+                // Korna balonu
+                if (oyun.kornaSayac > 0) {
+                    ctx.fillStyle = '#FFF176';
+                    ctx.beginPath();
+                    ctx.roundRect(14, -22, 46, 18, 6);
+                    ctx.fill();
+                    ctx.fillStyle = '#212121';
+                    ctx.font = 'bold 10px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('DÜÜÜT!', 37, -10);
+                }
+
+                ctx.restore();
+            } else {
+                // Istanbul bulusma sahnesi: Erkek (bonus kivircik sacli) ve Kiz el ele ziplama
+                const merkezX = istPt.x + 48;
+                const merkezY = istPt.y + 42;
+                const ziplama = Math.abs(Math.sin(oyun.ziplamaZaman * 7.5)) * 14;
+
+                // Bulusma arka plan karti
+                ctx.fillStyle = 'rgba(255, 253, 231, 0.94)';
+                ctx.beginPath();
+                ctx.roundRect(merkezX - 66, merkezY - 56, 132, 82, 14);
+                ctx.fill();
+                ctx.strokeStyle = '#4E342E';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Erkek karakter (sol - bonus kivircik sacli)
+                const ex = merkezX - 24;
+                const ey = merkezY - ziplama;
+
+                // Bonus kivircik sac toplari
+                ctx.fillStyle = '#3E2723';
+                const kivircikOffsets = [
+                    [-11, -24], [-5, -28], [0, -29], [5, -28], [11, -24],
+                    [-13, -18], [13, -18]
+                ];
+                kivircikOffsets.forEach(([ox, oy]) => {
+                    ctx.beginPath();
+                    ctx.arc(ex + ox, ey + oy, 6.5, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                // Erkek kafa & govde
+                ctx.fillStyle = '#FFCCBC';
+                ctx.beginPath();
+                ctx.arc(ex, ey - 16, 9, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.strokeStyle = '#1565C0';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(ex, ey - 7);
+                ctx.lineTo(ex, ey + 9);
+                ctx.moveTo(ex, ey - 1);
+                ctx.lineTo(ex + 24, ey - 3); // el ele tutusma kolu
+                ctx.stroke();
+
+                // Kiz karakter (sag)
+                const kx = merkezX + 24;
+                const ky = merkezY - ziplama;
+
+                // Kiz sac
+                ctx.fillStyle = '#5D4037';
+                ctx.beginPath();
+                ctx.arc(kx, ky - 16, 10.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Kiz kafa & elbise
+                ctx.fillStyle = '#FFE0B2';
+                ctx.beginPath();
+                ctx.arc(kx, ky - 16, 8.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.strokeStyle = '#D81B60';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(kx, ky - 7);
+                ctx.lineTo(kx, ky + 9);
+                ctx.moveTo(kx, ky - 1);
+                ctx.lineTo(ex + 24, ey - 3); // el ele tutusma kolu
+                ctx.stroke();
+
+                // Ufak kalp
+                ctx.fillStyle = '#E53935';
+                ctx.font = 'bold 13px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('♥', merkezX, ky - 32);
             }
-
-            const sahneArasi = document.getElementById('sahneArasi');
-            if (!sahneArasi) {
-                uygula();
-                return;
-            }
-
-            gecisKilidi = true;
-            sahneArasi.classList.add('aktif');
-
-            setTimeout(() => {
-                uygula();
-                setTimeout(() => {
-                    sahneArasi.classList.remove('aktif');
-                    gecisKilidi = false;
-                }, 220);
-            }, 260);
         }
 
-        function uygulamaModunuKontrolEt() {
-            const standaloneMod = window.navigator.standalone === true ||
-                                    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+        function oyunDongusu(simdi) {
+            if (!oyun.aktif) return;
 
-            if (standaloneMod) {
-                ekranDegistir('ekran-intro', false);
-                setTimeout(() => {
-                    const aktifIntro = document.getElementById('ekran-intro');
-                    if (aktifIntro && aktifIntro.classList.contains('aktif')) {
-                        ekranDegistir('ekran-giris', true);
+            const dt = Math.min(0.05, (simdi - oyun.sonZaman) / 1000);
+            oyun.sonZaman = simdi;
+
+            if (oyun.kornaSayac > 0) {
+                oyun.kornaSayac -= 1;
+            }
+
+            if (oyun.istanbulBulusma) {
+                oyun.ziplamaZaman += dt;
+            } else {
+                const kilitli = (oyun.sivasDurdu && !oyun.sivasSelamVerildi) || oyun.benzinBittiDurdu;
+
+                if (!kilitli) {
+                    if (oyun.gazBasili && oyun.benzin > 0) {
+                        oyun.hiz = Math.min(0.24, oyun.hiz + 0.35 * dt);
+                    } else if (oyun.frenBasili) {
+                        oyun.hiz = Math.max(0, oyun.hiz - 0.55 * dt);
+                    } else {
+                        oyun.hiz = Math.max(0, oyun.hiz - 0.18 * dt);
                     }
-                }, 2500);
-            } else {
-                ekranDegistir('ekran-kurulum', false);
-            }
-        }
+                } else {
+                    oyun.hiz = 0;
+                }
 
-        function iphoneRehberAc() {
-            const rehber = document.getElementById('iphoneRehber');
-            if (rehber) rehber.classList.add('acik');
-        }
+                if (oyun.hiz > 0) {
+                    const onceki = oyun.ilerleme;
+                    oyun.ilerleme = Math.min(1, oyun.ilerleme + oyun.hiz * dt);
 
-        function sifreKontrolEt() {
-            const input = document.getElementById('sifreGirdisi');
-            const hata = document.getElementById('sifreHata');
-            if (!input || !hata) return;
-
-            const girilen = input.value.trim().toLocaleLowerCase('tr').replace(/\s+/g, '');
-
-            if (girilen === '26haziran') {
-                hata.textContent = '';
-                input.value = '';
-                ekranDegistir('ekran-tarih', true);
-            } else {
-                hata.textContent = 'Şifre yanlış, tekrar dene.';
-            }
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            birliktelikSuresiniGuncelle();
-            geriSayimiGuncelle();
-            setInterval(geriSayimiGuncelle, 1000);
-            uygulamaModunuKontrolEt();
-        });
-    </script>
-</body>
-</html>
+                    // Benzin azalmasi (ozellikle Sivas'tan %70'e kadar bitme noktasina gelir)
+                    if (!oyun.benzinFullendi) {
+                        const tuketim = Math.min(1, oyun.ilerleme / BENZIN_BITIS_ESIK) * 100;
+                        oyun.benzin = Math.max(0, 100 - tuketim);
+                    } else {
+                        const kalanYol = Math.max(0.001, 1 - BENZIN_BITIS
