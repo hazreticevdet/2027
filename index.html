@@ -14,7 +14,6 @@
 
     <title>2027</title>
     <style>
-        /* === VANILYA & KAHVE RENK PALETI === */
         :root {
             --bg-vanilya: #FAF6F0;
             --kart-krem: #F2EAE0;
@@ -60,7 +59,7 @@
             justify-content: center;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.28s ease;
+            transition: opacity 0.25s ease;
         }
 
         .sahne-arasi.aktif {
@@ -77,14 +76,8 @@
         }
 
         @keyframes nefesNokta {
-            from {
-                opacity: 0.35;
-                transform: scale(0.85);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1.2);
-            }
+            from { opacity: 0.35; transform: scale(0.85); }
+            to { opacity: 1; transform: scale(1.2); }
         }
 
         /* === EKRAN GECISLERI === */
@@ -93,7 +86,7 @@
             width: 100%;
             max-width: 400px;
             text-align: center;
-            animation: yumusakGecis 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: yumusakGecis 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         .ekran.aktif {
@@ -104,17 +97,10 @@
         }
 
         @keyframes yumusakGecis {
-            from {
-                opacity: 0;
-                transform: translateY(14px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        /* === ACILIS INTRO EKRANI === */
         .intro-metin {
             font-size: 1.05rem;
             font-weight: 700;
@@ -124,28 +110,28 @@
             padding: 18px 12px;
         }
 
-        /* === IPHONE KURULUM EKRANI === */
-        .kurulum-kart {
+        .kurulum-kart, .sifre-kutu, .tarih-kutu, .not-kutu, .test-kutu, .sayim-kutu, .dilek-kutu {
             background-color: var(--kart-krem);
             border: 1px solid var(--sinir);
-            border-radius: 24px;
-            padding: 32px 22px;
+            border-radius: 26px;
+            padding: 30px 22px;
             width: 100%;
+            box-shadow: 0 12px 24px rgba(74, 55, 40, 0.07);
         }
 
-        .kurulum-baslik {
+        .kurulum-baslik, .sifre-baslik {
             font-size: 1.4rem;
             font-weight: 700;
             color: var(--kahve-koyu);
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             line-height: 1.3;
         }
 
-        .kurulum-aciklama {
-            font-size: 0.92rem;
+        .kurulum-aciklama, .sifre-aciklama {
+            font-size: 0.9rem;
             color: var(--kahve-orta);
             line-height: 1.55;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
         }
 
         .iphone-rehber {
@@ -166,7 +152,6 @@
             animation: yumusakGecis 0.3s ease;
         }
 
-        /* === ANA MENU === */
         .minik-etiket {
             font-size: 0.78rem;
             font-weight: 600;
@@ -196,7 +181,6 @@
             line-height: 1.5;
         }
 
-        /* === SADE 2D BUTON === */
         .ana-buton {
             background-color: var(--kahve-buton);
             color: var(--bg-vanilya);
@@ -225,28 +209,6 @@
             cursor: not-allowed;
         }
 
-        /* === SIFRE EKRANI === */
-        .sifre-kutu {
-            background-color: var(--kart-krem);
-            border: 1px solid var(--sinir);
-            border-radius: 24px;
-            padding: 32px 22px;
-            width: 100%;
-        }
-
-        .sifre-baslik {
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: var(--kahve-koyu);
-            margin-bottom: 8px;
-        }
-
-        .sifre-aciklama {
-            font-size: 0.9rem;
-            color: var(--kahve-orta);
-            margin-bottom: 22px;
-        }
-
         .sifre-input {
             width: 100%;
             max-width: 260px;
@@ -272,14 +234,8 @@
             margin-bottom: 14px;
         }
 
-        /* === BIRLIKTELIK TARIH EKRANI === */
-        .tarih-kutu {
-            background-color: var(--kart-krem);
-            border: 1px solid var(--sinir);
-            border-radius: 24px;
-            padding: 38px 22px;
-            width: 100%;
-            margin-bottom: 28px;
+        .tarih-kutu, .not-kutu, .test-kutu, .sayim-kutu {
+            margin-bottom: 24px;
         }
 
         .tarih-ana-metin {
@@ -304,21 +260,23 @@
             width: 100%;
             margin-bottom: 22px;
             box-shadow: 0 12px 24px rgba(74, 55, 40, 0.08);
-            position: relative;
         }
 
-        .mola-ust-rozet {
+        .mola-ust-rozet, .not-baslik, .sayim-baslik, .dilek-etiket {
             display: inline-block;
             font-size: 0.72rem;
             font-weight: 700;
             letter-spacing: 1.6px;
             text-transform: uppercase;
             color: var(--kahve-orta);
+            margin-bottom: 14px;
+        }
+
+        .mola-ust-rozet {
             background-color: var(--bg-vanilya);
             border: 1px solid var(--sinir);
             padding: 5px 12px;
             border-radius: 99px;
-            margin-bottom: 16px;
         }
 
         .mola-metin {
@@ -327,7 +285,6 @@
             color: var(--kahve-koyu);
             line-height: 1.42;
             margin-bottom: 18px;
-            padding: 0 4px;
         }
 
         .opucuk-alan {
@@ -337,11 +294,6 @@
             padding: 18px 14px;
             margin-bottom: 14px;
             cursor: pointer;
-            transition: transform 0.16s ease, border-color 0.2s ease;
-        }
-
-        .opucuk-alan:active {
-            transform: scale(0.98);
         }
 
         .opucuk-simge {
@@ -358,12 +310,8 @@
         }
 
         @keyframes opucukSalinim {
-            0%, 100% {
-                transform: rotate(-4deg) scale(1);
-            }
-            50% {
-                transform: rotate(4deg) scale(1.06);
-            }
+            0%, 100% { transform: rotate(-4deg) scale(1); }
+            50% { transform: rotate(4deg) scale(1.06); }
         }
 
         .opucuk-durum {
@@ -383,8 +331,7 @@
 
         /* === ANILAR KARTLARI === */
         #ekran-anilar.aktif {
-            justify-content: center;
-            padding-top: 44px;
+            padding-top: 24px;
             padding-bottom: 12px;
         }
 
@@ -418,13 +365,9 @@
             padding: 16px 14px 18px;
             width: 96%;
             cursor: pointer;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
             box-shadow: 0 12px 24px rgba(74, 55, 40, 0.08);
             transition: transform 0.28s ease;
-        }
-
-        .ani-kart:active {
-            transform: scale(0.985);
         }
 
         .ani-tarih {
@@ -451,7 +394,7 @@
         .ani-foto {
             width: 100%;
             height: auto;
-            max-height: 54vh;
+            max-height: 52vh;
             object-fit: contain;
             display: block;
             border-radius: 18px;
@@ -471,7 +414,6 @@
             margin-bottom: 12px;
         }
 
-        /* === YAKIN INCELEME PENCERESI === */
         .buyuk-pencere {
             display: none;
             position: fixed;
@@ -485,15 +427,11 @@
             gap: 14px;
         }
 
-        .buyuk-pencere.acik {
-            display: flex;
-        }
+        .buyuk-pencere.acik { display: flex; }
 
         .buyuk-gorsel {
             max-width: 100%;
             max-height: 78vh;
-            width: auto;
-            height: auto;
             object-fit: contain;
             border-radius: 20px;
             background-color: var(--bg-vanilya);
@@ -511,42 +449,11 @@
             cursor: pointer;
         }
 
-        /* === YENI YIL MESAJ KARTI === */
-        .not-kutu {
-            background-color: var(--kart-krem);
-            border: 1px solid var(--sinir);
-            border-radius: 28px;
-            padding: 30px 22px;
-            width: 100%;
-            margin-bottom: 24px;
-            box-shadow: 0 12px 24px rgba(74, 55, 40, 0.07);
-        }
-
-        .not-baslik {
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 1.8px;
-            text-transform: uppercase;
-            color: var(--kahve-orta);
-            margin-bottom: 14px;
-        }
-
         .not-metin {
             font-size: 1.05rem;
             font-weight: 500;
             color: var(--kahve-koyu);
             line-height: 1.65;
-        }
-
-        /* === TEST YER TUTUCU EKRANI === */
-        .test-kutu {
-            background-color: var(--kart-krem);
-            border: 1px solid var(--sinir);
-            border-radius: 28px;
-            padding: 32px 22px;
-            width: 100%;
-            margin-bottom: 24px;
-            box-shadow: 0 12px 24px rgba(74, 55, 40, 0.07);
         }
 
         .test-kutu h2 {
@@ -561,7 +468,7 @@
             line-height: 1.55;
         }
 
-        /* === 2D HARITA YOLCULUK OYUNU (BAGIMSIZ HARITA RENKLERI) === */
+        /* === 2D HARITA YOLCULUK OYUNU === */
         .oyun-govde {
             width: 100%;
             background-color: #1B3B2B;
@@ -582,1070 +489,6 @@
             font-weight: 700;
         }
 
-        .oyun-rozet {
+        .oyun-rozet, .benzin-kutusu {
             background-color: #12281E;
-            border: 1px solid #3D7358;
-            color: #E8F5E9;
-            padding: 5px 10px;
-            border-radius: 99px;
-        }
-
-        .benzin-kutusu {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            background-color: #12281E;
-            border: 1px solid #3D7358;
-            padding: 5px 10px;
-            border-radius: 99px;
-            color: #FFF8E1;
-        }
-
-        .benzin-bar-dis {
-            width: 66px;
-            height: 9px;
-            background-color: #37474F;
-            border-radius: 99px;
-            overflow: hidden;
-        }
-
-        .benzin-bar-ic {
-            height: 100%;
-            width: 100%;
-            background-color: #4CAF50;
-            transition: width 0.2s ease, background-color 0.2s ease;
-        }
-
-        .oyun-canvas {
-            width: 100%;
-            height: 270px;
-            display: block;
-            border-radius: 18px;
-            background-color: #66BB6A;
-            border: 2px solid #81C784;
-            margin-bottom: 10px;
-        }
-
-        .oyun-olay-alani {
-            min-height: 68px;
-            background-color: #12281E;
-            border: 1px solid #3D7358;
-            border-radius: 16px;
-            padding: 10px 12px;
-            margin-bottom: 12px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        .oyun-durum-yazi {
-            font-size: 0.86rem;
-            font-weight: 700;
-            color: #FFFDE7;
-            line-height: 1.35;
-        }
-
-        .selam-buton {
-            background-color: #FBC02D;
-            color: #1B2631;
-            border: none;
-            border-radius: 12px;
-            padding: 9px 16px;
-            font-size: 0.84rem;
-            font-weight: 800;
-            cursor: pointer;
-            box-shadow: 0 4px 0 #C49000;
-        }
-
-        .selam-buton:active {
-            transform: translateY(2px);
-            box-shadow: 0 2px 0 #C49000;
-        }
-
-        .op-blok {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 3px;
-        }
-
-        .op-buton {
-            background-color: #E53935;
-            color: #FFFFFF;
-            border: none;
-            border-radius: 12px;
-            padding: 9px 22px;
-            font-size: 0.88rem;
-            font-weight: 800;
-            letter-spacing: 0.6px;
-            cursor: pointer;
-            box-shadow: 0 4px 0 #9A0007;
-        }
-
-        .op-buton:active {
-            transform: translateY(2px);
-            box-shadow: 0 2px 0 #9A0007;
-        }
-
-        .op-alt-yazi {
-            font-size: 0.74rem;
-            font-weight: 700;
-            color: #FFCDD2;
-        }
-
-        .pedal-grubu {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .pedal-buton {
-            border: none;
-            border-radius: 16px;
-            padding: 15px 12px;
-            font-size: 0.98rem;
-            font-weight: 800;
-            letter-spacing: 1px;
-            cursor: pointer;
-            touch-action: none;
-        }
-
-        .fren-buton {
-            background-color: #D32F2F;
-            color: #FFFFFF;
-            box-shadow: 0 5px 0 #8E0000;
-        }
-
-        .fren-buton:active, .fren-buton.basili {
-            transform: translateY(3px);
-            box-shadow: 0 2px 0 #8E0000;
-        }
-
-        .gaz-buton {
-            background-color: #2E7D32;
-            color: #FFFFFF;
-            box-shadow: 0 5px 0 #1B5E20;
-        }
-
-        .gaz-buton:active, .gaz-buton.basili {
-            transform: translateY(3px);
-            box-shadow: 0 2px 0 #1B5E20;
-        }
-
-        .oyun-gecis-buton {
-            margin-top: 12px;
-            background-color: #0277BD;
-            color: #FFFFFF;
-            border: none;
-            border-radius: 16px;
-            padding: 14px 24px;
-            font-size: 0.95rem;
-            font-weight: 800;
-            letter-spacing: 0.6px;
-            cursor: pointer;
-            width: 100%;
-            box-shadow: 0 5px 0 #004C8C;
-        }
-
-        .oyun-gecis-buton:active {
-            transform: translateY(3px);
-            box-shadow: 0 2px 0 #004C8C;
-        }
-
-        /* === 2027 GERI SAYIM & DILEK EKRANI === */
-        .sayim-kutu {
-            background-color: var(--kart-krem);
-            border: 1px solid var(--sinir);
-            border-radius: 28px;
-            padding: 28px 18px;
-            width: 100%;
-            margin-bottom: 20px;
-            box-shadow: 0 12px 24px rgba(74, 55, 40, 0.08);
-        }
-
-        .sayim-baslik {
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 1.8px;
-            text-transform: uppercase;
-            color: var(--kahve-orta);
-            margin-bottom: 18px;
-        }
-
-        .sayim-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            margin-bottom: 16px;
-        }
-
-        .sayim-birim {
-            background-color: var(--bg-vanilya);
-            border: 1px solid var(--sinir);
-            border-radius: 16px;
-            padding: 12px 6px;
-        }
-
-        .sayim-sayi {
-            font-size: 1.35rem;
-            font-weight: 800;
-            color: var(--kahve-koyu);
-            line-height: 1.2;
-        }
-
-        .sayim-etiket {
-            font-size: 0.7rem;
-            font-weight: 600;
-            color: var(--kahve-orta);
-            margin-top: 4px;
-        }
-
-        .sayim-durum {
-            font-size: 0.82rem;
-            color: var(--kahve-orta);
-            line-height: 1.45;
-        }
-
-        .dilek-kutu {
-            display: none;
-            background-color: var(--kart-krem);
-            border: 1px solid var(--sinir);
-            border-radius: 24px;
-            padding: 26px 20px;
-            width: 100%;
-            margin-top: 18px;
-            box-shadow: 0 12px 24px rgba(74, 55, 40, 0.08);
-        }
-
-        .dilek-kutu.acik {
-            display: block;
-            animation: yumusakGecis 0.45s ease forwards;
-        }
-
-        .dilek-etiket {
-            font-size: 0.74rem;
-            font-weight: 700;
-            letter-spacing: 1.6px;
-            text-transform: uppercase;
-            color: var(--kahve-orta);
-            margin-bottom: 10px;
-        }
-
-        .dilek-metin {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--kahve-koyu);
-            line-height: 1.55;
-        }
-
-        .ikincil-buton {
-            background: transparent;
-            border: 1px solid var(--kahve-orta);
-            color: var(--kahve-koyu);
-            padding: 11px 22px;
-            border-radius: 13px;
-            font-size: 0.86rem;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 18px;
-        }
-    </style>
-</head>
-<body>
-
-    <!-- EKRANLAR ARASI YUMUSAK SAHNE ARASI -->
-    <div class="sahne-arasi" id="sahneArasi" aria-hidden="true">
-        <div class="sahne-nokta"></div>
-    </div>
-
-    <!-- SAFARI'DEN GIRILINCE GORUNEN KURULUM EKRANI -->
-    <section class="ekran" id="ekran-kurulum">
-        <div class="kurulum-kart">
-            <h1 class="kurulum-baslik">Lütfen uygulamayı ana ekranınıza ekleyin</h1>
-            <p class="kurulum-aciklama">Sürprizi iPhone'unda tam ekran ve uygulama gibi açabilmen için önce ana ekranına eklemen gerekiyor.</p>
-
-            <button class="ana-buton" onclick="iphoneRehberAc()">Ana Ekrana Ekle</button>
-
-            <div class="iphone-rehber" id="iphoneRehber">
-                <strong>iPhone'da nasıl eklenir?</strong><br>
-                1. Safari'nin altındaki <strong>Paylaş</strong> simgesine (yukarı ok çıkan kutu) dokun.<br>
-                2. Menüyü kaydırıp <strong>"Ana Ekrana Ekle"</strong> seçeneğine bas.<br>
-                3. Sağ üstten <strong>"Ekle"</strong> de; ardından ana ekrandaki <strong>2027</strong> simgesine dokunarak gir.
-            </div>
-        </div>
-    </section>
-
-    <!-- ACILIS INTRO EKRANI -->
-    <section class="ekran" id="ekran-intro">
-        <div class="intro-metin">İBRAHİM CEVDET BOZKURT GURURLA SUNAR</div>
-    </section>
-
-    <!-- ANA MENU -->
-    <main class="ekran" id="ekran-giris">
-        <span class="minik-etiket">Melike Ebrar</span>
-        <h1 class="ana-baslik">2027'ye Hoş Geldin</h1>
-        <p class="alt-aciklama">Senin için hazırladığım küçük bir yolculuk...</p>
-
-        <button class="ana-buton" onclick="ekranDegistir('ekran-sifre', true)">BAŞLA</button>
-    </main>
-
-    <!-- SIFRE EKRANI -->
-    <section class="ekran" id="ekran-sifre">
-        <div class="sifre-kutu">
-            <h2 class="sifre-baslik">Şifre</h2>
-            <p class="sifre-aciklama">Devam etmek için özel şifreyi gir.</p>
-
-            <input
-                type="text"
-                id="sifreGirdisi"
-                class="sifre-input"
-                placeholder="Şifreyi yaz..."
-                autocomplete="off"
-                autocapitalize="none"
-                onkeydown="if(event.key === 'Enter') sifreKontrolEt()"
-            >
-
-            <div class="hata-mesaji" id="sifreHata"></div>
-
-            <button class="ana-buton" onclick="sifreKontrolEt()">GİRİŞ</button>
-        </div>
-    </section>
-
-    <!-- BIRLIKTELIK SURESI EKRANI -->
-    <section class="ekran" id="ekran-tarih">
-        <div class="tarih-kutu">
-            <div class="tarih-ana-metin" id="tarihAnaMetin">Tam olarak 1 yıl 6 ay 6 gün oldu</div>
-            <div class="tarih-alt-metin" id="tarihAltMetin">26 Haziran 2025'ten bu yana</div>
-        </div>
-
-        <button class="ana-buton" onclick="anilariBaslat()">DEVAM</button>
-    </section>
-
-    <!-- ANILAR KARTLARI EKRANI -->
-    <section class="ekran" id="ekran-anilar">
-        <div class="ani-ust-bilgi">
-            <span id="aniSayac">1 / 5</span>
-            <button type="button" class="buyut-buton" onclick="event.stopPropagation(); buyukGorselAc()">Yakın Gör</button>
-        </div>
-
-        <div class="ani-kart" id="aniKart" onclick="sonrakiAni()">
-            <div class="ani-tarih" id="aniTarih">26 Haziran 2025</div>
-            <div class="ani-foto-cerceve">
-                <img id="aniFoto" class="ani-foto" src="1.jpg" alt="Anı fotoğrafı">
-            </div>
-            <div class="ani-not" id="aniNot">ilk çıkma teklifim :)</div>
-        </div>
-
-        <div class="ani-ipucu">Sıradaki fotoğrafa geçmek için karta veya butona dokun</div>
-        <button class="ana-buton" id="aniIleriButon" onclick="sonrakiAni()">SONRAKİ</button>
-    </section>
-
-    <!-- MOLA / OPUCUK EKRANI (2. FOTOĞRAFTAN SONRA) -->
-    <section class="ekran" id="ekran-mola">
-        <div class="mola-cerceve">
-            <span class="mola-ust-rozet">Küçük Bir Mola</span>
-            <h2 class="mola-metin">Buraya kadar geldiysen bi öpücüğü hakettin</h2>
-
-            <div class="opucuk-alan" onclick="opucukCondur()">
-                <div class="opucuk-simge" id="opucukSimge">💋</div>
-                <div class="opucuk-durum" id="opucukDurum">Öpücüğüne dokunup incele</div>
-            </div>
-
-            <div class="mola-detay-not">
-                Acele etme, biraz soluklan. Hazır olunca aşağıdan anılara devam edebilirsin.
-            </div>
-        </div>
-
-        <button class="ana-buton" onclick="molaSonrasiDevam()">Hadi anılara devam edelim</button>
-    </section>
-
-    <!-- YAKIN INCELEME PENCERESI -->
-    <div class="buyuk-pencere" id="buyukPencere" onclick="buyukGorselKapat()">
-        <img id="buyukGorsel" class="buyuk-gorsel" src="" alt="Büyütülmüş anı">
-        <button type="button" class="kapat-buton" onclick="buyukGorselKapat()">Kapat</button>
-    </div>
-
-    <!-- ANILAR SONRASI YENI YIL MESAJ EKRANI -->
-    <section class="ekran" id="ekran-yeniyil-not">
-        <div class="not-kutu">
-            <div class="not-baslik">Yeni Yıla Girerken</div>
-            <p class="not-metin">Yeni yıla girerken aramızdaki kilometreleri hiç sevmiyorum ama bu yılın da en güzel yanının sen olacağını biliyorum. Bugün yan yana olamasak da aklımın ve kalbimin en sakin, en sıcak yeri yine sensin.</p>
-        </div>
-
-        <button class="ana-buton" onclick="ekranDegistir('ekran-test', true)">TESTE GEÇ</button>
-    </section>
-
-    <!-- MINI TEST EKRANI -->
-    <section class="ekran" id="ekran-test">
-        <div class="test-kutu">
-            <h2>Mini Test</h2>
-            <p>Bu bölümün soruları ve detayları için hazırlık aşamasındayız. Hazır olunca buradan devam edeceğiz.</p>
-        </div>
-
-        <button class="ana-buton" onclick="oyunuBaslat()">OYUNA GEÇ</button>
-    </section>
-
-    <!-- TESTTEN HEMEN SONRA: 2D BATMAN - ISTANBUL YOLCULUK OYUNU -->
-    <section class="ekran" id="ekran-oyun">
-        <div class="oyun-govde">
-            <div class="oyun-ust-panel">
-                <span class="oyun-rozet" id="oyunMesafeRozet">Batman → İstanbul • %0</span>
-                <div class="benzin-kutusu">
-                    <span>⛽</span>
-                    <div class="benzin-bar-dis">
-                        <div class="benzin-bar-ic" id="benzinBarIc"></div>
-                    </div>
-                    <span id="benzinYuzde">100%</span>
-                </div>
-            </div>
-
-            <canvas id="haritaCanvas" class="oyun-canvas" width="360" height="270"></canvas>
-
-            <div class="oyun-olay-alani" id="oyunOlayAlani">
-                <div class="oyun-durum-yazi" id="oyunDurumYazi">GAZ'a basılı tut, Batman'den İstanbul'a sür!</div>
-            </div>
-
-            <div class="pedal-grubu" id="pedalGrubu">
-                <button
-                    type="button"
-                    class="pedal-buton fren-buton"
-                    id="frenButon"
-                    onpointerdown="frenBas(true)"
-                    onpointerup="frenBas(false)"
-                    onpointerleave="frenBas(false)"
-                    onpointercancel="frenBas(false)"
-                >FREN</button>
-                <button
-                    type="button"
-                    class="pedal-buton gaz-buton"
-                    id="gazButon"
-                    onpointerdown="gazBas(true)"
-                    onpointerup="gazBas(false)"
-                    onpointerleave="gazBas(false)"
-                    onpointercancel="gazBas(false)"
-                >GAZ</button>
-            </div>
-
-            <button
-                type="button"
-                class="oyun-gecis-buton"
-                id="geriSayimaGecButon"
-                style="display: none;"
-                onclick="ekranDegistir('ekran-gerisayim', true)"
-            >Geri Sayıma Geç</button>
-        </div>
-    </section>
-
-    <!-- EN SON: 2027 GERI SAYIM & DILEK EKRANI -->
-    <section class="ekran" id="ekran-gerisayim">
-        <div class="sayim-kutu">
-            <div class="sayim-baslik">2027'ye Geri Sayım</div>
-
-            <div class="sayim-grid">
-                <div class="sayim-birim">
-                    <div class="sayim-sayi" id="sayimGun">00</div>
-                    <div class="sayim-etiket">GÜN</div>
-                </div>
-                <div class="sayim-birim">
-                    <div class="sayim-sayi" id="sayimSaat">00</div>
-                    <div class="sayim-etiket">SAAT</div>
-                </div>
-                <div class="sayim-birim">
-                    <div class="sayim-sayi" id="sayimDakika">00</div>
-                    <div class="sayim-etiket">DAKİKA</div>
-                </div>
-                <div class="sayim-birim">
-                    <div class="sayim-sayi" id="sayimSaniye">00</div>
-                    <div class="sayim-etiket">SANİYE</div>
-                </div>
-            </div>
-
-            <div class="sayim-durum" id="sayimDurum">00:00 olduğunda dilek butonu açılacak.</div>
-        </div>
-
-        <button class="ana-buton" id="dilekGorButon" onclick="dilegiAc()" disabled>DİLEĞİ GÖR</button>
-
-        <div class="dilek-kutu" id="dilekKutu">
-            <div class="dilek-etiket">2027 Dileğim</div>
-            <div class="dilek-metin">2027den tek dileğim umarım bu yıl seninle buluşabiliriz</div>
-        </div>
-
-        <button class="ikincil-buton" onclick="ekranDegistir('ekran-giris', true)">Ana Menüye Dön</button>
-    </section>
-
-    <script>
-        const BASLANGIC_TARIHI = new Date(2025, 5, 26); // 26 Haziran 2025
-        const HEDEF_2027 = new Date(2027, 0, 1, 0, 0, 0); // 1 Ocak 2027 00:00:00
-        const MOLA_SONRASI_INDEKS = 2; // 2.jpg gecildikten sonra 3.jpg
-        const TEST_MODU_DILEK_ACIK = false; // 00:00 beklemeden dilegi test etmek istersen true yap
-
-        // Sirasiyla 1.jpg -> 2.jpg -> [MOLA EKRANI] -> 3.jpg -> 4.jpg -> 5.jpg
-        const ANILAR = [
-            {
-                foto: '1.jpg',
-                tarih: '26 Haziran 2025',
-                not: 'ilk çıkma teklifim :)',
-                egim: '-1.5deg',
-                kaydirX: '-4px'
-            },
-            {
-                foto: '2.jpg',
-                tarih: '26 Temmuz 2025',
-                not: '1. ay kutlama mesajın , hala özlüyorum',
-                egim: '1.8deg',
-                kaydirX: '5px'
-            },
-            {
-                foto: '3.jpg',
-                tarih: '5 Şubat 2026',
-                not: 'doğum günümü kutladığın mesaj , hayatımda aldığım en güzel mesajlardan biri , daha iyileride senden gelmişti zaten',
-                egim: '-1.2deg',
-                kaydirX: '3px'
-            },
-            {
-                foto: '4.jpg',
-                tarih: '14 Şubat 2026',
-                not: 'sevgililer gününde de unutmadın bizi aşkım',
-                egim: '1.4deg',
-                kaydirX: '-5px'
-            },
-            {
-                foto: '5.jpg',
-                tarih: '26 Haziran 2026',
-                not: '1. yıl mesajın ama aramız o zamanlar birazcık kavgalıydı , biz yinede iyi tarafına bakalım hayatım',
-                egim: '-1.8deg',
-                kaydirX: '4px'
-            }
-        ];
-
-        let aktifAniIndeksi = 0;
-        let molaGosterildi = false;
-        let gecisKilidi = false;
-        let opucukSayisi = 0;
-        let geriSayimTamamlandi = false;
-
-        // === OYUN DURUMU ===
-        const SIVAS_ESIK = 0.42;     // Sivas duragi (%42)
-        const BENZIN_BITIS_ESIK = 0.70; // Sivas'tan sonra yolun %70'inde benzin biter
-
-        let oyun = {
-            aktif: false,
-            ilerleme: 0,       // 0.0 (Batman) -> 1.0 (Istanbul)
-            hiz: 0,           // mevcut hiz
-            gazBasili: false,
-            frenBasili: false,
-            benzin: 100,      // 0 - 100
-            sivasDurdu: false,
-            sivasSelamVerildi: false,
-            benzinBittiDurdu: false,
-            benzinFullendi: false,
-            istanbulBulusma: false,
-            kornaSayac: 0,
-            ziplamaZaman: 0,
-            rafId: null,
-            sonZaman: 0
-        };
-
-        function kornaCal() {
-            oyun.kornaSayac = 24;
-            try {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (!AudioCtx) return;
-                const ctx = new AudioCtx();
-                const now = ctx.currentTime;
-
-                [390, 465].forEach((freq, idx) => {
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
-                    osc.type = 'sawtooth';
-                    osc.frequency.setValueAtTime(freq, now + idx * 0.14);
-                    gain.gain.setValueAtTime(0.08, now + idx * 0.14);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.13);
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.start(now + idx * 0.14);
-                    osc.stop(now + idx * 0.14 + 0.14);
-                });
-            } catch (e) {
-                // Ses izni yoksa sessiz devam et
-            }
-        }
-
-        function birliktelikSuresiniGuncelle() {
-            const simdi = new Date();
-            const bugun = new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate());
-
-            let yil = bugun.getFullYear() - BASLANGIC_TARIHI.getFullYear();
-            let ay = bugun.getMonth() - BASLANGIC_TARIHI.getMonth();
-            let gun = bugun.getDate() - BASLANGIC_TARIHI.getDate();
-
-            if (gun < 0) {
-                const oncekiAySonGun = new Date(bugun.getFullYear(), bugun.getMonth(), 0).getDate();
-                gun += oncekiAySonGun;
-                ay -= 1;
-            }
-
-            if (ay < 0) {
-                ay += 12;
-                yil -= 1;
-            }
-
-            if (yil < 0) {
-                yil = 0;
-                ay = 0;
-                gun = 0;
-            }
-
-            const toplamGun = Math.max(0, Math.floor((bugun - BASLANGIC_TARIHI) / (1000 * 60 * 60 * 24)));
-
-            const parcalar = [];
-            if (yil > 0) parcalar.push(`${yil} yıl`);
-            if (ay > 0) parcalar.push(`${ay} ay`);
-            if (gun > 0 || parcalar.length === 0) parcalar.push(`${gun} gün`);
-
-            const anaMetin = document.getElementById('tarihAnaMetin');
-            const altMetin = document.getElementById('tarihAltMetin');
-
-            if (anaMetin) {
-                anaMetin.textContent = `Tam olarak ${parcalar.join(' ')} oldu`;
-            }
-            if (altMetin) {
-                altMetin.textContent = `${toplamGun} gün • 26 Haziran 2025'ten bu yana`;
-            }
-        }
-
-        function geriSayimiGuncelle() {
-            const simdi = new Date();
-            const farkMs = HEDEF_2027.getTime() - simdi.getTime();
-
-            const gunEl = document.getElementById('sayimGun');
-            const saatEl = document.getElementById('sayimSaat');
-            const dakikaEl = document.getElementById('sayimDakika');
-            const saniyeEl = document.getElementById('sayimSaniye');
-            const durumEl = document.getElementById('sayimDurum');
-            const butonEl = document.getElementById('dilekGorButon');
-
-            const ikiBasamak = (n) => String(Math.max(0, n)).padStart(2, '0');
-
-            if (farkMs <= 0) {
-                if (gunEl) gunEl.textContent = '00';
-                if (saatEl) saatEl.textContent = '00';
-                if (dakikaEl) dakikaEl.textContent = '00';
-                if (saniyeEl) saniyeEl.textContent = '00';
-
-                geriSayimTamamlandi = true;
-                if (butonEl) butonEl.disabled = false;
-                if (durumEl) durumEl.textContent = '00:00 oldu! Dileğini görebilirsin.';
-                return;
-            }
-
-            const toplamSaniye = Math.floor(farkMs / 1000);
-            const gun = Math.floor(toplamSaniye / 86400);
-            const saat = Math.floor((toplamSaniye % 86400) / 3600);
-            const dakika = Math.floor((toplamSaniye % 3600) / 60);
-            const saniye = toplamSaniye % 60;
-
-            if (gunEl) gunEl.textContent = ikiBasamak(gun);
-            if (saatEl) saatEl.textContent = ikiBasamak(saat);
-            if (dakikaEl) dakikaEl.textContent = ikiBasamak(dakika);
-            if (saniyeEl) saniyeEl.textContent = ikiBasamak(saniye);
-
-            if (TEST_MODU_DILEK_ACIK) {
-                if (butonEl) butonEl.disabled = false;
-                if (durumEl) durumEl.textContent = 'Test modu açık: Dileği Gör butonu aktif.';
-            } else {
-                geriSayimTamamlandi = false;
-                if (butonEl) butonEl.disabled = true;
-                if (durumEl) durumEl.textContent = '00:00 olmadan bu buton açılmaz.';
-            }
-        }
-
-        function dilegiAc() {
-            if (!geriSayimTamamlandi && !TEST_MODU_DILEK_ACIK) return;
-            const dilekKutu = document.getElementById('dilekKutu');
-            if (dilekKutu) {
-                dilekKutu.classList.add('acik');
-            }
-        }
-
-        // === OYUN FONKSIYONLARI ===
-        function oyunuSifirla() {
-            if (oyun.rafId) {
-                cancelAnimationFrame(oyun.rafId);
-                oyun.rafId = null;
-            }
-
-            oyun.aktif = true;
-            oyun.ilerleme = 0;
-            oyun.hiz = 0;
-            oyun.gazBasili = false;
-            oyun.frenBasili = false;
-            oyun.benzin = 100;
-            oyun.sivasDurdu = false;
-            oyun.sivasSelamVerildi = false;
-            oyun.benzinBittiDurdu = false;
-            oyun.benzinFullendi = false;
-            oyun.istanbulBulusma = false;
-            oyun.kornaSayac = 0;
-            oyun.ziplamaZaman = 0;
-            oyun.sonZaman = performance.now();
-
-            const pedalGrubu = document.getElementById('pedalGrubu');
-            const gecisBtn = document.getElementById('geriSayimaGecButon');
-            if (pedalGrubu) pedalGrubu.style.display = 'grid';
-            if (gecisBtn) gecisBtn.style.display = 'none';
-
-            oyunDurumAyarla('GAZ\'a basılı tut, Batman\'den İstanbul\'a sür!');
-            oyunPanelGuncelle();
-            oyunDongusu(performance.now());
-        }
-
-        function oyunuBaslat() {
-            ekranDegistir('ekran-oyun', true);
-            setTimeout(() => {
-                oyunuSifirla();
-            }, 280);
-        }
-
-        function gazBas(durum) {
-            oyun.gazBasili = durum;
-            const btn = document.getElementById('gazButon');
-            if (btn) btn.classList.toggle('basili', durum);
-        }
-
-        function frenBas(durum) {
-            oyun.frenBasili = durum;
-            const btn = document.getElementById('frenButon');
-            if (btn) btn.classList.toggle('basili', durum);
-        }
-
-        function oyunDurumAyarla(mesaj, aksiyonHtml = '') {
-            const alan = document.getElementById('oyunOlayAlani');
-            if (!alan) return;
-            alan.innerHTML = `<div class="oyun-durum-yazi">${mesaj}</div>${aksiyonHtml}`;
-        }
-
-        function sivasSelamVer() {
-            if (oyun.sivasSelamVerildi) return;
-            oyun.sivasSelamVerildi = true;
-            kornaCal();
-            oyunDurumAyarla('Düt düüt! Sivas\'a selam verildi! Şimdi GAZ\'a basıp %70\'e doğru devam et.');
-        }
-
-        function benziniOperekFulle() {
-            oyun.benzin = 100;
-            oyun.benzinBittiDurdu = false;
-            oyun.benzinFullendi = true;
-            oyunPanelGuncelle();
-            oyunDurumAyarla('Benzin fullendi! İstanbul\'a az kaldı, GAZ\'a bas!');
-        }
-
-        function oyunPanelGuncelle() {
-            const rozet = document.getElementById('oyunMesafeRozet');
-            const barIc = document.getElementById('benzinBarIc');
-            const benzinYuzde = document.getElementById('benzinYuzde');
-
-            const yuzde = Math.min(100, Math.round(oyun.ilerleme * 100));
-            if (rozet) rozet.textContent = `Batman → İstanbul • %${yuzde}`;
-
-            const b = Math.max(0, Math.min(100, oyun.benzin));
-            if (benzinYuzde) benzinYuzde.textContent = `${Math.round(b)}%`;
-            if (barIc) {
-                barIc.style.width = `${b}%`;
-                if (b > 45) {
-                    barIc.style.backgroundColor = '#4CAF50';
-                } else if (b > 20) {
-                    barIc.style.backgroundColor = '#FFB300';
-                } else {
-                    barIc.style.backgroundColor = '#E53935';
-                }
-            }
-        }
-
-        function guzergahNoktasi(t) {
-            // 2D harita güzergahi: Batman (sol alt) -> Sivas (orta) -> Istanbul (sol ust)
-            const p0 = { x: 56, y: 224 };
-            const p1 = { x: 145, y: 175 };
-            const p2 = { x: 245, y: 122 };
-            const p3 = { x: 82, y: 54 };
-
-            const u = 1 - t;
-            const tt = t * t;
-            const uu = u * u;
-            const uuu = uu * u;
-            const ttt = tt * t;
-
-            return {
-                x: uuu * p0.x + 3 * uu * t * p1.x + 3 * u * tt * p2.x + ttt * p3.x,
-                y: uuu * p0.y + 3 * uu * t * p1.y + 3 * u * tt * p2.y + ttt * p3.y
-            };
-        }
-
-        function haritayiCiz() {
-            const canvas = document.getElementById('haritaCanvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            if (!ctx) return;
-
-            const w = canvas.width;
-            const h = canvas.height;
-
-            // 1. Yesil cimen zemin
-            ctx.fillStyle = '#558B2F';
-            ctx.fillRect(0, 0, w, h);
-
-            // Cimen dokusu / hafif parseller
-            ctx.fillStyle = '#689F38';
-            ctx.beginPath();
-            ctx.ellipse(275, 210, 82, 48, -0.2, 0, Math.PI * 2);
-            ctx.fill();
-
-            // 2. Mavi deniz / bogaz alani (kuzeybati / sol ust cevresinde)
-            ctx.fillStyle = '#1E88E5';
-            ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.lineTo(175, 0);
-            ctx.quadraticCurveTo(135, 52, 58, 86);
-            ctx.lineTo(0, 106);
-            ctx.closePath();
-            ctx.fill();
-
-            // Deniz dalga cizgileri
-            ctx.strokeStyle = '#90CAF9';
-            ctx.lineWidth = 1.5;
-            ctx.beginPath();
-            ctx.moveTo(22, 26);
-            ctx.lineTo(68, 26);
-            ctx.moveTo(35, 48);
-            ctx.lineTo(86, 48);
-            ctx.stroke();
-
-            // 3. Kahverengi daglar / tepeler
-            ctx.fillStyle = '#6D4C41';
-            ctx.beginPath();
-            ctx.moveTo(195, 270);
-            ctx.lineTo(255, 175);
-            ctx.lineTo(315, 270);
-            ctx.closePath();
-            ctx.fill();
-
-            ctx.fillStyle = '#5D4037';
-            ctx.beginPath();
-            ctx.moveTo(265, 270);
-            ctx.lineTo(322, 188);
-            ctx.lineTo(360, 248);
-            ctx.lineTo(360, 270);
-            ctx.closePath();
-            ctx.fill();
-
-            // 4. Gri guzergah yolu (dis kenarlik + asfalt)
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-
-            ctx.beginPath();
-            for (let i = 0; i <= 60; i++) {
-                const pt = guzergahNoktasi(i / 60);
-                if (i === 0) ctx.moveTo(pt.x, pt.y);
-                else ctx.lineTo(pt.x, pt.y);
-            }
-            ctx.strokeStyle = '#263238';
-            ctx.lineWidth = 16;
-            ctx.stroke();
-
-            ctx.beginPath();
-            for (let i = 0; i <= 60; i++) {
-                const pt = guzergahNoktasi(i / 60);
-                if (i === 0) ctx.moveTo(pt.x, pt.y);
-                else ctx.lineTo(pt.x, pt.y);
-            }
-            ctx.strokeStyle = '#78909C';
-            ctx.lineWidth = 11;
-            ctx.stroke();
-
-            // Kesikli orta serit
-            ctx.setLineDash([7, 7]);
-            ctx.beginPath();
-            for (let i = 0; i <= 60; i++) {
-                const pt = guzergahNoktasi(i / 60);
-                if (i === 0) ctx.moveTo(pt.x, pt.y);
-                else ctx.lineTo(pt.x, pt.y);
-            }
-            ctx.strokeStyle = '#ECEFF1';
-            ctx.lineWidth = 1.6;
-            ctx.stroke();
-            ctx.setLineDash([]);
-
-            // 5. Sehir isaretleri: Batman, Sivas, Istanbul
-            const batmanPt = guzergahNoktasi(0);
-            const sivasPt = guzergahNoktasi(SIVAS_ESIK);
-            const istPt = guzergahNoktasi(1);
-
-            const sehirCiz = (pt, ad, renk) => {
-                ctx.fillStyle = renk;
-                ctx.beginPath();
-                ctx.arc(pt.x, pt.y, 6, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.strokeStyle = '#FFFFFF';
-                ctx.lineWidth = 2;
-                ctx.stroke();
-
-                ctx.font = 'bold 11px sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillStyle = '#FFFFFF';
-                ctx.fillText(ad, pt.x, pt.y - 11);
-            };
-
-            sehirCiz(batmanPt, 'Batman', '#FF7043');
-            sehirCiz(sivasPt, 'Sivas', '#FDD835');
-            sehirCiz(istPt, 'İstanbul', '#E53935');
-
-            // 6. Araba veya Istanbul'da el ele ziplamali bulusma
-            if (!oyun.istanbulBulusma) {
-                const arabaPt = guzergahNoktasi(oyun.ilerleme);
-                ctx.save();
-                ctx.translate(arabaPt.x, arabaPt.y);
-
-                // Araba govdesi
-                ctx.fillStyle = '#FF5252';
-                ctx.beginPath();
-                ctx.roundRect(-12, -7, 24, 14, 4);
-                ctx.fill();
-                ctx.strokeStyle = '#FFFFFF';
-                ctx.lineWidth = 1.5;
-                ctx.stroke();
-
-                // Cam
-                ctx.fillStyle = '#E1F5FE';
-                ctx.fillRect(-4, -4.5, 9, 9);
-
-                // Korna balonu
-                if (oyun.kornaSayac > 0) {
-                    ctx.fillStyle = '#FFF176';
-                    ctx.beginPath();
-                    ctx.roundRect(14, -22, 46, 18, 6);
-                    ctx.fill();
-                    ctx.fillStyle = '#212121';
-                    ctx.font = 'bold 10px sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.fillText('DÜÜÜT!', 37, -10);
-                }
-
-                ctx.restore();
-            } else {
-                // Istanbul bulusma sahnesi: Erkek (bonus kivircik sacli) ve Kiz el ele ziplama
-                const merkezX = istPt.x + 48;
-                const merkezY = istPt.y + 42;
-                const ziplama = Math.abs(Math.sin(oyun.ziplamaZaman * 7.5)) * 14;
-
-                // Bulusma arka plan karti
-                ctx.fillStyle = 'rgba(255, 253, 231, 0.94)';
-                ctx.beginPath();
-                ctx.roundRect(merkezX - 66, merkezY - 56, 132, 82, 14);
-                ctx.fill();
-                ctx.strokeStyle = '#4E342E';
-                ctx.lineWidth = 2;
-                ctx.stroke();
-
-                // Erkek karakter (sol - bonus kivircik sacli)
-                const ex = merkezX - 24;
-                const ey = merkezY - ziplama;
-
-                // Bonus kivircik sac toplari
-                ctx.fillStyle = '#3E2723';
-                const kivircikOffsets = [
-                    [-11, -24], [-5, -28], [0, -29], [5, -28], [11, -24],
-                    [-13, -18], [13, -18]
-                ];
-                kivircikOffsets.forEach(([ox, oy]) => {
-                    ctx.beginPath();
-                    ctx.arc(ex + ox, ey + oy, 6.5, 0, Math.PI * 2);
-                    ctx.fill();
-                });
-
-                // Erkek kafa & govde
-                ctx.fillStyle = '#FFCCBC';
-                ctx.beginPath();
-                ctx.arc(ex, ey - 16, 9, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.strokeStyle = '#1565C0';
-                ctx.lineWidth = 4;
-                ctx.beginPath();
-                ctx.moveTo(ex, ey - 7);
-                ctx.lineTo(ex, ey + 9);
-                ctx.moveTo(ex, ey - 1);
-                ctx.lineTo(ex + 24, ey - 3); // el ele tutusma kolu
-                ctx.stroke();
-
-                // Kiz karakter (sag)
-                const kx = merkezX + 24;
-                const ky = merkezY - ziplama;
-
-                // Kiz sac
-                ctx.fillStyle = '#5D4037';
-                ctx.beginPath();
-                ctx.arc(kx, ky - 16, 10.5, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Kiz kafa & elbise
-                ctx.fillStyle = '#FFE0B2';
-                ctx.beginPath();
-                ctx.arc(kx, ky - 16, 8.5, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.strokeStyle = '#D81B60';
-                ctx.lineWidth = 4;
-                ctx.beginPath();
-                ctx.moveTo(kx, ky - 7);
-                ctx.lineTo(kx, ky + 9);
-                ctx.moveTo(kx, ky - 1);
-                ctx.lineTo(ex + 24, ey - 3); // el ele tutusma kolu
-                ctx.stroke();
-
-                // Ufak kalp
-                ctx.fillStyle = '#E53935';
-                ctx.font = 'bold 13px sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText('♥', merkezX, ky - 32);
-            }
-        }
-
-        function oyunDongusu(simdi) {
-            if (!oyun.aktif) return;
-
-            const dt = Math.min(0.05, (simdi - oyun.sonZaman) / 1000);
-            oyun.sonZaman = simdi;
-
-            if (oyun.kornaSayac > 0) {
-                oyun.kornaSayac -= 1;
-            }
-
-            if (oyun.istanbulBulusma) {
-                oyun.ziplamaZaman += dt;
-            } else {
-                const kilitli = (oyun.sivasDurdu && !oyun.sivasSelamVerildi) || oyun.benzinBittiDurdu;
-
-                if (!kilitli) {
-                    if (oyun.gazBasili && oyun.benzin > 0) {
-                        oyun.hiz = Math.min(0.24, oyun.hiz + 0.35 * dt);
-                    } else if (oyun.frenBasili) {
-                        oyun.hiz = Math.max(0, oyun.hiz - 0.55 * dt);
-                    } else {
-                        oyun.hiz = Math.max(0, oyun.hiz - 0.18 * dt);
-                    }
-                } else {
-                    oyun.hiz = 0;
-                }
-
-                if (oyun.hiz > 0) {
-                    const onceki = oyun.ilerleme;
-                    oyun.ilerleme = Math.min(1, oyun.ilerleme + oyun.hiz * dt);
-
-                    // Benzin azalmasi (ozellikle Sivas'tan %70'e kadar bitme noktasina gelir)
-                    if (!oyun.benzinFullendi) {
-                        const tuketim = Math.min(1, oyun.ilerleme / BENZIN_BITIS_ESIK) * 100;
-                        oyun.benzin = Math.max(0, 100 - tuketim);
-                    } else {
-                        const kalanYol = Math.max(0.001, 1 - BENZIN_BITIS
+            border: 1px solid #3D
