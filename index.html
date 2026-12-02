@@ -44,7 +44,6 @@
             justify-content: center;
             padding: 18px;
             overflow-x: hidden;
-            user-select: none;
         }
 
         .sahne-arasi {
@@ -57,7 +56,7 @@
             justify-content: center;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.25s ease;
+            transition: opacity 0.22s ease;
         }
 
         .sahne-arasi.aktif {
@@ -83,6 +82,8 @@
             width: 100%;
             max-width: 400px;
             text-align: center;
+            position: relative;
+            z-index: 5;
         }
 
         .ekran.aktif {
@@ -90,7 +91,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            animation: yumusakGecis 0.4s ease forwards;
+            animation: yumusakGecis 0.38s ease forwards;
         }
 
         @keyframes yumusakGecis {
@@ -99,12 +100,12 @@
         }
 
         .intro-metin {
-            font-size: 1.05rem;
+            font-size: 1.08rem;
             font-weight: 700;
             letter-spacing: 2.2px;
             line-height: 1.65;
             color: var(--kahve-koyu);
-            padding: 18px 12px;
+            padding: 20px 14px;
         }
 
         .kurulum-kart, .sifre-kutu, .tarih-kutu, .not-kutu, .test-kutu, .sayim-kutu, .dilek-kutu {
@@ -188,6 +189,7 @@
             font-weight: 600;
             letter-spacing: 0.8px;
             cursor: pointer;
+            touch-action: manipulation;
             box-shadow: 0 6px 0 var(--kahve-buton-basili);
             transition: transform 0.12s ease, box-shadow 0.12s ease;
             width: 100%;
@@ -290,6 +292,7 @@
             padding: 18px 14px;
             margin-bottom: 14px;
             cursor: pointer;
+            touch-action: manipulation;
         }
 
         .opucuk-simge {
@@ -351,6 +354,7 @@
             font-size: 0.76rem;
             font-weight: 600;
             cursor: pointer;
+            touch-action: manipulation;
         }
 
         .ani-kart {
@@ -360,6 +364,7 @@
             padding: 16px 14px 18px;
             width: 96%;
             cursor: pointer;
+            touch-action: manipulation;
             margin-bottom: 16px;
             box-shadow: 0 12px 24px rgba(74, 55, 40, 0.08);
             transition: transform 0.28s ease;
@@ -442,6 +447,7 @@
             font-size: 0.9rem;
             font-weight: 600;
             cursor: pointer;
+            touch-action: manipulation;
         }
 
         .not-metin {
@@ -548,6 +554,7 @@
             font-size: 0.84rem;
             font-weight: 800;
             cursor: pointer;
+            touch-action: manipulation;
             box-shadow: 0 4px 0 #C49000;
         }
 
@@ -568,6 +575,7 @@
             font-weight: 800;
             letter-spacing: 0.6px;
             cursor: pointer;
+            touch-action: manipulation;
             box-shadow: 0 4px 0 #9A0007;
         }
 
@@ -617,6 +625,7 @@
             font-weight: 800;
             letter-spacing: 0.6px;
             cursor: pointer;
+            touch-action: manipulation;
             width: 100%;
             box-shadow: 0 5px 0 #004C8C;
         }
@@ -681,6 +690,7 @@
             font-size: 0.86rem;
             font-weight: 600;
             cursor: pointer;
+            touch-action: manipulation;
             margin-top: 16px;
         }
     </style>
@@ -691,12 +701,12 @@
         <div class="sahne-nokta"></div>
     </div>
 
-    <section class="ekran aktif" id="ekran-kurulum">
+    <section class="ekran" id="ekran-kurulum">
         <div class="kurulum-kart">
             <h1 class="kurulum-baslik">Lütfen uygulamayı ana ekranınıza ekleyin</h1>
             <p class="kurulum-aciklama">Sürprizi iPhone'unda tam ekran ve uygulama gibi açabilmen için önce ana ekranına eklemen gerekiyor.</p>
-            <button type="button" class="ana-buton" onclick="iphoneRehberAc()">Ana Ekrana Ekle</button>
-            <button type="button" class="ikincil-buton" onclick="ekranDegistir('ekran-intro', true, introSonrasiAc)">Tarayıcıda Devam Et</button>
+            <button type="button" class="ana-buton" id="btnAnaEkranRehber">Ana Ekrana Ekle</button>
+            <button type="button" class="ikincil-buton" id="btnTarayiciDevam">Tarayıcıda Devam Et</button>
             <div class="iphone-rehber" id="iphoneRehber">
                 <strong>iPhone'da nasıl eklenir?</strong><br>
                 1. Safari'nin altındaki <strong>Paylaş</strong> simgesine dokun.<br>
@@ -714,7 +724,7 @@
         <span class="minik-etiket">Melike Ebrar</span>
         <h1 class="ana-baslik">2027'ye Hoş Geldin</h1>
         <p class="alt-aciklama">Senin için hazırladığım küçük bir yolculuk...</p>
-        <button type="button" class="ana-buton" onclick="ekranDegistir('ekran-sifre', true)">BAŞLA</button>
+        <button type="button" class="ana-buton" id="btnBasla">BAŞLA</button>
     </main>
 
     <section class="ekran" id="ekran-sifre">
@@ -728,10 +738,9 @@
                 placeholder="Şifreyi yaz..."
                 autocomplete="off"
                 autocapitalize="none"
-                onkeydown="if(event.key === 'Enter') sifreKontrolEt()"
             >
             <div class="hata-mesaji" id="sifreHata"></div>
-            <button type="button" class="ana-buton" onclick="sifreKontrolEt()">GİRİŞ</button>
+            <button type="button" class="ana-buton" id="btnSifreGiris">GİRİŞ</button>
         </div>
     </section>
 
@@ -740,15 +749,15 @@
             <div class="tarih-ana-metin" id="tarihAnaMetin">Tam olarak 1 yıl 6 ay 6 gün oldu</div>
             <div class="tarih-alt-metin" id="tarihAltMetin">26 Haziran 2025'ten bu yana</div>
         </div>
-        <button type="button" class="ana-buton" onclick="anilariBaslat()">DEVAM</button>
+        <button type="button" class="ana-buton" id="btnTarihDevam">DEVAM</button>
     </section>
 
     <section class="ekran" id="ekran-anilar">
         <div class="ani-ust-bilgi">
             <span id="aniSayac">1 / 5</span>
-            <button type="button" class="buyut-buton" onclick="event.stopPropagation(); buyukGorselAc()">Yakın Gör</button>
+            <button type="button" class="buyut-buton" id="btnYakinGor">Yakın Gör</button>
         </div>
-        <div class="ani-kart" id="aniKart" onclick="sonrakiAni()">
+        <div class="ani-kart" id="aniKart">
             <div class="ani-tarih" id="aniTarih">26 Haziran 2025</div>
             <div class="ani-foto-cerceve">
                 <img id="aniFoto" class="ani-foto" src="1.jpg" alt="Anı fotoğrafı">
@@ -756,14 +765,14 @@
             <div class="ani-not" id="aniNot">ilk çıkma teklifim :)</div>
         </div>
         <div class="ani-ipucu">Sıradaki fotoğrafa geçmek için karta veya butona dokun</div>
-        <button type="button" class="ana-buton" id="aniIleriButon" onclick="sonrakiAni()">SONRAKİ</button>
+        <button type="button" class="ana-buton" id="aniIleriButon">SONRAKİ</button>
     </section>
 
     <section class="ekran" id="ekran-mola">
         <div class="mola-cerceve">
             <span class="mola-ust-rozet">Küçük Bir Mola</span>
             <h2 class="mola-metin">Buraya kadar geldiysen bi öpücüğü hakettin</h2>
-            <div class="opucuk-alan" onclick="opucukCondur()">
+            <div class="opucuk-alan" id="opucukAlan">
                 <div class="opucuk-simge" id="opucukSimge">💋</div>
                 <div class="opucuk-durum" id="opucukDurum">Öpücüğüne dokunup incele</div>
             </div>
@@ -771,12 +780,12 @@
                 Acele etme, biraz soluklan. Hazır olunca aşağıdan anılara devam edebilirsin.
             </div>
         </div>
-        <button type="button" class="ana-buton" onclick="molaSonrasiDevam()">Hadi anılara devam edelim</button>
+        <button type="button" class="ana-buton" id="btnMolaDevam">Hadi anılara devam edelim</button>
     </section>
 
-    <div class="buyuk-pencere" id="buyukPencere" onclick="buyukGorselKapat()">
+    <div class="buyuk-pencere" id="buyukPencere">
         <img id="buyukGorsel" class="buyuk-gorsel" src="" alt="Büyütülmüş anı">
-        <button type="button" class="kapat-buton" onclick="buyukGorselKapat()">Kapat</button>
+        <button type="button" class="kapat-buton" id="btnBuyukKapat">Kapat</button>
     </div>
 
     <section class="ekran" id="ekran-yeniyil-not">
@@ -784,7 +793,7 @@
             <div class="not-baslik">Yeni Yıla Girerken</div>
             <p class="not-metin">Yeni yıla girerken aramızdaki kilometreleri hiç sevmiyorum ama bu yılın da en güzel yanının sen olacağını biliyorum. Bugün yan yana olamasak da aklımın ve kalbimin en sakin, en sıcak yeri yine sensin.</p>
         </div>
-        <button type="button" class="ana-buton" onclick="ekranDegistir('ekran-test', true)">TESTE GEÇ</button>
+        <button type="button" class="ana-buton" id="btnTesteGec">TESTE GEÇ</button>
     </section>
 
     <section class="ekran" id="ekran-test">
@@ -792,7 +801,7 @@
             <h2>Mini Test</h2>
             <p>Bu bölümün soruları ve detayları için hazırlık aşamasındayız. Hazır olunca buradan devam edeceğiz.</p>
         </div>
-        <button type="button" class="ana-buton" onclick="oyunuBaslat()">OYUNA GEÇ</button>
+        <button type="button" class="ana-buton" id="btnOyunaGec">OYUNA GEÇ</button>
     </section>
 
     <section class="ekran" id="ekran-oyun">
@@ -815,33 +824,11 @@
             </div>
 
             <div class="pedal-grubu" id="pedalGrubu">
-                <button
-                    type="button"
-                    class="pedal-buton fren-buton"
-                    id="frenButon"
-                    onpointerdown="frenBas(true)"
-                    onpointerup="frenBas(false)"
-                    onpointerleave="frenBas(false)"
-                    onpointercancel="frenBas(false)"
-                >FREN</button>
-                <button
-                    type="button"
-                    class="pedal-buton gaz-buton"
-                    id="gazButon"
-                    onpointerdown="gazBas(true)"
-                    onpointerup="gazBas(false)"
-                    onpointerleave="gazBas(false)"
-                    onpointercancel="gazBas(false)"
-                >GAZ</button>
+                <button type="button" class="pedal-buton fren-buton" id="frenButon">FREN</button>
+                <button type="button" class="pedal-buton gaz-buton" id="gazButon">GAZ</button>
             </div>
 
-            <button
-                type="button"
-                class="oyun-gecis-buton"
-                id="geriSayimaGecButon"
-                style="display: none;"
-                onclick="ekranDegistir('ekran-gerisayim', true)"
-            >Geri Sayıma Geç</button>
+            <button type="button" class="oyun-gecis-buton" id="geriSayimaGecButon" style="display: none;">Geri Sayıma Geç</button>
         </div>
     </section>
 
@@ -869,130 +856,25 @@
             <div class="sayim-durum" id="sayimDurum">00:00 olduğunda dilek butonu açılacak.</div>
         </div>
 
-        <button type="button" class="ana-buton" id="dilekGorButon" onclick="dilegiAc()" disabled>DİLEĞİ GÖR</button>
+        <button type="button" class="ana-buton" id="dilekGorButon" disabled>DİLEĞİ GÖR</button>
 
         <div class="dilek-kutu" id="dilekKutu">
             <div class="dilek-etiket">2027 Dileğim</div>
             <div class="dilek-metin">2027den tek dileğim umarım bu yıl seninle buluşabiliriz</div>
         </div>
 
-        <button type="button" class="ikincil-buton" onclick="ekranDegistir('ekran-giris', true)">Ana Menüye Dön</button>
+        <button type="button" class="ikincil-buton" id="btnAnaMenu">Ana Menüye Dön</button>
     </section>
 
     <script>
-        var BASLANGIC_TARIHI = new Date(2025, 5, 26);
-        var HEDEF_2027 = new Date(2027, 0, 1, 0, 0, 0);
-        var MOLA_SONRASI_INDEKS = 2;
-        var TEST_MODU_DILEK_ACIK = false;
+        (function () {
+            var BASLANGIC_TARIHI = new Date(2025, 5, 26);
+            var HEDEF_2027 = new Date(2027, 0, 1, 0, 0, 0);
+            var MOLA_SONRASI_INDEKS = 2;
+            var TEST_MODU_DILEK_ACIK = false;
 
-        var ANILAR = [
-            { foto: '1.jpg', tarih: '26 Haziran 2025', not: 'ilk çıkma teklifim :)', egim: '-1.5deg', kaydirX: '-4px' },
-            { foto: '2.jpg', tarih: '26 Temmuz 2025', not: '1. ay kutlama mesajın , hala özlüyorum', egim: '1.8deg', kaydirX: '5px' },
-            { foto: '3.jpg', tarih: '5 Şubat 2026', not: 'doğum günümü kutladığın mesaj , hayatımda aldığım en güzel mesajlardan biri , daha iyileride senden gelmişti zaten', egim: '-1.2deg', kaydirX: '3px' },
-            { foto: '4.jpg', tarih: '14 Şubat 2026', not: 'sevgililer gününde de unutmadın bizi aşkım', egim: '1.4deg', kaydirX: '-5px' },
-            { foto: '5.jpg', tarih: '26 Haziran 2026', not: '1. yıl mesajın ama aramız o zamanlar birazcık kavgalıydı , biz yinede iyi tarafına bakalım hayatım', egim: '-1.8deg', kaydirX: '4px' }
-        ];
-
-        var aktifAniIndeksi = 0;
-        var molaGosterildi = false;
-        var gecisKilidi = false;
-        var gecisZamanlayici = null;
-        var opucukSayisi = 0;
-        var geriSayimTamamlandi = false;
-
-        var SIVAS_ESIK = 0.42;
-        var BENZIN_BITIS_ESIK = 0.70;
-
-        var oyun = {
-            aktif: false,
-            ilerleme: 0,
-            hiz: 0,
-            gazBasili: false,
-            frenBasili: false,
-            benzin: 100,
-            sivasDurdu: false,
-            sivasSelamVerildi: false,
-            benzinBittiDurdu: false,
-            benzinFullendi: false,
-            istanbulBulusma: false,
-            kornaSayac: 0,
-            ziplamaZaman: 0,
-            rafId: null,
-            sonZaman: 0
-        };
-
-        function yuvarlakKutuCiz(ctx, x, y, w, h, r) {
-            ctx.beginPath();
-            ctx.moveTo(x + r, y);
-            ctx.lineTo(x + w - r, y);
-            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-            ctx.lineTo(x + w, y + h - r);
-            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-            ctx.lineTo(x + r, y + h);
-            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-            ctx.lineTo(x, y + r);
-            ctx.quadraticCurveTo(x, y, x + r, y);
-            ctx.closePath();
-        }
-
-        function kornaCal() {
-            oyun.kornaSayac = 24;
-            try {
-                var AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (!AudioCtx) return;
-                var ctx = new AudioCtx();
-                var now = ctx.currentTime;
-                var freqs = [390, 465];
-                for (var i = 0; i < freqs.length; i++) {
-                    var osc = ctx.createOscillator();
-                    var gain = ctx.createGain();
-                    osc.type = 'sawtooth';
-                    osc.frequency.setValueAtTime(freqs[i], now + i * 0.14);
-                    gain.gain.setValueAtTime(0.08, now + i * 0.14);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.13);
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.start(now + i * 0.14);
-                    osc.stop(now + i * 0.14 + 0.14);
-                }
-            } catch (e) {}
-        }
-
-        function birliktelikSuresiniGuncelle() {
-            var simdi = new Date();
-            var bugun = new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate());
-            var yil = bugun.getFullYear() - BASLANGIC_TARIHI.getFullYear();
-            var ay = bugun.getMonth() - BASLANGIC_TARIHI.getMonth();
-            var gun = bugun.getDate() - BASLANGIC_TARIHI.getDate();
-
-            if (gun < 0) {
-                gun += new Date(bugun.getFullYear(), bugun.getMonth(), 0).getDate();
-                ay -= 1;
-            }
-            if (ay < 0) {
-                ay += 12;
-                yil -= 1;
-            }
-            if (yil < 0) { yil = 0; ay = 0; gun = 0; }
-
-            var toplamGun = Math.max(0, Math.floor((bugun - BASLANGIC_TARIHI) / 86400000));
-            var parcalar = [];
-            if (yil > 0) parcalar.push(yil + ' yıl');
-            if (ay > 0) parcalar.push(ay + ' ay');
-            if (gun > 0 || parcalar.length === 0) parcalar.push(gun + ' gün');
-
-            var anaMetin = document.getElementById('tarihAnaMetin');
-            var altMetin = document.getElementById('tarihAltMetin');
-            if (anaMetin) anaMetin.textContent = 'Tam olarak ' + parcalar.join(' ') + ' oldu';
-            if (altMetin) altMetin.textContent = toplamGun + " gün • 26 Haziran 2025'ten bu yana";
-        }
-
-        function ikiBasamak(n) {
-            var s = String(Math.max(0, n));
-            return s.length < 2 ? '0' + s : s;
-        }
-
-        function geriSayimiGuncelle() {
-            var farkMs = HEDEF_2027.getTime() - Date.now();
-            var butonEl = document.getElementById('dilekGorButon');
-            var durumEl = document.getElementById('say
+            var ANILAR = [
+                { foto: '1.jpg', tarih: '26 Haziran 2025', not: 'ilk çıkma teklifim :)', egim: '-1.5deg', kaydirX: '-4px' },
+                { foto: '2.jpg', tarih: '26 Temmuz 2025', not: '1. ay kutlama mesajın , hala özlüyorum', egim: '1.8deg', kaydirX: '5px' },
+                { foto: '3.jpg', tarih: '5 Şubat 2026', not: 'doğum günümü kutladığın mesaj , hayatımda aldığım en güzel mesajlardan biri , daha iyileride senden gelmişti zaten', egim: '-1.2deg', kaydirX: '3px' },
+                { foto: '4.jpg', tarih: '14 Şubat 2026', not: 'sevgililer
