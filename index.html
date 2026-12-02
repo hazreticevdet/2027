@@ -130,12 +130,10 @@
             font-size: 0.9rem;
             color: var(--kahve-orta);
             line-height: 1.55;
-            margin-bottom: 22px;
+            margin-bottom: 16px;
         }
 
         .iphone-rehber {
-            display: none;
-            margin-top: 18px;
             padding: 14px;
             background-color: var(--bg-vanilya);
             border: 1px dashed var(--kahve-orta);
@@ -144,11 +142,6 @@
             color: var(--kahve-koyu);
             line-height: 1.55;
             text-align: left;
-        }
-
-        .iphone-rehber.acik {
-            display: block;
-            animation: yumusakGecis 0.25s ease;
         }
 
         .minik-etiket {
@@ -193,8 +186,6 @@
             letter-spacing: 0.8px;
             cursor: pointer;
             touch-action: manipulation;
-            user-select: none;
-            -webkit-user-select: none;
             box-shadow: 0 6px 0 var(--kahve-buton-basili);
             transition: transform 0.1s ease, box-shadow 0.1s ease;
             width: 100%;
@@ -549,7 +540,6 @@
         <div class="kurulum-kart">
             <h1 class="kurulum-baslik">Lütfen uygulamayı ana ekranınıza ekleyin</h1>
             <p class="kurulum-aciklama">Sürprizi iPhone'unda tam ekran ve uygulama gibi açabilmen için önce ana ekranına eklemen gerekiyor.</p>
-            <button type="button" class="ana-buton" id="btnAnaEkranRehber">Ana Ekrana Ekle</button>
             <div class="iphone-rehber" id="iphoneRehber">
                 <strong>iPhone'da nasıl eklenir?</strong><br>
                 1. Safari'nin altındaki <strong>Paylaş</strong> simgesine dokun.<br>
@@ -566,4 +556,484 @@
     <main class="ekran" id="ekran-giris">
         <span class="minik-etiket">Melike Ebrar</span>
         <h1 class="ana-baslik">2027'ye Hoş Geldin</h1>
-        <p class="alt-aciklama">Senin
+        <p class="alt-aciklama">Senin için hazırladığım küçük bir yolculuk...</p>
+        <button type="button" class="ana-buton" id="btnBasla">BAŞLA</button>
+    </main>
+
+    <section class="ekran" id="ekran-sifre">
+        <div class="sifre-kutu">
+            <h2 class="sifre-baslik">Şifre</h2>
+            <p class="sifre-aciklama">Devam etmek için özel şifreyi gir.</p>
+            <input
+                type="text"
+                id="sifreGirdisi"
+                class="sifre-input"
+                placeholder="Şifreyi yaz..."
+                autocomplete="off"
+                autocapitalize="none"
+            >
+            <div class="hata-mesaji" id="sifreHata"></div>
+            <button type="button" class="ana-buton" id="btnSifreGiris">GİRİŞ</button>
+        </div>
+    </section>
+
+    <section class="ekran" id="ekran-tarih">
+        <div class="tarih-kutu">
+            <div class="tarih-ana-metin" id="tarihAnaMetin">Tam olarak 1 yıl 6 ay 6 gün oldu</div>
+            <div class="tarih-alt-metin" id="tarihAltMetin">26 Haziran 2025'ten bu yana</div>
+        </div>
+        <button type="button" class="ana-buton" id="btnTarihDevam">DEVAM</button>
+    </section>
+
+    <section class="ekran" id="ekran-anilar">
+        <div class="ani-ust-bilgi">
+            <span id="aniSayac">1 / 5</span>
+            <button type="button" class="buyut-buton" id="btnYakinGor">Yakın Gör</button>
+        </div>
+        <div class="ani-kart" id="aniKart">
+            <div class="ani-tarih" id="aniTarih">26 Haziran 2025</div>
+            <div class="ani-foto-cerceve">
+                <img id="aniFoto" class="ani-foto" src="1.jpg" alt="Anı fotoğrafı">
+            </div>
+            <div class="ani-not" id="aniNot">ilk çıkma teklifim :)</div>
+        </div>
+        <div class="ani-ipucu">Sıradaki fotoğrafa geçmek için karta veya butona dokun</div>
+        <button type="button" class="ana-buton" id="aniIleriButon">SONRAKİ</button>
+    </section>
+
+    <section class="ekran" id="ekran-mola">
+        <div class="mola-cerceve">
+            <span class="mola-ust-rozet">Küçük Bir Mola</span>
+            <h2 class="mola-metin">Buraya kadar geldiysen bi öpücüğü hakettin</h2>
+            <div class="opucuk-alan" id="opucukAlan">
+                <div class="opucuk-simge" id="opucukSimge">💋</div>
+                <div class="opucuk-durum" id="opucukDurum">Öpücüğüne dokunup incele</div>
+            </div>
+            <div class="mola-detay-not">
+                Acele etme, biraz soluklan. Hazır olunca aşağıdan anılara devam edebilirsin.
+            </div>
+        </div>
+        <button type="button" class="ana-buton" id="btnMolaDevam">Hadi anılara devam edelim</button>
+    </section>
+
+    <div class="buyuk-pencere" id="buyukPencere">
+        <img id="buyukGorsel" class="buyuk-gorsel" src="" alt="Büyütülmüş anı">
+        <button type="button" class="kapat-buton" id="btnBuyukKapat">Kapat</button>
+    </div>
+
+    <section class="ekran" id="ekran-yeniyil-not">
+        <div class="not-kutu">
+            <div class="not-baslik">Yeni Yıla Girerken</div>
+            <p class="not-metin">Yeni yıla girerken aramızdaki kilometreleri hiç sevmiyorum ama bu yılın da en güzel yanının sen olacağını biliyorum. Bugün yan yana olamasak da aklımın ve kalbimin en sakin, en sıcak yeri yine sensin.</p>
+        </div>
+        <button type="button" class="ana-buton" id="btnTesteGec">TESTE GEÇ</button>
+    </section>
+
+    <section class="ekran" id="ekran-test">
+        <div class="test-kutu">
+            <h2>Mini Test</h2>
+            <p>Bu bölümün soruları ve detayları için hazırlık aşamasındayız. Hazır olunca buradan devam edeceğiz.</p>
+        </div>
+        <button type="button" class="ana-buton" id="btnGerisayimaGec">GERİ SAYIMA GEÇ</button>
+    </section>
+
+    <section class="ekran" id="ekran-gerisayim">
+        <div class="sayim-kutu">
+            <div class="sayim-baslik">2027'ye Geri Sayım</div>
+            <div class="sayim-grid">
+                <div class="sayim-birim">
+                    <div class="sayim-sayi" id="sayimGun">00</div>
+                    <div class="sayim-etiket">GÜN</div>
+                </div>
+                <div class="sayim-birim">
+                    <div class="sayim-sayi" id="sayimSaat">00</div>
+                    <div class="sayim-etiket">SAAT</div>
+                </div>
+                <div class="sayim-birim">
+                    <div class="sayim-sayi" id="sayimDakika">00</div>
+                    <div class="sayim-etiket">DAKİKA</div>
+                </div>
+                <div class="sayim-birim">
+                    <div class="sayim-sayi" id="sayimSaniye">00</div>
+                    <div class="sayim-etiket">SANİYE</div>
+                </div>
+            </div>
+            <div class="sayim-durum" id="sayimDurum">00:00 olduğunda dilek butonu açılacak.</div>
+        </div>
+
+        <button type="button" class="ana-buton" id="dilekGorButon" disabled>DİLEĞİ GÖR</button>
+
+        <div class="dilek-kutu" id="dilekKutu">
+            <div class="dilek-etiket">2027 Dileğim</div>
+            <div class="dilek-metin">2027den tek dileğim umarım bu yıl seninle buluşabiliriz</div>
+        </div>
+
+        <button type="button" class="ikincil-buton" id="btnAnaMenu">Ana Menüye Dön</button>
+    </section>
+
+    <script>
+        (function () {
+            var BASLANGIC_TARIHI = new Date(2025, 5, 26);
+            var HEDEF_2027 = new Date(2027, 0, 1, 0, 0, 0);
+            var MOLA_SONRASI_INDEKS = 2;
+            var TEST_MODU_DILEK_ACIK = false;
+
+            var ANILAR = [
+                { foto: '1.jpg', tarih: '26 Haziran 2025', not: 'ilk çıkma teklifim :)', egim: '-1.5deg', kaydirX: '-4px' },
+                { foto: '2.jpg', tarih: '26 Temmuz 2025', not: '1. ay kutlama mesajın , hala özlüyorum', egim: '1.8deg', kaydirX: '5px' },
+                { foto: '3.jpg', tarih: '5 Şubat 2026', not: 'doğum günümü kutladığın mesaj , hayatımda aldığım en güzel mesajlardan biri , daha iyileride senden gelmişti zaten', egim: '-1.2deg', kaydirX: '3px' },
+                { foto: '4.jpg', tarih: '14 Şubat 2026', not: 'sevgililer gününde de unutmadın bizi aşkım', egim: '1.4deg', kaydirX: '-5px' },
+                { foto: '5.jpg', tarih: '26 Haziran 2026', not: '1. yıl mesajın ama aramız o zamanlar birazcık kavgalıydı , biz yinede iyi tarafına bakalım hayatım', egim: '-1.8deg', kaydirX: '4px' }
+            ];
+
+            var aktifAniIndeksi = 0;
+            var molaGosterildi = false;
+            var gecisKilidi = false;
+            var gecisZamanlayici = null;
+            var introZamanlayici = null;
+            var opucukSayisi = 0;
+            var geriSayimTamamlandi = false;
+
+            function birliktelikSuresiniGuncelle() {
+                var simdi = new Date();
+                var bugun = new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate());
+                var yil = bugun.getFullYear() - BASLANGIC_TARIHI.getFullYear();
+                var ay = bugun.getMonth() - BASLANGIC_TARIHI.getMonth();
+                var gun = bugun.getDate() - BASLANGIC_TARIHI.getDate();
+
+                if (gun < 0) {
+                    gun += new Date(bugun.getFullYear(), bugun.getMonth(), 0).getDate();
+                    ay -= 1;
+                }
+                if (ay < 0) {
+                    ay += 12;
+                    yil -= 1;
+                }
+                if (yil < 0) { yil = 0; ay = 0; gun = 0; }
+
+                var toplamGun = Math.max(0, Math.floor((bugun - BASLANGIC_TARIHI) / 86400000));
+                var parcalar = [];
+                if (yil > 0) parcalar.push(yil + ' yıl');
+                if (ay > 0) parcalar.push(ay + ' ay');
+                if (gun > 0 || parcalar.length === 0) parcalar.push(gun + ' gün');
+
+                var anaMetin = document.getElementById('tarihAnaMetin');
+                var altMetin = document.getElementById('tarihAltMetin');
+                if (anaMetin) anaMetin.textContent = 'Tam olarak ' + parcalar.join(' ') + ' oldu';
+                if (altMetin) altMetin.textContent = toplamGun + " gün • 26 Haziran 2025'ten bu yana";
+            }
+
+            function ikiBasamak(n) {
+                var s = String(Math.max(0, n));
+                return s.length < 2 ? '0' + s : s;
+            }
+
+            function geriSayimiGuncelle() {
+                var farkMs = HEDEF_2027.getTime() - Date.now();
+                var butonEl = document.getElementById('dilekGorButon');
+                var durumEl = document.getElementById('sayimDurum');
+
+                if (farkMs <= 0) {
+                    var ids = ['sayimGun', 'sayimSaat', 'sayimDakika', 'sayimSaniye'];
+                    for (var i = 0; i < ids.length; i++) {
+                        var el = document.getElementById(ids[i]);
+                        if (el) el.textContent = '00';
+                    }
+                    geriSayimTamamlandi = true;
+                    if (butonEl) butonEl.disabled = false;
+                    if (durumEl) durumEl.textContent = '00:00 oldu! Dileğini görebilirsin.';
+                    return;
+                }
+
+                var toplamSaniye = Math.floor(farkMs / 1000);
+                var gEl = document.getElementById('sayimGun');
+                var sEl = document.getElementById('sayimSaat');
+                var dEl = document.getElementById('sayimDakika');
+                var snEl = document.getElementById('sayimSaniye');
+
+                if (gEl) gEl.textContent = ikiBasamak(Math.floor(toplamSaniye / 86400));
+                if (sEl) sEl.textContent = ikiBasamak(Math.floor((toplamSaniye % 86400) / 3600));
+                if (dEl) dEl.textContent = ikiBasamak(Math.floor((toplamSaniye % 3600) / 60));
+                if (snEl) snEl.textContent = ikiBasamak(toplamSaniye % 60);
+
+                geriSayimTamamlandi = false;
+                if (butonEl) butonEl.disabled = !TEST_MODU_DILEK_ACIK;
+                if (durumEl) {
+                    durumEl.textContent = TEST_MODU_DILEK_ACIK
+                        ? 'Test modu açık: Dileği Gör butonu aktif.'
+                        : '00:00 olmadan bu buton açılmaz.';
+                }
+            }
+
+            function dilegiAc() {
+                if (!geriSayimTamamlandi && !TEST_MODU_DILEK_ACIK) return;
+                var dilekKutu = document.getElementById('dilekKutu');
+                if (dilekKutu) dilekKutu.classList.add('acik');
+            }
+
+            function aniKartiniGoster(indeks) {
+                var ani = ANILAR[indeks];
+                if (!ani) return;
+                var kartEl = document.getElementById('aniKart');
+                var fotoEl = document.getElementById('aniFoto');
+                var tarihEl = document.getElementById('aniTarih');
+                var notEl = document.getElementById('aniNot');
+                var sayacEl = document.getElementById('aniSayac');
+                var ileriButon = document.getElementById('aniIleriButon');
+
+                if (kartEl) kartEl.style.transform = 'translateX(' + ani.kaydirX + ') rotate(' + ani.egim + ')';
+                if (fotoEl) { fotoEl.src = ani.foto; fotoEl.alt = ani.tarih + ' fotoğrafı'; }
+                if (tarihEl) tarihEl.textContent = ani.tarih;
+                if (notEl) notEl.textContent = ani.not;
+                if (sayacEl) sayacEl.textContent = (indeks + 1) + ' / ' + ANILAR.length;
+                if (ileriButon) ileriButon.textContent = indeks === ANILAR.length - 1 ? 'DEVAM' : 'SONRAKİ';
+            }
+
+            function molaEkraniniSifirla() {
+                opucukSayisi = 0;
+                var simge = document.getElementById('opucukSimge');
+                var durum = document.getElementById('opucukDurum');
+                if (simge) simge.classList.remove('dokunuldu');
+                if (durum) durum.textContent = 'Öpücüğüne dokunup incele';
+            }
+
+            function ekranDegistir(hedefEkranId, sahneArasiKullan, sonraCalis) {
+                function uygula() {
+                    if (hedefEkranId === 'ekran-tarih') {
+                        birliktelikSuresiniGuncelle();
+                    } else if (hedefEkranId === 'ekran-gerisayim') {
+                        geriSayimiGuncelle();
+                    }
+
+                    var tumEkranlar = document.querySelectorAll('.ekran');
+                    for (var i = 0; i < tumEkranlar.length; i++) {
+                        tumEkranlar[i].classList.remove('aktif');
+                    }
+
+                    var hedef = document.getElementById(hedefEkranId) || document.getElementById('ekran-giris');
+                    if (hedef) hedef.classList.add('aktif');
+
+                    if (typeof sonraCalis === 'function') sonraCalis();
+                }
+
+                var sahneArasi = document.getElementById('sahneArasi');
+                if (!sahneArasiKullan || !sahneArasi) {
+                    gecisKilidi = false;
+                    sahneArasi && sahneArasi.classList.remove('aktif');
+                    uygula();
+                    return;
+                }
+
+                if (gecisZamanlayici) clearTimeout(gecisZamanlayici);
+                gecisKilidi = true;
+                sahneArasi.classList.add('aktif');
+
+                setTimeout(function () {
+                    uygula();
+                    gecisZamanlayici = setTimeout(function () {
+                        sahneArasi.classList.remove('aktif');
+                        gecisKilidi = false;
+                    }, 180);
+                }, 180);
+            }
+
+            function introAkisiniBaslat(sahneArasiKullan) {
+                if (introZamanlayici) clearTimeout(introZamanlayici);
+                ekranDegistir('ekran-intro', Boolean(sahneArasiKullan));
+                introZamanlayici = setTimeout(function () {
+                    var aktifIntro = document.getElementById('ekran-intro');
+                    if (aktifIntro && aktifIntro.classList.contains('aktif')) {
+                        ekranDegistir('ekran-giris', true);
+                    }
+                }, 2400);
+            }
+
+            function standaloneModdaMi() {
+                return Boolean(window.navigator.standalone === true) ||
+                    Boolean(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+            }
+
+            function uygulamaModunuKontrolEt() {
+                if (standaloneModdaMi()) {
+                    introAkisiniBaslat(false);
+                } else {
+                    ekranDegistir('ekran-kurulum', false);
+                }
+            }
+
+            function olaylariBagla() {
+                var btnBasla = document.getElementById('btnBasla');
+                if (btnBasla) {
+                    btnBasla.addEventListener('click', function () {
+                        ekranDegistir('ekran-sifre', true);
+                    });
+                }
+
+                var sifreInput = document.getElementById('sifreGirdisi');
+                var btnSifreGiris = document.getElementById('btnSifreGiris');
+                function sifreDogrula() {
+                    if (!sifreInput) return;
+                    var hata = document.getElementById('sifreHata');
+                    var girilen = sifreInput.value.trim().toLocaleLowerCase('tr').replace(/\s+/g, '');
+                    if (girilen === '26haziran') {
+                        if (hata) hata.textContent = '';
+                        sifreInput.value = '';
+                        ekranDegistir('ekran-tarih', true);
+                    } else if (hata) {
+                        hata.textContent = 'Şifre yanlış, tekrar dene.';
+                    }
+                }
+                if (btnSifreGiris) btnSifreGiris.addEventListener('click', sifreDogrula);
+                if (sifreInput) {
+                    sifreInput.addEventListener('keydown', function (e) {
+                        if (e.key === 'Enter') sifreDogrula();
+                    });
+                }
+
+                var btnTarihDevam = document.getElementById('btnTarihDevam');
+                if (btnTarihDevam) {
+                    btnTarihDevam.addEventListener('click', function () {
+                        aktifAniIndeksi = 0;
+                        molaGosterildi = false;
+                        molaEkraniniSifirla();
+                        aniKartiniGoster(aktifAniIndeksi);
+                        ekranDegistir('ekran-anilar', true);
+                    });
+                }
+
+                function aniIlerle() {
+                    if (!molaGosterildi && aktifAniIndeksi === 1) {
+                        molaGosterildi = true;
+                        molaEkraniniSifirla();
+                        ekranDegistir('ekran-mola', true);
+                        return;
+                    }
+                    if (aktifAniIndeksi < ANILAR.length - 1) {
+                        aktifAniIndeksi += 1;
+                        aniKartiniGoster(aktifAniIndeksi);
+                    } else {
+                        ekranDegistir('ekran-yeniyil-not', true);
+                    }
+                }
+
+                var aniKart = document.getElementById('aniKart');
+                var aniIleriButon = document.getElementById('aniIleriButon');
+                if (aniKart) aniKart.addEventListener('click', aniIlerle);
+                if (aniIleriButon) aniIleriButon.addEventListener('click', aniIlerle);
+
+                var btnYakinGor = document.getElementById('btnYakinGor');
+                var buyukPencere = document.getElementById('buyukPencere');
+                var btnBuyukKapat = document.getElementById('btnBuyukKapat');
+                if (btnYakinGor) {
+                    btnYakinGor.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        var ani = ANILAR[aktifAniIndeksi];
+                        var gorsel = document.getElementById('buyukGorsel');
+                        if (ani && gorsel) gorsel.src = ani.foto;
+                        if (buyukPencere) buyukPencere.classList.add('acik');
+                    });
+                }
+                if (btnBuyukKapat) {
+                    btnBuyukKapat.addEventListener('click', function () {
+                        if (buyukPencere) buyukPencere.classList.remove('acik');
+                    });
+                }
+                if (buyukPencere) {
+                    buyukPencere.addEventListener('click', function () {
+                        buyukPencere.classList.remove('acik');
+                    });
+                }
+
+                var opucukAlan = document.getElementById('opucukAlan');
+                if (opucukAlan) {
+                    opucukAlan.addEventListener('click', function () {
+                        opucukSayisi += 1;
+                        var simge = document.getElementById('opucukSimge');
+                        var durum = document.getElementById('opucukDurum');
+                        if (simge) {
+                            simge.classList.add('dokunuldu');
+                            setTimeout(function () { simge.classList.remove('dokunuldu'); }, 240);
+                        }
+                        if (durum) {
+                            durum.textContent = opucukSayisi === 1
+                                ? 'Öpücük kabul edildi :)'
+                                : (opucukSayisi === 2 ? 'Bir tane daha aldın, tamamdır' : opucukSayisi + ' öpücük oldu, yetmez mi?');
+                        }
+                    });
+                }
+
+                var btnMolaDevam = document.getElementById('btnMolaDevam');
+                if (btnMolaDevam) {
+                    btnMolaDevam.addEventListener('click', function () {
+                        aktifAniIndeksi = MOLA_SONRASI_INDEKS;
+                        aniKartiniGoster(aktifAniIndeksi);
+                        ekranDegistir('ekran-anilar', true);
+                    });
+                }
+
+                var btnTesteGec = document.getElementById('btnTesteGec');
+                if (btnTesteGec) {
+                    btnTesteGec.addEventListener('click', function () {
+                        ekranDegistir('ekran-test', true);
+                    });
+                }
+
+                var btnGerisayimaGec = document.getElementById('btnGerisayimaGec');
+                if (btnGerisayimaGec) {
+                    btnGerisayimaGec.addEventListener('click', function () {
+                        ekranDegistir('ekran-gerisayim', true);
+                    });
+                }
+
+                var dilekGorButon = document.getElementById('dilekGorButon');
+                if (dilekGorButon) {
+                    dilekGorButon.addEventListener('click', dilegiAc);
+                }
+
+                var btnAnaMenu = document.getElementById('btnAnaMenu');
+                if (btnAnaMenu) {
+                    btnAnaMenu.addEventListener('click', function () {
+                        ekranDegistir('ekran-giris', true);
+                    });
+                }
+
+                window.addEventListener('appinstalled', function () {
+                    introAkisiniBaslat(true);
+                });
+
+                window.addEventListener('pageshow', function () {
+                    if (standaloneModdaMi()) {
+                        var kurulumEkran = document.getElementById('ekran-kurulum');
+                        if (kurulumEkran && kurulumEkran.classList.contains('aktif')) {
+                            introAkisiniBaslat(false);
+                        }
+                    }
+                });
+
+                document.addEventListener('visibilitychange', function () {
+                    if (!document.hidden && standaloneModdaMi()) {
+                        var kurulumEkran = document.getElementById('ekran-kurulum');
+                        if (kurulumEkran && kurulumEkran.classList.contains('aktif')) {
+                            introAkisiniBaslat(false);
+                        }
+                    }
+                });
+            }
+
+            function baslatUygulama() {
+                birliktelikSuresiniGuncelle();
+                geriSayimiGuncelle();
+                setInterval(geriSayimiGuncelle, 1000);
+                olaylariBagla();
+                uygulamaModunuKontrolEt();
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', baslatUygulama);
+            } else {
+                baslatUygulama();
+            }
+        })();
+    </script>
+</body>
+</html>
