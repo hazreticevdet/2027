@@ -37,7 +37,7 @@
             color: var(--kahve-koyu);
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             min-height: 100vh;
-            width: 100vw;
+            width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -82,7 +82,6 @@
             width: 100%;
             max-width: 400px;
             text-align: center;
-            animation: yumusakGecis 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         .ekran.aktif {
@@ -90,6 +89,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            animation: yumusakGecis 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         @keyframes yumusakGecis {
@@ -696,4 +696,25 @@
             <p class="kurulum-aciklama">Sürprizi iPhone'unda tam ekran ve uygulama gibi açabilmen için önce ana ekranına eklemen gerekiyor.</p>
             <button type="button" class="ana-buton" onclick="iphoneRehberAc()">Ana Ekrana Ekle</button>
             <div class="iphone-rehber" id="iphoneRehber">
-                <strong>iPhone'da nasıl eklenir?</strong>
+                <strong>iPhone'da nasıl eklenir?</strong><br>
+                1. Safari'nin altındaki <strong>Paylaş</strong> simgesine dokun.<br>
+                2. <strong>"Ana Ekrana Ekle"</strong> seçeneğine bas.<br>
+                3. Sağ üstten <strong>"Ekle"</strong> de; ardından ana ekrandaki <strong>2027</strong> simgesine dokunarak gir.
+            </div>
+        </div>
+    </section>
+
+    <section class="ekran" id="ekran-intro">
+        <div class="intro-metin">İBRAHİM CEVDET BOZKURT GURURLA SUNAR</div>
+    </section>
+
+    <main class="ekran" id="ekran-giris">
+        <span class="minik-etiket">Melike Ebrar</span>
+        <h1 class="ana-baslik">2027'ye Hoş Geldin</h1>
+        <p class="alt-aciklama">Senin için hazırladığım küçük bir yolculuk...</p>
+        <button type="button" class="ana-buton" onclick="ekranDegistir('ekran-sifre', true)">BAŞLA</button>
+    </main>
+
+    <section class="ekran" id="ekran-sifre">
+        <div class="sifre-kutu">
+            <h2 class
