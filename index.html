@@ -8,6 +8,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="2027">
+
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23FAF6F0'/%3E%3Crect x='14' y='14' width='152' height='152' rx='32' fill='%23F2EAE0' stroke='%23E2D5C5' stroke-width='4'/%3E%3Ctext x='90' y='82' text-anchor='middle' font-family='-apple-system, BlinkMacSystemFont, sans-serif' font-size='44' font-weight='800' fill='%234A3728'%3E2027%3C/text%3E%3Ctext x='90' y='124' text-anchor='middle' font-family='-apple-system, BlinkMacSystemFont, sans-serif' font-size='26' fill='%237A5C43'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
+
     <title>2027</title>
     <style>
         :root {
@@ -43,11 +46,44 @@
             overflow-x: hidden;
         }
 
+        .sahne-arasi {
+            position: fixed;
+            inset: 0;
+            background-color: var(--bg-vanilya);
+            z-index: 80;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .sahne-arasi.aktif {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .sahne-nokta {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--kahve-orta);
+            animation: nefesNokta 0.65s ease-in-out infinite alternate;
+        }
+
+        @keyframes nefesNokta {
+            from { opacity: 0.35; transform: scale(0.85); }
+            to { opacity: 1; transform: scale(1.2); }
+        }
+
         .ekran {
             display: none;
             width: 100%;
             max-width: 400px;
             text-align: center;
+            position: relative;
+            z-index: 5;
         }
 
         .ekran.aktif {
@@ -55,40 +91,92 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            animation: yumusakGecis 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes yumusakGecis {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .intro-metin {
             font-size: 1.08rem;
             font-weight: 700;
-            letter-spacing: 2px;
+            letter-spacing: 2.2px;
             line-height: 1.65;
             color: var(--kahve-koyu);
             padding: 20px 14px;
         }
 
-        .kart {
+        .kurulum-kart, .sifre-kutu, .tarih-kutu, .not-kutu, .test-kutu, .sayim-kutu, .dilek-kutu {
             background-color: var(--kart-krem);
             border: 1px solid var(--sinir);
             border-radius: 26px;
-            padding: 28px 22px;
+            padding: 30px 22px;
             width: 100%;
             box-shadow: 0 12px 24px rgba(74, 55, 40, 0.07);
-            margin-bottom: 18px;
         }
 
-        .baslik {
-            font-size: 1.45rem;
+        .kurulum-baslik, .sifre-baslik {
+            font-size: 1.4rem;
             font-weight: 700;
             color: var(--kahve-koyu);
             margin-bottom: 10px;
             line-height: 1.3;
         }
 
-        .aciklama {
-            font-size: 0.92rem;
+        .kurulum-aciklama, .sifre-aciklama {
+            font-size: 0.9rem;
             color: var(--kahve-orta);
             line-height: 1.55;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
+        }
+
+        .iphone-rehber {
+            display: none;
+            margin-top: 18px;
+            padding: 14px;
+            background-color: var(--bg-vanilya);
+            border: 1px dashed var(--kahve-orta);
+            border-radius: 14px;
+            font-size: 0.85rem;
+            color: var(--kahve-koyu);
+            line-height: 1.55;
+            text-align: left;
+        }
+
+        .iphone-rehber.acik {
+            display: block;
+            animation: yumusakGecis 0.3s ease;
+        }
+
+        .minik-etiket {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--kahve-orta);
+            background-color: var(--kart-krem);
+            border: 1px solid var(--sinir);
+            padding: 6px 14px;
+            border-radius: 99px;
+            margin-bottom: 22px;
+        }
+
+        .ana-baslik {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--kahve-koyu);
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .alt-aciklama {
+            font-size: 0.95rem;
+            color: var(--kahve-orta);
+            margin-bottom: 38px;
+            line-height: 1.5;
         }
 
         .ana-buton {
@@ -96,13 +184,21 @@
             color: var(--bg-vanilya);
             border: none;
             border-radius: 16px;
-            padding: 14px 26px;
-            font-size: 0.95rem;
+            padding: 15px 30px;
+            font-size: 0.96rem;
             font-weight: 600;
+            letter-spacing: 0.8px;
             cursor: pointer;
-            box-shadow: 0 5px 0 var(--kahve-buton-basili);
+            touch-action: manipulation;
+            box-shadow: 0 6px 0 var(--kahve-buton-basili);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
             width: 100%;
             max-width: 260px;
+        }
+
+        .ana-buton:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 var(--kahve-buton-basili);
         }
 
         .ana-buton:disabled {
@@ -112,98 +208,381 @@
             cursor: not-allowed;
         }
 
-        .ikincil-buton {
-            background: transparent;
-            border: 1px solid var(--kahve-orta);
-            color: var(--kahve-koyu);
-            padding: 10px 20px;
-            border-radius: 13px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 12px;
-        }
-
         .sifre-input {
             width: 100%;
-            max-width: 250px;
-            padding: 13px 15px;
+            max-width: 260px;
+            padding: 14px 16px;
             border-radius: 14px;
             border: 1px solid var(--sinir);
             background-color: var(--bg-vanilya);
             color: var(--kahve-koyu);
             font-size: 1rem;
             text-align: center;
-            margin-bottom: 12px;
+            outline: none;
+            margin-bottom: 14px;
+        }
+
+        .sifre-input:focus {
+            border-color: var(--kahve-buton);
         }
 
         .hata-mesaji {
             min-height: 20px;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             color: var(--hata);
+            margin-bottom: 14px;
+        }
+
+        .tarih-kutu, .not-kutu, .test-kutu, .sayim-kutu {
+            margin-bottom: 24px;
+        }
+
+        .tarih-ana-metin {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--kahve-koyu);
+            line-height: 1.35;
             margin-bottom: 12px;
         }
 
-        .rehber-kutu {
-            display: none;
-            margin-top: 16px;
-            padding: 12px;
-            background-color: var(--bg-vanilya);
-            border: 1px dashed var(--kahve-orta);
-            border-radius: 14px;
-            font-size: 0.84rem;
-            text-align: left;
-            line-height: 1.5;
+        .tarih-alt-metin {
+            font-size: 0.92rem;
+            color: var(--kahve-orta);
         }
 
-        .rehber-kutu.acik {
-            display: block;
+        .mola-cerceve {
+            background-color: var(--kart-krem);
+            border: 1px solid var(--sinir);
+            border-radius: 30px;
+            padding: 24px 20px 22px;
+            width: 100%;
+            margin-bottom: 22px;
+            box-shadow: 0 12px 24px rgba(74, 55, 40, 0.08);
+        }
+
+        .mola-ust-rozet, .not-baslik, .sayim-baslik, .dilek-etiket {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: var(--kahve-orta);
+            margin-bottom: 14px;
+        }
+
+        .mola-ust-rozet {
+            background-color: var(--bg-vanilya);
+            border: 1px solid var(--sinir);
+            padding: 5px 12px;
+            border-radius: 99px;
+        }
+
+        .mola-metin {
+            font-size: 1.32rem;
+            font-weight: 700;
+            color: var(--kahve-koyu);
+            line-height: 1.42;
+            margin-bottom: 18px;
+        }
+
+        .opucuk-alan {
+            background-color: var(--bg-vanilya);
+            border: 1px solid var(--sinir);
+            border-radius: 22px;
+            padding: 18px 14px;
+            margin-bottom: 14px;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .opucuk-simge {
+            font-size: 2.35rem;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            display: inline-block;
+            transition: transform 0.22s ease;
+            animation: opucukSalinim 2.2s ease-in-out infinite;
+        }
+
+        .opucuk-simge.dokunuldu {
+            transform: scale(1.25) rotate(-8deg);
+        }
+
+        @keyframes opucukSalinim {
+            0%, 100% { transform: rotate(-4deg) scale(1); }
+            50% { transform: rotate(4deg) scale(1.06); }
+        }
+
+        .opucuk-durum {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--kahve-orta);
+            min-height: 20px;
+        }
+
+        .mola-detay-not {
+            font-size: 0.8rem;
+            color: var(--kahve-orta);
+            line-height: 1.5;
+            border-top: 1px dashed var(--sinir);
+            padding-top: 12px;
+        }
+
+        #ekran-anilar.aktif {
+            padding-top: 24px;
+            padding-bottom: 12px;
+        }
+
+        .ani-ust-bilgi {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 0 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--kahve-orta);
+        }
+
+        .buyut-buton {
+            background-color: var(--kart-krem);
+            border: 1px solid var(--sinir);
+            color: var(--kahve-koyu);
+            border-radius: 99px;
+            padding: 5px 12px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .ani-kart {
+            background-color: var(--kart-krem);
+            border: 1px solid var(--sinir);
+            border-radius: 30px;
+            padding: 16px 14px 18px;
+            width: 96%;
+            cursor: pointer;
+            touch-action: manipulation;
+            margin-bottom: 16px;
+            box-shadow: 0 12px 24px rgba(74, 55, 40, 0.08);
+            transition: transform 0.28s ease;
+        }
+
+        .ani-tarih {
+            font-size: 0.84rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            color: var(--kahve-orta);
+            margin-bottom: 10px;
+        }
+
+        .ani-foto-cerceve {
+            width: 100%;
+            border-radius: 22px;
+            overflow: hidden;
+            background-color: var(--bg-vanilya);
+            border: 1px solid var(--sinir);
+            margin-bottom: 12px;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .ani-foto {
             width: 100%;
-            max-height: 50vh;
+            height: auto;
+            max-height: 52vh;
             object-fit: contain;
-            border-radius: 16px;
+            display: block;
+            border-radius: 18px;
+        }
+
+        .ani-not {
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--kahve-koyu);
+            line-height: 1.48;
+            padding: 0 4px;
+        }
+
+        .ani-ipucu {
+            font-size: 0.76rem;
+            color: var(--kahve-orta);
             margin-bottom: 12px;
+        }
+
+        .buyuk-pencere {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(42, 30, 21, 0.88);
+            z-index: 99;
+            padding: 20px;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .buyuk-pencere.acik { display: flex; }
+
+        .buyuk-gorsel {
+            max-width: 100%;
+            max-height: 78vh;
+            object-fit: contain;
+            border-radius: 20px;
             background-color: var(--bg-vanilya);
+            padding: 6px;
+        }
+
+        .kapat-buton {
+            background-color: var(--kart-krem);
+            color: var(--kahve-koyu);
+            border: 1px solid var(--sinir);
+            border-radius: 14px;
+            padding: 10px 24px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .not-metin {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--kahve-koyu);
+            line-height: 1.65;
+        }
+
+        .test-kutu h2 {
+            font-size: 1.45rem;
+            color: var(--kahve-koyu);
+            margin-bottom: 10px;
+        }
+
+        .test-kutu p {
+            font-size: 0.92rem;
+            color: var(--kahve-orta);
+            line-height: 1.55;
         }
 
         .oyun-govde {
             width: 100%;
             background-color: #1B3B2B;
             border: 2px solid #2E5A44;
-            border-radius: 24px;
+            border-radius: 26px;
             padding: 14px;
+            box-shadow: 0 14px 28px rgba(15, 32, 24, 0.25);
             color: #FFFFFF;
         }
 
-        .oyun-ust {
+        .oyun-ust-panel {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            font-size: 0.8rem;
-            font-weight: 700;
+            justify-content: space-between;
+            gap: 8px;
             margin-bottom: 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .oyun-rozet, .benzin-kutusu {
+            background-color: #12281E;
+            border: 1px solid #3D7358;
+            padding: 5px 10px;
+            border-radius: 99px;
+        }
+
+        .oyun-rozet { color: #E8F5E9; }
+        .benzin-kutusu { display: flex; align-items: center; gap: 6px; color: #FFF8E1; }
+
+        .benzin-bar-dis {
+            width: 66px;
+            height: 9px;
+            background-color: #37474F;
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .benzin-bar-ic {
+            height: 100%;
+            width: 100%;
+            background-color: #4CAF50;
+            transition: width 0.2s ease, background-color 0.2s ease;
         }
 
         .oyun-canvas {
             width: 100%;
-            height: 250px;
+            height: 265px;
             display: block;
-            border-radius: 16px;
+            border-radius: 18px;
             background-color: #558B2F;
+            border: 2px solid #81C784;
             margin-bottom: 10px;
         }
 
-        .oyun-olay {
-            min-height: 60px;
+        .oyun-olay-alani {
+            min-height: 68px;
             background-color: #12281E;
-            border-radius: 14px;
-            padding: 10px;
-            margin-bottom: 10px;
+            border: 1px solid #3D7358;
+            border-radius: 16px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .oyun-durum-yazi {
             font-size: 0.86rem;
             font-weight: 700;
+            color: #FFFDE7;
+            line-height: 1.35;
+        }
+
+        .selam-buton {
+            background-color: #FBC02D;
+            color: #1B2631;
+            border: none;
+            border-radius: 12px;
+            padding: 9px 16px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            cursor: pointer;
+            touch-action: manipulation;
+            box-shadow: 0 4px 0 #C49000;
+        }
+
+        .op-blok {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .op-buton {
+            background-color: #E53935;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 12px;
+            padding: 9px 22px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+            touch-action: manipulation;
+            box-shadow: 0 4px 0 #9A0007;
+        }
+
+        .op-alt-yazi {
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: #FFCDD2;
         }
 
         .pedal-grubu {
@@ -212,472 +591,447 @@
             gap: 10px;
         }
 
-        .pedal {
+        .pedal-buton {
             border: none;
-            border-radius: 14px;
-            padding: 14px;
-            font-size: 0.95rem;
+            border-radius: 16px;
+            padding: 15px 12px;
+            font-size: 0.98rem;
             font-weight: 800;
-            color: #FFFFFF;
+            letter-spacing: 1px;
             cursor: pointer;
             touch-action: none;
         }
 
-        .fren { background-color: #D32F2F; }
-        .gaz { background-color: #2E7D32; }
+        .fren-buton {
+            background-color: #D32F2F;
+            color: #FFFFFF;
+            box-shadow: 0 5px 0 #8E0000;
+        }
+
+        .gaz-buton {
+            background-color: #2E7D32;
+            color: #FFFFFF;
+            box-shadow: 0 5px 0 #1B5E20;
+        }
+
+        .oyun-gecis-buton {
+            margin-top: 12px;
+            background-color: #0277BD;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 16px;
+            padding: 14px 24px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+            touch-action: manipulation;
+            width: 100%;
+            box-shadow: 0 5px 0 #004C8C;
+        }
 
         .sayim-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 8px;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
 
         .sayim-birim {
             background-color: var(--bg-vanilya);
             border: 1px solid var(--sinir);
-            border-radius: 14px;
-            padding: 10px 4px;
+            border-radius: 16px;
+            padding: 12px 6px;
         }
 
         .sayim-sayi {
-            font-size: 1.25rem;
+            font-size: 1.35rem;
             font-weight: 800;
+            color: var(--kahve-koyu);
+            line-height: 1.2;
         }
 
         .sayim-etiket {
-            font-size: 0.68rem;
+            font-size: 0.7rem;
+            font-weight: 600;
             color: var(--kahve-orta);
-            margin-top: 2px;
+            margin-top: 4px;
+        }
+
+        .sayim-durum {
+            font-size: 0.82rem;
+            color: var(--kahve-orta);
+            line-height: 1.45;
         }
 
         .dilek-kutu {
             display: none;
-            margin-top: 16px;
+            margin-top: 18px;
         }
 
         .dilek-kutu.acik {
             display: block;
+            animation: yumusakGecis 0.45s ease forwards;
+        }
+
+        .dilek-metin {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--kahve-koyu);
+            line-height: 1.55;
+        }
+
+        .ikincil-buton {
+            background: transparent;
+            border: 1px solid var(--kahve-orta);
+            color: var(--kahve-koyu);
+            padding: 11px 22px;
+            border-radius: 13px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            touch-action: manipulation;
+            margin-top: 16px;
         }
     </style>
 </head>
 <body>
 
-    <section class="ekran aktif" id="ekran-kurulum">
-        <div class="kart">
-            <h1 class="baslik">Ana Ekrana Ekle</h1>
-            <p class="aciklama">iPhone'da tam ekran açmak için ana ekranına ekleyebilir veya hemen devam edebilirsin.</p>
-            <button type="button" class="ana-buton" id="btnRehber">Ana Ekrana Ekle</button>
-            <button type="button" class="ikincil-buton" id="btnDevamKurulum">Devam Et</button>
-            <div class="rehber-kutu" id="rehberKutu">
-                1. Safari'de <strong>Paylaş</strong> simgesine bas.<br>
-                2. <strong>Ana Ekrana Ekle</strong> de.<br>
-                3. Sağ üstten <strong>Ekle</strong>'ye dokun.
+    <div class="sahne-arasi" id="sahneArasi" aria-hidden="true">
+        <div class="sahne-nokta"></div>
+    </div>
+
+    <section class="ekran" id="ekran-kurulum">
+        <div class="kurulum-kart">
+            <h1 class="kurulum-baslik">Lütfen uygulamayı ana ekranınıza ekleyin</h1>
+            <p class="kurulum-aciklama">Sürprizi iPhone'unda tam ekran ve uygulama gibi açabilmen için önce ana ekranına eklemen gerekiyor.</p>
+            <button type="button" class="ana-buton" id="btnAnaEkranRehber">Ana Ekrana Ekle</button>
+            <button type="button" class="ikincil-buton" id="btnTarayiciDevam">Tarayıcıda Devam Et</button>
+            <div class="iphone-rehber" id="iphoneRehber">
+                <strong>iPhone'da nasıl eklenir?</strong><br>
+                1. Safari'nin altındaki <strong>Paylaş</strong> simgesine dokun.<br>
+                2. <strong>"Ana Ekrana Ekle"</strong> seçeneğine bas.<br>
+                3. Sağ üstten <strong>"Ekle"</strong> de; ardından ana ekrandaki <strong>2027</strong> simgesine dokunarak gir.
             </div>
         </div>
     </section>
 
     <section class="ekran" id="ekran-intro">
-        <div class="kart">
-            <div class="intro-metin">İBRAHİM CEVDET BOZKURT GURURLA SUNAR</div>
-        </div>
+        <div class="intro-metin">İBRAHİM CEVDET BOZKURT GURURLA SUNAR</div>
     </section>
 
-    <section class="ekran" id="ekran-giris">
-        <div class="kart">
-            <h1 class="baslik">2027'ye Hoş Geldin</h1>
-            <p class="aciklama">Melike Ebrar için hazırlanan küçük yolculuk.</p>
-            <button type="button" class="ana-buton" id="btnBasla">BAŞLA</button>
-        </div>
-    </section>
+    <main class="ekran" id="ekran-giris">
+        <span class="minik-etiket">Melike Ebrar</span>
+        <h1 class="ana-baslik">2027'ye Hoş Geldin</h1>
+        <p class="alt-aciklama">Senin için hazırladığım küçük bir yolculuk...</p>
+        <button type="button" class="ana-buton" id="btnBasla">BAŞLA</button>
+    </main>
 
     <section class="ekran" id="ekran-sifre">
-        <div class="kart">
-            <h2 class="baslik">Şifre</h2>
-            <p class="aciklama">Devam etmek için şifreyi gir.</p>
-            <input type="text" id="sifreInput" class="sifre-input" placeholder="Şifreyi yaz..." autocomplete="off">
+        <div class="sifre-kutu">
+            <h2 class="sifre-baslik">Şifre</h2>
+            <p class="sifre-aciklama">Devam etmek için özel şifreyi gir.</p>
+            <input
+                type="text"
+                id="sifreGirdisi"
+                class="sifre-input"
+                placeholder="Şifreyi yaz..."
+                autocomplete="off"
+                autocapitalize="none"
+            >
             <div class="hata-mesaji" id="sifreHata"></div>
-            <button type="button" class="ana-buton" id="btnSifre">GİRİŞ</button>
+            <button type="button" class="ana-buton" id="btnSifreGiris">GİRİŞ</button>
         </div>
     </section>
 
     <section class="ekran" id="ekran-tarih">
-        <div class="kart">
-            <h2 class="baslik" id="tarihAna">26 Haziran 2025'ten bu yana</h2>
-            <p class="aciklama" id="tarihAlt">Birlikte geçen günler</p>
-            <button type="button" class="ana-buton" id="btnAnilar">ANILARA GEÇ</button>
+        <div class="tarih-kutu">
+            <div class="tarih-ana-metin" id="tarihAnaMetin">Tam olarak 1 yıl 6 ay 6 gün oldu</div>
+            <div class="tarih-alt-metin" id="tarihAltMetin">26 Haziran 2025'ten bu yana</div>
         </div>
+        <button type="button" class="ana-buton" id="btnTarihDevam">DEVAM</button>
     </section>
 
     <section class="ekran" id="ekran-anilar">
-        <div class="kart">
-            <div class="aciklama" id="aniSayac" style="margin-bottom:8px;">1 / 5</div>
-            <div class="baslik" id="aniTarih" style="font-size:1.15rem;">26 Haziran 2025</div>
-            <img id="aniFoto" class="ani-foto" src="1.jpg" alt="Anı fotoğrafı">
-            <p class="aciklama" id="aniNot">ilk çıkma teklifim :)</p>
-            <button type="button" class="ana-buton" id="btnSonrakiAni">SONRAKİ</button>
+        <div class="ani-ust-bilgi">
+            <span id="aniSayac">1 / 5</span>
+            <button type="button" class="buyut-buton" id="btnYakinGor">Yakın Gör</button>
         </div>
+        <div class="ani-kart" id="aniKart">
+            <div class="ani-tarih" id="aniTarih">26 Haziran 2025</div>
+            <div class="ani-foto-cerceve">
+                <img id="aniFoto" class="ani-foto" src="1.jpg" alt="Anı fotoğrafı">
+            </div>
+            <div class="ani-not" id="aniNot">ilk çıkma teklifim :)</div>
+        </div>
+        <div class="ani-ipucu">Sıradaki fotoğrafa geçmek için karta veya butona dokun</div>
+        <button type="button" class="ana-buton" id="aniIleriButon">SONRAKİ</button>
     </section>
 
     <section class="ekran" id="ekran-mola">
-        <div class="kart">
-            <h2 class="baslik">Küçük Bir Mola</h2>
-            <p class="aciklama">Buraya kadar geldiysen bir öpücüğü hak ettin.</p>
-            <button type="button" class="ana-buton" id="btnOpucuk">💋 Öpücüğe Dokun</button>
-            <p class="aciklama" id="opucukYazi" style="margin-top:12px; margin-bottom:18px;">Henüz dokunulmadı</p>
-            <button type="button" class="ikincil-buton" id="btnMolaDevam">Anılara Devam Et</button>
+        <div class="mola-cerceve">
+            <span class="mola-ust-rozet">Küçük Bir Mola</span>
+            <h2 class="mola-metin">Buraya kadar geldiysen bi öpücüğü hakettin</h2>
+            <div class="opucuk-alan" id="opucukAlan">
+                <div class="opucuk-simge" id="opucukSimge">💋</div>
+                <div class="opucuk-durum" id="opucukDurum">Öpücüğüne dokunup incele</div>
+            </div>
+            <div class="mola-detay-not">
+                Acele etme, biraz soluklan. Hazır olunca aşağıdan anılara devam edebilirsin.
+            </div>
         </div>
+        <button type="button" class="ana-buton" id="btnMolaDevam">Hadi anılara devam edelim</button>
     </section>
 
-    <section class="ekran" id="ekran-not">
-        <div class="kart">
-            <h2 class="baslik">Yeni Yıla Girerken</h2>
-            <p class="aciklama">Yeni yıla girerken aramızdaki kilometreleri hiç sevmiyorum ama bu yılın da en güzel yanının sen olacağını biliyorum.</p>
-            <button type="button" class="ana-buton" id="btnTest">TESTE GEÇ</button>
+    <div class="buyuk-pencere" id="buyukPencere">
+        <img id="buyukGorsel" class="buyuk-gorsel" src="" alt="Büyütülmüş anı">
+        <button type="button" class="kapat-buton" id="btnBuyukKapat">Kapat</button>
+    </div>
+
+    <section class="ekran" id="ekran-yeniyil-not">
+        <div class="not-kutu">
+            <div class="not-baslik">Yeni Yıla Girerken</div>
+            <p class="not-metin">Yeni yıla girerken aramızdaki kilometreleri hiç sevmiyorum ama bu yılın da en güzel yanının sen olacağını biliyorum. Bugün yan yana olamasak da aklımın ve kalbimin en sakin, en sıcak yeri yine sensin.</p>
         </div>
+        <button type="button" class="ana-buton" id="btnTesteGec">TESTE GEÇ</button>
     </section>
 
     <section class="ekran" id="ekran-test">
-        <div class="kart">
-            <h2 class="baslik">Mini Test</h2>
-            <p class="aciklama">Bu bölüm hazır, doğrudan sürüş oyununa geçebilirsin.</p>
-            <button type="button" class="ana-buton" id="btnOyun">OYUNA GEÇ</button>
+        <div class="test-kutu">
+            <h2>Mini Test</h2>
+            <p>Bu bölümün soruları ve detayları için hazırlık aşamasındayız. Hazır olunca buradan devam edeceğiz.</p>
         </div>
+        <button type="button" class="ana-buton" id="btnOyunaGec">OYUNA GEÇ</button>
     </section>
 
     <section class="ekran" id="ekran-oyun">
         <div class="oyun-govde">
-            <div class="oyun-ust">
-                <span id="oyunRozet">Batman → İstanbul • %0</span>
-                <span id="oyunBenzin">⛽ %100</span>
+            <div class="oyun-ust-panel">
+                <span class="oyun-rozet" id="oyunMesafeRozet">Batman → İstanbul • %0</span>
+                <div class="benzin-kutusu">
+                    <span>⛽</span>
+                    <div class="benzin-bar-dis">
+                        <div class="benzin-bar-ic" id="benzinBarIc"></div>
+                    </div>
+                    <span id="benzinYuzde">100%</span>
+                </div>
             </div>
-            <canvas id="oyunCanvas" class="oyun-canvas" width="340" height="250"></canvas>
-            <div class="oyun-olay" id="oyunOlay">GAZ'a basılı tutarak yola çık!</div>
+
+            <canvas id="haritaCanvas" class="oyun-canvas" width="360" height="265"></canvas>
+
+            <div class="oyun-olay-alani" id="oyunOlayAlani">
+                <div class="oyun-durum-yazi" id="oyunDurumYazi">GAZ'a basılı tut, Batman'den İstanbul'a sür!</div>
+            </div>
+
             <div class="pedal-grubu" id="pedalGrubu">
-                <button type="button" class="pedal fren" id="btnFren">FREN</button>
-                <button type="button" class="pedal gaz" id="btnGaz">GAZ</button>
+                <button type="button" class="pedal-buton fren-buton" id="frenButon">FREN</button>
+                <button type="button" class="pedal-buton gaz-buton" id="gazButon">GAZ</button>
             </div>
-            <button type="button" class="ana-buton" id="btnSayimGec" style="display:none; margin-top:10px; max-width:none;">Geri Sayıma Geç</button>
+
+            <button type="button" class="oyun-gecis-buton" id="geriSayimaGecButon" style="display: none;">Geri Sayıma Geç</button>
         </div>
     </section>
 
-    <section class="ekran" id="ekran-sayim">
-        <div class="kart">
-            <h2 class="baslik">2027'ye Geri Sayım</h2>
+    <section class="ekran" id="ekran-gerisayim">
+        <div class="sayim-kutu">
+            <div class="sayim-baslik">2027'ye Geri Sayım</div>
             <div class="sayim-grid">
-                <div class="sayim-birim"><div class="sayim-sayi" id="sGun">00</div><div class="sayim-etiket">GÜN</div></div>
-                <div class="sayim-birim"><div class="sayim-sayi" id="sSaat">00</div><div class="sayim-etiket">SAAT</div></div>
-                <div class="sayim-birim"><div class="sayim-sayi" id="sDakika">00</div><div class="sayim-etiket">DAKİKA</div></div>
-                <div class="sayim-birim"><div class="sayim-sayi" id="sSaniye">00</div><div class="sayim-etiket">SANİYE</div></div>
+                <div class="sayim-birim">
+                    <div class="sayim-sayi" id="sayimGun">00</div>
+                    <div class="sayim-etiket">GÜN</div>
+                </div>
+                <div class="sayim-birim">
+                    <div class="sayim-sayi" id="sayimSaat">00</div>
+                    <div class="sayim-etiket">SAAT</div>
+                </div>
+                <div class="sayim-birim">
+                    <div class="sayim-sayi" id="sayimDakika">00</div>
+                    <div class="sayim-etiket">DAKİKA</div>
+                </div>
+                <div class="sayim-birim">
+                    <div class="sayim-sayi" id="sayimSaniye">00</div>
+                    <div class="sayim-etiket">SANİYE</div>
+                </div>
             </div>
-            <button type="button" class="ana-buton" id="btnDilek" disabled>DİLEĞİ GÖR</button>
-            <div class="dilek-kutu" id="dilekKutu">
-                <p class="aciklama" style="margin-top:14px; margin-bottom:0; font-weight:700; color:var(--kahve-koyu);">2027'den tek dileğim umarım bu yıl seninle buluşabiliriz.</p>
-            </div>
-            <button type="button" class="ikincil-buton" id="btnBasaDon">Başa Dön</button>
+            <div class="sayim-durum" id="sayimDurum">00:00 olduğunda dilek butonu açılacak.</div>
         </div>
+
+        <button type="button" class="ana-buton" id="dilekGorButon" disabled>DİLEĞİ GÖR</button>
+
+        <div class="dilek-kutu" id="dilekKutu">
+            <div class="dilek-etiket">2027 Dileğim</div>
+            <div class="dilek-metin">2027den tek dileğim umarım bu yıl seninle buluşabiliriz</div>
+        </div>
+
+        <button type="button" class="ikincil-buton" id="btnAnaMenu">Ana Menüye Dön</button>
     </section>
 
     <script>
-        const BASLANGIC = new Date(2025, 5, 26);
-        const HEDEF_2027 = new Date(2027, 0, 1, 0, 0, 0);
-        const ANILAR = [
-            { foto: '1.jpg', tarih: '26 Haziran 2025', not: 'ilk çıkma teklifim :)' },
-            { foto: '2.jpg', tarih: '26 Temmuz 2025', not: '1. ay kutlama mesajın , hala özlüyorum' },
-            { foto: '3.jpg', tarih: '5 Şubat 2026', not: 'doğum günümü kutladığın mesaj' },
-            { foto: '4.jpg', tarih: '14 Şubat 2026', not: 'sevgililer gününde de unutmadın bizi aşkım' },
-            { foto: '5.jpg', tarih: '26 Haziran 2026', not: '1. yıl mesajın' }
-        ];
+        (function () {
+            var BASLANGIC_TARIHI = new Date(2025, 5, 26);
+            var HEDEF_2027 = new Date(2027, 0, 1, 0, 0, 0);
+            var MOLA_SONRASI_INDEKS = 2;
+            var TEST_MODU_DILEK_ACIK = false;
 
-        let aniIndex = 0;
-        let molaGosterildi = false;
-        let opucukSayac = 0;
-        let oyunRaf = null;
-        let sonZaman = 0;
-        let durum = {
-            aktif: false,
-            ilerleme: 0,
-            hiz: 0,
-            benzin: 100,
-            gaz: false,
-            fren: false,
-            sivasDurdu: false,
-            sivasSelam: false,
-            benzinBitti: false,
-            benzinFullendi: false,
-            istanbul: false
-        };
-
-        function ekranAc(id) {
-            if (id !== 'ekran-oyun') {
-                durum.aktif = false;
-                if (oyunRaf) cancelAnimationFrame(oyunRaf);
-            }
-            document.querySelectorAll('.ekran').forEach(el => el.classList.remove('aktif'));
-            const hedef = document.getElementById(id) || document.getElementById('ekran-kurulum');
-            hedef.classList.add('aktif');
-        }
-
-        function introAcSonraGiris() {
-            ekranAc('ekran-intro');
-            setTimeout(() => {
-                if (document.getElementById('ekran-intro').classList.contains('aktif')) {
-                    ekranAc('ekran-giris');
-                }
-            }, 2200);
-        }
-
-        function tarihMetniGuncelle() {
-            const simdi = new Date();
-            const gunFark = Math.max(0, Math.floor((simdi - BASLANGIC) / 86400000));
-            document.getElementById('tarihAlt').textContent = gunFark + ' gün • 26 Haziran 2025\'ten bu yana';
-        }
-
-        function sayimGuncelle() {
-            const fark = HEDEF_2027.getTime() - Date.now();
-            const btnDilek = document.getElementById('btnDilek');
-            if (fark <= 0) {
-                ['sGun', 'sSaat', 'sDakika', 'sSaniye'].forEach(id => {
-                    document.getElementById(id).textContent = '00';
-                });
-                btnDilek.disabled = false;
-                return;
-            }
-            const sn = Math.floor(fark / 1000);
-            document.getElementById('sGun').textContent = String(Math.floor(sn / 86400)).padStart(2, '0');
-            document.getElementById('sSaat').textContent = String(Math.floor((sn % 86400) / 3600)).padStart(2, '0');
-            document.getElementById('sDakika').textContent = String(Math.floor((sn % 3600) / 60)).padStart(2, '0');
-            document.getElementById('sSaniye').textContent = String(sn % 60).padStart(2, '0');
-            btnDilek.disabled = true;
-        }
-
-        function aniGoster(i) {
-            const item = ANILAR[i];
-            document.getElementById('aniSayac').textContent = (i + 1) + ' / ' + ANILAR.length;
-            document.getElementById('aniTarih').textContent = item.tarih;
-            document.getElementById('aniFoto').src = item.foto;
-            document.getElementById('aniNot').textContent = item.not;
-            document.getElementById('btnSonrakiAni').textContent = i === ANILAR.length - 1 ? 'DEVAM' : 'SONRAKİ';
-        }
-
-        function yolNoktasi(t) {
-            const p0 = { x: 50, y: 210 };
-            const p1 = { x: 140, y: 165 };
-            const p2 = { x: 240, y: 115 };
-            const p3 = { x: 85, y: 50 };
-            const u = 1 - t;
-            return {
-                x: u * u * u * p0.x + 3 * u * u * t * p1.x + 3 * u * t * t * p2.x + t * t * t * p3.x,
-                y: u * u * u * p0.y + 3 * u * u * t * p1.y + 3 * u * t * t * p2.y + t * t * t * p3.y
-            };
-        }
-
-        function oyunCiz() {
-            const canvas = document.getElementById('oyunCanvas');
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#558B2F';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.strokeStyle = '#37474F';
-            ctx.lineWidth = 14;
-            ctx.beginPath();
-            for (let i = 0; i <= 50; i++) {
-                const pt = yolNoktasi(i / 50);
-                if (i === 0) ctx.moveTo(pt.x, pt.y);
-                else ctx.lineTo(pt.x, pt.y);
-            }
-            ctx.stroke();
-
-            const pts = [
-                { t: 0, ad: 'Batman', renk: '#FF7043' },
-                { t: 0.42, ad: 'Sivas', renk: '#FDD835' },
-                { t: 1, ad: 'İstanbul', renk: '#E53935' }
+            var ANILAR = [
+                { foto: '1.jpg', tarih: '26 Haziran 2025', not: 'ilk çıkma teklifim :)', egim: '-1.5deg', kaydirX: '-4px' },
+                { foto: '2.jpg', tarih: '26 Temmuz 2025', not: '1. ay kutlama mesajın , hala özlüyorum', egim: '1.8deg', kaydirX: '5px' },
+                { foto: '3.jpg', tarih: '5 Şubat 2026', not: 'doğum günümü kutladığın mesaj , hayatımda aldığım en güzel mesajlardan biri , daha iyileride senden gelmişti zaten', egim: '-1.2deg', kaydirX: '3px' },
+                { foto: '4.jpg', tarih: '14 Şubat 2026', not: 'sevgililer gününde de unutmadın bizi aşkım', egim: '1.4deg', kaydirX: '-5px' },
+                { foto: '5.jpg', tarih: '26 Haziran 2026', not: '1. yıl mesajın ama aramız o zamanlar birazcık kavgalıydı , biz yinede iyi tarafına bakalım hayatım', egim: '-1.8deg', kaydirX: '4px' }
             ];
-            pts.forEach(p => {
-                const pt = yolNoktasi(p.t);
-                ctx.fillStyle = p.renk;
-                ctx.beginPath();
-                ctx.arc(pt.x, pt.y, 6, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.fillStyle = '#FFFFFF';
-                ctx.font = 'bold 11px sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText(p.ad, pt.x, pt.y - 10);
-            });
 
-            const araba = yolNoktasi(durum.ilerleme);
-            ctx.fillStyle = '#FF5252';
-            ctx.fillRect(araba.x - 10, araba.y - 7, 20, 14);
-        }
+            var aktifAniIndeksi = 0;
+            var molaGosterildi = false;
+            var gecisKilidi = false;
+            var gecisZamanlayici = null;
+            var opucukSayisi = 0;
+            var geriSayimTamamlandi = false;
 
-        function oyunDongu(now) {
-            if (!durum.aktif) return;
-            const dt = Math.min(0.05, Math.max(0.001, (now - sonZaman) / 1000));
-            sonZaman = now;
+            var SIVAS_ESIK = 0.42;
+            var BENZIN_BITIS_ESIK = 0.70;
 
-            const kilit = (durum.sivasDurdu && !durum.sivasSelam) || durum.benzinBitti;
-            if (!kilit && !durum.istanbul) {
-                if (durum.gaz && durum.benzin > 0) durum.hiz = Math.min(0.25, durum.hiz + 0.35 * dt);
-                else if (durum.fren) durum.hiz = Math.max(0, durum.hiz - 0.5 * dt);
-                else durum.hiz = Math.max(0, durum.hiz - 0.18 * dt);
-            } else {
-                durum.hiz = 0;
-            }
-
-            if (durum.hiz > 0) {
-                const onceki = durum.ilerleme;
-                durum.ilerleme = Math.min(1, durum.ilerleme + durum.hiz * dt);
-
-                if (!durum.benzinFullendi) {
-                    durum.benzin = Math.max(0, 100 - Math.min(1, durum.ilerleme / 0.7) * 100);
-                }
-
-                if (!durum.sivasDurdu && onceki < 0.42 && durum.ilerleme >= 0.42) {
-                    durum.ilerleme = 0.42;
-                    durum.hiz = 0;
-                    durum.sivasDurdu = true;
-                    document.getElementById('oyunOlay').innerHTML = 'Sivas\'a vardık! <br><button type="button" class="ikincil-buton" id="btnSelam" style="color:#FFF;border-color:#FBC02D;">Memlekete Selam Ver</button>';
-                    document.getElementById('btnSelam').addEventListener('click', () => {
-                        durum.sivasSelam = true;
-                        document.getElementById('oyunOlay').textContent = 'Düt düüt! Selam verildi, GAZ\'a bas!';
-                    });
-                }
-
-                if (!durum.benzinBitti && !durum.benzinFullendi && onceki < 0.7 && durum.ilerleme >= 0.7) {
-                    durum.ilerleme = 0.7;
-                    durum.hiz = 0;
-                    durum.benzin = 0;
-                    durum.benzinBitti = true;
-                    document.getElementById('oyunOlay').innerHTML = 'Haydaa benzin bitti <br><button type="button" class="ikincil-buton" id="btnOp" style="color:#FFF;border-color:#FF8A80;">ÖP (Benzini Fuller)</button>';
-                    document.getElementById('btnOp').addEventListener('click', () => {
-                        durum.benzin = 100;
-                        durum.benzinBitti = false;
-                        durum.benzinFullendi = true;
-                        document.getElementById('oyunOlay').textContent = 'Benzin fullendi! İstanbul\'a sür!';
-                    });
-                }
-
-                if (durum.ilerleme >= 1) {
-                    durum.ilerleme = 1;
-                    durum.istanbul = true;
-                    document.getElementById('pedalGrubu').style.display = 'none';
-                    document.getElementById('btnSayimGec').style.display = 'block';
-                    document.getElementById('oyunOlay').textContent = 'İstanbul\'a ulaştık! ♥';
-                }
-            }
-
-            document.getElementById('oyunRozet').textContent = 'Batman → İstanbul • %' + Math.round(durum.ilerleme * 100);
-            document.getElementById('oyunBenzin').textContent = '⛽ %' + Math.round(durum.benzin);
-            oyunCiz();
-            oyunRaf = requestAnimationFrame(oyunDongu);
-        }
-
-        function oyunBaslat() {
-            if (oyunRaf) cancelAnimationFrame(oyunRaf);
-            durum = {
-                aktif: true,
+            var oyun = {
+                aktif: false,
                 ilerleme: 0,
                 hiz: 0,
+                gazBasili: false,
+                frenBasili: false,
                 benzin: 100,
-                gaz: false,
-                fren: false,
                 sivasDurdu: false,
-                sivasSelam: false,
-                benzinBitti: false,
+                sivasSelamVerildi: false,
+                benzinBittiDurdu: false,
                 benzinFullendi: false,
-                istanbul: false
+                istanbulBulusma: false,
+                kornaSayac: 0,
+                ziplamaZaman: 0,
+                rafId: null,
+                sonZaman: 0
             };
-            document.getElementById('pedalGrubu').style.display = 'grid';
-            document.getElementById('btnSayimGec').style.display = 'none';
-            document.getElementById('oyunOlay').textContent = 'GAZ\'a basılı tutarak yola çık!';
-            sonZaman = performance.now();
-            oyunCiz();
-            oyunRaf = requestAnimationFrame(oyunDongu);
-        }
 
-        document.getElementById('btnRehber').addEventListener('click', () => {
-            document.getElementById('rehberKutu').classList.add('acik');
-        });
-        document.getElementById('btnDevamKurulum').addEventListener('click', introAcSonraGiris);
-        document.getElementById('btnBasla').addEventListener('click', () => ekranAc('ekran-sifre'));
-
-        function sifreKontrol() {
-            const val = document.getElementById('sifreInput').value.trim().toLocaleLowerCase('tr').replace(/\s+/g, '');
-            if (val === '26haziran') {
-                document.getElementById('sifreHata').textContent = '';
-                document.getElementById('sifreInput').value = '';
-                tarihMetniGuncelle();
-                ekranAc('ekran-tarih');
-            } else {
-                document.getElementById('sifreHata').textContent = 'Şifre yanlış, tekrar dene.';
+            function yuvarlakKutuCiz(ctx, x, y, w, h, r) {
+                ctx.beginPath();
+                ctx.moveTo(x + r, y);
+                ctx.lineTo(x + w - r, y);
+                ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+                ctx.lineTo(x + w, y + h - r);
+                ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+                ctx.lineTo(x + r, y + h);
+                ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+                ctx.lineTo(x, y + r);
+                ctx.quadraticCurveTo(x, y, x + r, y);
+                ctx.closePath();
             }
-        }
-        document.getElementById('btnSifre').addEventListener('click', sifreKontrol);
-        document.getElementById('sifreInput').addEventListener('keydown', e => {
-            if (e.key === 'Enter') sifreKontrol();
-        });
 
-        document.getElementById('btnAnilar').addEventListener('click', () => {
-            aniIndex = 0;
-            molaGosterildi = false;
-            aniGoster(0);
-            ekranAc('ekran-anilar');
-        });
-
-        document.getElementById('btnSonrakiAni').addEventListener('click', () => {
-            if (!molaGosterildi && aniIndex === 1) {
-                molaGosterildi = true;
-                opucukSayac = 0;
-                document.getElementById('opucukYazi').textContent = 'Henüz dokunulmadı';
-                ekranAc('ekran-mola');
-                return;
+            function kornaCal() {
+                oyun.kornaSayac = 24;
+                try {
+                    var AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    var ctx = new AudioCtx();
+                    var now = ctx.currentTime;
+                    var freqs = [390, 465];
+                    for (var i = 0; i < freqs.length; i++) {
+                        var osc = ctx.createOscillator();
+                        var gain = ctx.createGain();
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(freqs[i], now + i * 0.14);
+                        gain.gain.setValueAtTime(0.08, now + i * 0.14);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.13);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + i * 0.14);
+                        osc.stop(now + i * 0.14 + 0.14);
+                    }
+                } catch (e) {}
             }
-            if (aniIndex < ANILAR.length - 1) {
-                aniIndex += 1;
-                aniGoster(aniIndex);
-            } else {
-                ekranAc('ekran-not');
+
+            function birliktelikSuresiniGuncelle() {
+                var simdi = new Date();
+                var bugun = new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate());
+                var yil = bugun.getFullYear() - BASLANGIC_TARIHI.getFullYear();
+                var ay = bugun.getMonth() - BASLANGIC_TARIHI.getMonth();
+                var gun = bugun.getDate() - BASLANGIC_TARIHI.getDate();
+
+                if (gun < 0) {
+                    gun += new Date(bugun.getFullYear(), bugun.getMonth(), 0).getDate();
+                    ay -= 1;
+                }
+                if (ay < 0) {
+                    ay += 12;
+                    yil -= 1;
+                }
+                if (yil < 0) { yil = 0; ay = 0; gun = 0; }
+
+                var toplamGun = Math.max(0, Math.floor((bugun - BASLANGIC_TARIHI) / 86400000));
+                var parcalar = [];
+                if (yil > 0) parcalar.push(yil + ' yıl');
+                if (ay > 0) parcalar.push(ay + ' ay');
+                if (gun > 0 || parcalar.length === 0) parcalar.push(gun + ' gün');
+
+                var anaMetin = document.getElementById('tarihAnaMetin');
+                var altMetin = document.getElementById('tarihAltMetin');
+                if (anaMetin) anaMetin.textContent = 'Tam olarak ' + parcalar.join(' ') + ' oldu';
+                if (altMetin) altMetin.textContent = toplamGun + " gün • 26 Haziran 2025'ten bu yana";
             }
-        });
 
-        document.getElementById('btnOpucuk').addEventListener('click', () => {
-            opucukSayac += 1;
-            document.getElementById('opucukYazi').textContent = opucukSayac + ' öpücük kabul edildi :)';
-        });
+            function ikiBasamak(n) {
+                var s = String(Math.max(0, n));
+                return s.length < 2 ? '0' + s : s;
+            }
 
-        document.getElementById('btnMolaDevam').addEventListener('click', () => {
-            aniIndex = 2;
-            aniGoster(2);
-            ekranAc('ekran-anilar');
-        });
+            function geriSayimiGuncelle() {
+                var farkMs = HEDEF_2027.getTime() - Date.now();
+                var butonEl = document.getElementById('dilekGorButon');
+                var durumEl = document.getElementById('sayimDurum');
 
-        document.getElementById('btnTest').addEventListener('click', () => ekranAc('ekran-test'));
-        document.getElementById('btnOyun').addEventListener('click', () => {
-            ekranAc('ekran-oyun');
-            oyunBaslat();
-        });
+                if (farkMs <= 0) {
+                    var ids = ['sayimGun', 'sayimSaat', 'sayimDakika', 'sayimSaniye'];
+                    for (var i = 0; i < ids.length; i++) {
+                        var el = document.getElementById(ids[i]);
+                        if (el) el.textContent = '00';
+                    }
+                    geriSayimTamamlandi = true;
+                    if (butonEl) butonEl.disabled = false;
+                    if (durumEl) durumEl.textContent = '00:00 oldu! Dileğini görebilirsin.';
+                    return;
+                }
 
-        document.getElementById('btnGaz').addEventListener('pointerdown', () => durum.gaz = true);
-        document.getElementById('btnGaz').addEventListener('pointerup', () => durum.gaz = false);
-        document.getElementById('btnGaz').addEventListener('pointerleave', () => durum.gaz = false);
-        document.getElementById('btnFren').addEventListener('pointerdown', () => durum.fren = true);
-        document.getElementById('btnFren').addEventListener('pointerup', () => durum.fren = false);
-        document.getElementById('btnFren').addEventListener('pointerleave', () => durum.fren = false);
+                var toplamSaniye = Math.floor(farkMs / 1000);
+                var gEl = document.getElementById('sayimGun');
+                var sEl = document.getElementById('sayimSaat');
+                var dEl = document.getElementById('sayimDakika');
+                var snEl = document.getElementById('sayimSaniye');
 
-        document.getElementById('btnSayimGec').addEventListener('click', () => {
-            sayimGuncelle();
-            ekranAc('ekran-sayim');
-        });
+                if (gEl) gEl.textContent = ikiBasamak(Math.floor(toplamSaniye / 86400));
+                if (sEl) sEl.textContent = ikiBasamak(Math.floor((toplamSaniye % 86400) / 3600));
+                if (dEl) dEl.textContent = ikiBasamak(Math.floor((toplamSaniye % 3600) / 60));
+                if (snEl) snEl.textContent = ikiBasamak(toplamSaniye % 60);
 
-        document.getElementById('btnDilek').addEventListener('click', () => {
-            document.getElementById('dilekKutu').classList.add('acik');
-        });
+                geriSayimTamamlandi = false;
+                if (butonEl) butonEl.disabled = !TEST_MODU_DILEK_ACIK;
+                if (durumEl) {
+                    durumEl.textContent = TEST_MODU_DILEK_ACIK
+                        ? 'Test modu açık: Dileği Gör butonu aktif.'
+                        : '00:00 olmadan bu buton açılmaz.';
+                }
+            }
 
-        document.getElementById('btnBasaDon').addEventListener('click', () => ekranAc('ekran-giris'));
+            function dilegiAc() {
+                if (!geriSayimTamamlandi && !TEST_MODU_DILEK_ACIK) return;
+                var dilekKutu = document.getElementById('dilekKutu');
+                if (dilekKutu) dilekKutu.classList.add('acik');
+            }
 
-        tarihMetniGuncelle();
-        sayimGuncelle();
-        setInterval(sayimGuncelle, 1000);
-    </script>
-</body>
-</html>
+            function oyunDurumAyarla(mesaj, aksiyonHtml) {
+                var alan = document.getElementById('oyunOlayAlani');
+                if (!alan) return;
+                alan.innerHTML = '<div class="oyun-durum-yazi">' + mesaj + '</div>' + (aksiyonHtml || '');
+
+                var selamBtn = document.getElementById('btnSivasSelam');
+                if (selamBtn) {
+                    selamBtn.addEventListener('click', function () {
+                        if (oyun.sivasSelamVerildi) return;
+                        oyun.sivasSelamVerildi = true;
+                        kornaCal();
+                        oyunDurumAyarla("Düt düüt! Sivas'a selam verildi!
