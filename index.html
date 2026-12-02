@@ -47,13 +47,51 @@
             user-select: none;
         }
 
+        /* === SAHNE ARASI YUMUSAK PERDE === */
+        .sahne-arasi {
+            position: fixed;
+            inset: 0;
+            background-color: var(--bg-vanilya);
+            z-index: 80;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+
+        .sahne-arasi.aktif {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .sahne-nokta {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--kahve-orta);
+            animation: nefesNokta 0.65s ease-in-out infinite alternate;
+        }
+
+        @keyframes nefesNokta {
+            from {
+                opacity: 0.35;
+                transform: scale(0.85);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
         /* === EKRAN GECISLERI === */
         .ekran {
             display: none;
             width: 100%;
             max-width: 390px;
             text-align: center;
-            animation: yumusakGecis 0.35s ease forwards;
+            animation: yumusakGecis 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         .ekran.aktif {
@@ -66,7 +104,7 @@
         @keyframes yumusakGecis {
             from {
                 opacity: 0;
-                transform: translateY(10px);
+                transform: translateY(14px);
             }
             to {
                 opacity: 1;
@@ -123,7 +161,7 @@
 
         .iphone-rehber.acik {
             display: block;
-            animation: yumusakGecis 0.25s ease;
+            animation: yumusakGecis 0.3s ease;
         }
 
         /* === ANA MENU === */
@@ -168,7 +206,7 @@
             letter-spacing: 0.8px;
             cursor: pointer;
             box-shadow: 0 6px 0 var(--kahve-buton-basili);
-            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
             width: 100%;
             max-width: 260px;
         }
@@ -248,6 +286,92 @@
             color: var(--kahve-orta);
         }
 
+        /* === MOLA / OPUCUK EKRANI (DETAYLI & INCELEMELIK) === */
+        .mola-cerceve {
+            background-color: var(--kart-krem);
+            border: 1px solid var(--sinir);
+            border-radius: 30px;
+            padding: 24px 20px 22px;
+            width: 100%;
+            margin-bottom: 22px;
+            box-shadow: 0 12px 24px rgba(74, 55, 40, 0.08);
+            position: relative;
+        }
+
+        .mola-ust-rozet {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: var(--kahve-orta);
+            background-color: var(--bg-vanilya);
+            border: 1px solid var(--sinir);
+            padding: 5px 12px;
+            border-radius: 99px;
+            margin-bottom: 16px;
+        }
+
+        .mola-metin {
+            font-size: 1.32rem;
+            font-weight: 700;
+            color: var(--kahve-koyu);
+            line-height: 1.42;
+            margin-bottom: 18px;
+            padding: 0 4px;
+        }
+
+        .opucuk-alan {
+            background-color: var(--bg-vanilya);
+            border: 1px solid var(--sinir);
+            border-radius: 22px;
+            padding: 18px 14px;
+            margin-bottom: 14px;
+            cursor: pointer;
+            transition: transform 0.16s ease, border-color 0.2s ease;
+        }
+
+        .opucuk-alan:active {
+            transform: scale(0.98);
+        }
+
+        .opucuk-simge {
+            font-size: 2.35rem;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            display: inline-block;
+            animation: opucukSalinim 2.2s ease-in-out infinite;
+        }
+
+        .opucuk-simge.dokunuldu {
+            transform: scale(1.22) rotate(-6deg);
+            transition: transform 0.22s ease;
+        }
+
+        @keyframes opucukSalinim {
+            0%, 100% {
+                transform: rotate(-4deg) scale(1);
+            }
+            50% {
+                transform: rotate(4deg) scale(1.06);
+            }
+        }
+
+        .opucuk-durum {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--kahve-orta);
+            min-height: 20px;
+        }
+
+        .mola-detay-not {
+            font-size: 0.8rem;
+            color: var(--kahve-orta);
+            line-height: 1.5;
+            border-top: 1px dashed var(--sinir);
+            padding-top: 12px;
+        }
+
         /* === ANILAR KARTLARI (HAFIF ASAGIDA, DENGELI & KIRPILMAYAN GORSEL) === */
         #ekran-anilar.aktif {
             justify-content: center;
@@ -287,7 +411,7 @@
             cursor: pointer;
             margin-bottom: 18px;
             box-shadow: 0 12px 24px rgba(74, 55, 40, 0.08);
-            transition: transform 0.25s ease;
+            transition: transform 0.28s ease;
         }
 
         .ani-kart:active {
@@ -415,6 +539,11 @@
 </head>
 <body>
 
+    <!-- EKRANLAR ARASI YUMUSAK SAHNE ARASI -->
+    <div class="sahne-arasi" id="sahneArasi" aria-hidden="true">
+        <div class="sahne-nokta"></div>
+    </div>
+
     <!-- SAFARI'DEN GIRILINCE GORUNEN KURULUM EKRANI -->
     <section class="ekran" id="ekran-kurulum">
         <div class="kurulum-kart">
@@ -443,7 +572,7 @@
         <h1 class="ana-baslik">2027'ye Hoş Geldin</h1>
         <p class="alt-aciklama">Senin için hazırladığım küçük bir yolculuk...</p>
 
-        <button class="ana-buton" onclick="ekranDegistir('ekran-sifre')">BAŞLA</button>
+        <button class="ana-buton" onclick="ekranDegistir('ekran-sifre', true)">BAŞLA</button>
     </main>
 
     <!-- SIFRE EKRANI -->
@@ -497,6 +626,25 @@
         <button class="ana-buton" id="aniIleriButon" onclick="sonrakiAni()">SONRAKİ</button>
     </section>
 
+    <!-- MOLA / OPUCUK EKRANI (2. FOTOĞRAFTAN SONRA) -->
+    <section class="ekran" id="ekran-mola">
+        <div class="mola-cerceve">
+            <span class="mola-ust-rozet">Küçük Bir Mola</span>
+            <h2 class="mola-metin">Buraya kadar geldiysen bi öpücüğü hakettin</h2>
+
+            <div class="opucuk-alan" onclick="opucukCondur()">
+                <div class="opucuk-simge" id="opucukSimge">💋</div>
+                <div class="opucuk-durum" id="opucukDurum">Öpücüğüne dokunup incele</div>
+            </div>
+
+            <div class="mola-detay-not">
+                Acele etme, biraz soluklan. Hazır olunca aşağıdan anılara devam edebilirsin.
+            </div>
+        </div>
+
+        <button class="ana-buton" onclick="molaSonrasiDevam()">Hadi anılara devam edelim</button>
+    </section>
+
     <!-- YAKIN INCELEME PENCERESI -->
     <div class="buyuk-pencere" id="buyukPencere" onclick="buyukGorselKapat()">
         <img id="buyukGorsel" class="buyuk-gorsel" src="" alt="Büyütülmüş anı">
@@ -511,13 +659,14 @@
         </div>
 
         <button class="ana-buton" onclick="anilariBaslat()">ANILARI TEKRAR İZLE</button>
-        <button class="ikincil-buton" onclick="ekranDegistir('ekran-giris')">Ana Menüye Dön</button>
+        <button class="ikincil-buton" onclick="ekranDegistir('ekran-giris', true)">Ana Menüye Dön</button>
     </section>
 
     <script>
         const BASLANGIC_TARIHI = new Date(2025, 5, 26); // 26 Haziran 2025
+        const MOLA_SONRASI_INDEKS = 2; // 2.jpg (indeks 1) gecildikten sonra 3.jpg (indeks 2)
 
-        // Sirasiyla 1.jpg -> 2.jpg -> 3.jpg -> 4.jpg -> 5.jpg
+        // Sirasiyla 1.jpg -> 2.jpg -> [MOLA EKRANI] -> 3.jpg -> 4.jpg -> 5.jpg
         const ANILAR = [
             {
                 foto: '1.jpg',
@@ -557,6 +706,9 @@
         ];
 
         let aktifAniIndeksi = 0;
+        let molaGosterildi = false;
+        let gecisKilidi = false;
+        let opucukSayisi = 0;
 
         function birliktelikSuresiniGuncelle() {
             const simdi = new Date();
@@ -623,6 +775,41 @@
             if (ileriButon) ileriButon.textContent = indeks === ANILAR.length - 1 ? 'BİTİR' : 'SONRAKİ';
         }
 
+        function molaEkraniniSifirla() {
+            opucukSayisi = 0;
+            const simge = document.getElementById('opucukSimge');
+            const durum = document.getElementById('opucukDurum');
+            if (simge) simge.classList.remove('dokunuldu');
+            if (durum) durum.textContent = 'Öpücüğüne dokunup incele';
+        }
+
+        function opucukCondur() {
+            opucukSayisi += 1;
+            const simge = document.getElementById('opucukSimge');
+            const durum = document.getElementById('opucukDurum');
+
+            if (simge) {
+                simge.classList.add('dokunuldu');
+                setTimeout(() => simge.classList.remove('dokunuldu'), 240);
+            }
+
+            if (durum) {
+                if (opucukSayisi === 1) {
+                    durum.textContent = 'Öpücük kabul edildi :)';
+                } else if (opucukSayisi === 2) {
+                    durum.textContent = 'Bir tane daha aldın, tamamdır';
+                } else {
+                    durum.textContent = `${opucukSayisi} öpücük oldu, yetmez mi?`;
+                }
+            }
+        }
+
+        function molaSonrasiDevam() {
+            aktifAniIndeksi = MOLA_SONRASI_INDEKS;
+            aniKartiniGoster(aktifAniIndeksi);
+            ekranDegistir('ekran-anilar', true);
+        }
+
         function buyukGorselAc() {
             const ani = ANILAR[aktifAniIndeksi];
             if (!ani) return;
@@ -639,33 +826,68 @@
 
         function anilariBaslat() {
             aktifAniIndeksi = 0;
+            molaGosterildi = false;
+            molaEkraniniSifirla();
             aniKartiniGoster(aktifAniIndeksi);
-            ekranDegistir('ekran-anilar');
+            ekranDegistir('ekran-anilar', true);
         }
 
         function sonrakiAni() {
+            if (!molaGosterildi && aktifAniIndeksi === 1) {
+                molaGosterildi = true;
+                molaEkraniniSifirla();
+                ekranDegistir('ekran-mola', true);
+                return;
+            }
+
             if (aktifAniIndeksi < ANILAR.length - 1) {
                 aktifAniIndeksi += 1;
                 aniKartiniGoster(aktifAniIndeksi);
             } else {
-                ekranDegistir('ekran-final');
+                ekranDegistir('ekran-final', true);
             }
         }
 
-        function ekranDegistir(hedefEkranId) {
-            if (hedefEkranId === 'ekran-tarih') {
-                birliktelikSuresiniGuncelle();
+        function ekranDegistir(hedefEkranId, sahneArasiKullan = false) {
+            if (gecisKilidi) return;
+
+            const uygula = () => {
+                if (hedefEkranId === 'ekran-tarih') {
+                    birliktelikSuresiniGuncelle();
+                }
+
+                const tumEkranlar = document.querySelectorAll('.ekran');
+                tumEkranlar.forEach(ekran => {
+                    ekran.classList.remove('aktif');
+                });
+
+                const hedef = document.getElementById(hedefEkranId) || document.getElementById('ekran-giris');
+                if (hedef) {
+                    hedef.classList.add('aktif');
+                }
+            };
+
+            if (!sahneArasiKullan) {
+                uygula();
+                return;
             }
 
-            const tumEkranlar = document.querySelectorAll('.ekran');
-            tumEkranlar.forEach(ekran => {
-                ekran.classList.remove('aktif');
-            });
-
-            const hedef = document.getElementById(hedefEkranId) || document.getElementById('ekran-giris');
-            if (hedef) {
-                hedef.classList.add('aktif');
+            const sahneArasi = document.getElementById('sahneArasi');
+            if (!sahneArasi) {
+                uygula();
+                return;
             }
+
+            gecisKilidi = true;
+            sahneArasi.classList.add('aktif');
+
+            setTimeout(() => {
+                uygula();
+                setTimeout(() => {
+                    sahneArasi.classList.remove('aktif');
+                    gecisKilidi = false;
+                }, 220);
+            }, 260);
         }
 
         function uygulamaModunuKontrolEt() {
@@ -673,15 +895,15 @@
                                     (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
 
             if (standaloneMod) {
-                ekranDegistir('ekran-intro');
+                ekranDegistir('ekran-intro', false);
                 setTimeout(() => {
                     const aktifIntro = document.getElementById('ekran-intro');
                     if (aktifIntro && aktifIntro.classList.contains('aktif')) {
-                        ekranDegistir('ekran-giris');
+                        ekranDegistir('ekran-giris', true);
                     }
                 }, 2500);
             } else {
-                ekranDegistir('ekran-kurulum');
+                ekranDegistir('ekran-kurulum', false);
             }
         }
 
@@ -700,7 +922,7 @@
             if (girilen === '26haziran') {
                 hata.textContent = '';
                 input.value = '';
-                ekranDegistir('ekran-tarih');
+                ekranDegistir('ekran-tarih', true);
             } else {
                 hata.textContent = 'Şifre yanlış, tekrar dene.';
             }
