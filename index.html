@@ -545,7 +545,6 @@
             <h1 class="kurulum-baslik">Lütfen uygulamayı ana ekranınıza ekleyin</h1>
             <p class="kurulum-aciklama">Sürprizi iPhone'unda tam ekran ve uygulama gibi açabilmen için önce ana ekranına eklemen gerekiyor.</p>
             <button type="button" class="ana-buton" id="btnAnaEkranRehber">Ana Ekrana Ekle</button>
-            <button type="button" class="ikincil-buton" id="btnTarayiciDevam">Tarayıcıda Devam Et</button>
             <div class="iphone-rehber" id="iphoneRehber">
                 <strong>iPhone'da nasıl eklenir?</strong><br>
                 1. Safari'nin altındaki <strong>Paylaş</strong> simgesine dokun.<br>
@@ -879,13 +878,6 @@
                     });
                 }
 
-                var btnTarayiciDevam = document.getElementById('btnTarayiciDevam');
-                if (btnTarayiciDevam) {
-                    btnTarayiciDevam.addEventListener('click', function () {
-                        introAkisiniBaslat(true);
-                    });
-                }
-
                 var btnBasla = document.getElementById('btnBasla');
                 if (btnBasla) {
                     btnBasla.addEventListener('click', function () {
@@ -908,147 +900,4 @@
                     }
                 }
                 if (btnSifreGiris) btnSifreGiris.addEventListener('click', sifreDogrula);
-                if (sifreInput) {
-                    sifreInput.addEventListener('keydown', function (e) {
-                        if (e.key === 'Enter') sifreDogrula();
-                    });
-                }
-
-                var btnTarihDevam = document.getElementById('btnTarihDevam');
-                if (btnTarihDevam) {
-                    btnTarihDevam.addEventListener('click', function () {
-                        aktifAniIndeksi = 0;
-                        molaGosterildi = false;
-                        molaEkraniniSifirla();
-                        aniKartiniGoster(aktifAniIndeksi);
-                        ekranDegistir('ekran-anilar', true);
-                    });
-                }
-
-                function aniIlerle() {
-                    if (!molaGosterildi && aktifAniIndeksi === 1) {
-                        molaGosterildi = true;
-                        molaEkraniniSifirla();
-                        ekranDegistir('ekran-mola', true);
-                        return;
-                    }
-                    if (aktifAniIndeksi < ANILAR.length - 1) {
-                        aktifAniIndeksi += 1;
-                        aniKartiniGoster(aktifAniIndeksi);
-                    } else {
-                        ekranDegistir('ekran-yeniyil-not', true);
-                    }
-                }
-
-                var aniKart = document.getElementById('aniKart');
-                var aniIleriButon = document.getElementById('aniIleriButon');
-                if (aniKart) aniKart.addEventListener('click', aniIlerle);
-                if (aniIleriButon) aniIleriButon.addEventListener('click', aniIlerle);
-
-                var btnYakinGor = document.getElementById('btnYakinGor');
-                var buyukPencere = document.getElementById('buyukPencere');
-                var btnBuyukKapat = document.getElementById('btnBuyukKapat');
-                if (btnYakinGor) {
-                    btnYakinGor.addEventListener('click', function (e) {
-                        e.stopPropagation();
-                        var ani = ANILAR[aktifAniIndeksi];
-                        var gorsel = document.getElementById('buyukGorsel');
-                        if (ani && gorsel) gorsel.src = ani.foto;
-                        if (buyukPencere) buyukPencere.classList.add('acik');
-                    });
-                }
-                if (btnBuyukKapat) {
-                    btnBuyukKapat.addEventListener('click', function () {
-                        if (buyukPencere) buyukPencere.classList.remove('acik');
-                    });
-                }
-                if (buyukPencere) {
-                    buyukPencere.addEventListener('click', function () {
-                        buyukPencere.classList.remove('acik');
-                    });
-                }
-
-                var opucukAlan = document.getElementById('opucukAlan');
-                if (opucukAlan) {
-                    opucukAlan.addEventListener('click', function () {
-                        opucukSayisi += 1;
-                        var simge = document.getElementById('opucukSimge');
-                        var durum = document.getElementById('opucukDurum');
-                        if (simge) {
-                            simge.classList.add('dokunuldu');
-                            setTimeout(function () { simge.classList.remove('dokunuldu'); }, 240);
-                        }
-                        if (durum) {
-                            durum.textContent = opucukSayisi === 1
-                                ? 'Öpücük kabul edildi :)'
-                                : (opucukSayisi === 2 ? 'Bir tane daha aldın, tamamdır' : opucukSayisi + ' öpücük oldu, yetmez mi?');
-                        }
-                    });
-                }
-
-                var btnMolaDevam = document.getElementById('btnMolaDevam');
-                if (btnMolaDevam) {
-                    btnMolaDevam.addEventListener('click', function () {
-                        aktifAniIndeksi = MOLA_SONRASI_INDEKS;
-                        aniKartiniGoster(aktifAniIndeksi);
-                        ekranDegistir('ekran-anilar', true);
-                    });
-                }
-
-                var btnTesteGec = document.getElementById('btnTesteGec');
-                if (btnTesteGec) {
-                    btnTesteGec.addEventListener('click', function () {
-                        ekranDegistir('ekran-test', true);
-                    });
-                }
-
-                var btnGerisayimaGec = document.getElementById('btnGerisayimaGec');
-                if (btnGerisayimaGec) {
-                    btnGerisayimaGec.addEventListener('click', function () {
-                        ekranDegistir('ekran-gerisayim', true);
-                    });
-                }
-
-                var dilekGorButon = document.getElementById('dilekGorButon');
-                if (dilekGorButon) {
-                    dilekGorButon.addEventListener('click', dilegiAc);
-                }
-
-                var btnAnaMenu = document.getElementById('btnAnaMenu');
-                if (btnAnaMenu) {
-                    btnAnaMenu.addEventListener('click', function () {
-                        ekranDegistir('ekran-giris', true);
-                    });
-                }
-
-                window.addEventListener('appinstalled', function () {
-                    introAkisiniBaslat(true);
-                });
-
-                document.addEventListener('visibilitychange', function () {
-                    if (!document.hidden && standaloneModdaMi()) {
-                        var kurulumEkran = document.getElementById('ekran-kurulum');
-                        if (kurulumEkran && kurulumEkran.classList.contains('aktif')) {
-                            introAkisiniBaslat(false);
-                        }
-                    }
-                });
-            }
-
-            function baslatUygulama() {
-                birliktelikSuresiniGuncelle();
-                geriSayimiGuncelle();
-                setInterval(geriSayimiGuncelle, 1000);
-                olaylariBagla();
-                uygulamaModunuKontrolEt();
-            }
-
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', baslatUygulama);
-            } else {
-                baslatUygulama();
-            }
-        })();
-    </script>
-</body>
-</html>
+                if (sifreInput)
