@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#FAF6F0">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="2027">
@@ -680,7 +681,7 @@
             font-size: 0.86rem;
             font-weight: 600;
             cursor: pointer;
-            margin-top: 18px;
+            margin-top: 16px;
         }
     </style>
 </head>
@@ -695,6 +696,7 @@
             <h1 class="kurulum-baslik">Lütfen uygulamayı ana ekranınıza ekleyin</h1>
             <p class="kurulum-aciklama">Sürprizi iPhone'unda tam ekran ve uygulama gibi açabilmen için önce ana ekranına eklemen gerekiyor.</p>
             <button type="button" class="ana-buton" onclick="iphoneRehberAc()">Ana Ekrana Ekle</button>
+            <button type="button" class="ikincil-buton" onclick="ekranDegistir('ekran-intro', true, introSonrasiAc)">Tarayıcıda Devam Et</button>
             <div class="iphone-rehber" id="iphoneRehber">
                 <strong>iPhone'da nasıl eklenir?</strong><br>
                 1. Safari'nin altındaki <strong>Paylaş</strong> simgesine dokun.<br>
@@ -717,4 +719,56 @@
 
     <section class="ekran" id="ekran-sifre">
         <div class="sifre-kutu">
-            <h2 class
+            <h2 class="sifre-baslik">Şifre</h2>
+            <p class="sifre-aciklama">Devam etmek için özel şifreyi gir.</p>
+            <input
+                type="text"
+                id="sifreGirdisi"
+                class="sifre-input"
+                placeholder="Şifreyi yaz..."
+                autocomplete="off"
+                autocapitalize="none"
+                onkeydown="if(event.key === 'Enter') sifreKontrolEt()"
+            >
+            <div class="hata-mesaji" id="sifreHata"></div>
+            <button type="button" class="ana-buton" onclick="sifreKontrolEt()">GİRİŞ</button>
+        </div>
+    </section>
+
+    <section class="ekran" id="ekran-tarih">
+        <div class="tarih-kutu">
+            <div class="tarih-ana-metin" id="tarihAnaMetin">Tam olarak 1 yıl 6 ay 6 gün oldu</div>
+            <div class="tarih-alt-metin" id="tarihAltMetin">26 Haziran 2025'ten bu yana</div>
+        </div>
+        <button type="button" class="ana-buton" onclick="anilariBaslat()">DEVAM</button>
+    </section>
+
+    <section class="ekran" id="ekran-anilar">
+        <div class="ani-ust-bilgi">
+            <span id="aniSayac">1 / 5</span>
+            <button type="button" class="buyut-buton" onclick="event.stopPropagation(); buyukGorselAc()">Yakın Gör</button>
+        </div>
+        <div class="ani-kart" id="aniKart" onclick="sonrakiAni()">
+            <div class="ani-tarih" id="aniTarih">26 Haziran 2025</div>
+            <div class="ani-foto-cerceve">
+                <img id="aniFoto" class="ani-foto" src="1.jpg" alt="Anı fotoğrafı">
+            </div>
+            <div class="ani-not" id="aniNot">ilk çıkma teklifim :)</div>
+        </div>
+        <div class="ani-ipucu">Sıradaki fotoğrafa geçmek için karta veya butona dokun</div>
+        <button type="button" class="ana-buton" id="aniIleriButon" onclick="sonrakiAni()">SONRAKİ</button>
+    </section>
+
+    <section class="ekran" id="ekran-mola">
+        <div class="mola-cerceve">
+            <span class="mola-ust-rozet">Küçük Bir Mola</span>
+            <h2 class="mola-metin">Buraya kadar geldiysen bi öpücüğü hakettin</h2>
+            <div class="opucuk-alan" onclick="opucukCondur()">
+                <div class="opucuk-simge" id="opucukSimge">💋</div>
+                <div class="opucuk-durum" id="opucukDurum">Öpücüğüne dokunup incele</div>
+            </div>
+            <div class="mola-detay-not">
+                Acele etme, biraz soluklan. Hazır olunca aşağıdan anılara devam edebilirsin.
+            </div>
+        </div>
+        <button type="button" class="ana-buton" onclick="molaSon
