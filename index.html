@@ -324,6 +324,73 @@
             padding-top: 12px;
         }
 
+
+        .mektup-kutu {
+            width: 100%;
+            background: var(--kart-krem);
+            border: 1px solid var(--sinir);
+            border-radius: 26px;
+            padding: 26px 22px;
+            box-shadow: 0 12px 24px rgba(74, 55, 40, 0.07);
+            margin-bottom: 20px;
+        }
+        .mektup-ust-etiket {
+            display: inline-block;
+            color: var(--kahve-orta);
+            font-size: .76rem;
+            font-weight: 700;
+            letter-spacing: 1.7px;
+            text-transform: uppercase;
+            margin-bottom: 13px;
+        }
+        .mektup-zarf {
+            width: 108px;
+            height: 76px;
+            margin: 5px auto 18px;
+            border: 2px solid #C7AE94;
+            border-radius: 10px;
+            background: linear-gradient(145deg, #E8D8C6, #DCC7B0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 7px 14px rgba(74,55,40,.10);
+            position: relative;
+            animation: zarfNefes 2.4s ease-in-out infinite;
+        }
+        .mektup-zarf::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(35deg, transparent 49%, rgba(122,92,67,.18) 50%, transparent 51%),
+                        linear-gradient(-35deg, transparent 49%, rgba(122,92,67,.18) 50%, transparent 51%);
+            border-radius: 8px;
+        }
+        @keyframes zarfNefes { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-5px) rotate(1deg); } }
+        .mektup-baslik { font-size: 1.35rem; line-height: 1.35; margin-bottom: 10px; }
+        .mektup-aciklama { color: var(--kahve-orta); font-size: .9rem; line-height: 1.5; margin-bottom: 17px; }
+        .mektup-icerik {
+            display: none;
+            text-align: left;
+            background: #FBF8F3;
+            border: 1px dashed #CDB79F;
+            border-radius: 17px;
+            padding: 19px 17px;
+            color: var(--kahve-koyu);
+            font-size: .98rem;
+            line-height: 1.75;
+            margin-top: 17px;
+            animation: mektupAc  .55s ease both;
+        }
+        .mektup-icerik.acik { display: block; }
+        .mektup-icerik p + p { margin-top: 12px; }
+        .mektup-liste { list-style: none; padding: 0; margin: 4px 0 14px; }
+        .mektup-liste li { padding: 7px 0; border-bottom: 1px solid rgba(205,183,159,.45); }
+        .mektup-liste li:last-child { border-bottom: 0; }
+        .mektup-dipnot { color: var(--kahve-orta); font-size: .88rem; font-style: italic; line-height: 1.55; text-align: center; }
+        @keyframes mektupAc { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @media (prefers-reduced-motion: reduce) { .mektup-zarf { animation: none; } }
+
         #ekran-anilar.aktif {
             padding-top: 24px;
             padding-bottom: 12px;
@@ -767,6 +834,19 @@
         <button type="button" class="ana-buton" id="btnTarihDevam">DEVAM</button>
     </section>
 
+    <section class="ekran" id="ekran-mektup-1">
+        <div class="mektup-kutu">
+            <span class="mektup-ust-etiket">Sana özel küçük bir not</span>
+            <div class="mektup-zarf" aria-hidden="true">💌</div>
+            <h2 class="mektup-baslik">Sana söylemek istediklerim</h2>
+            <p class="mektup-aciklama">Bunu belki her zaman söyleyemiyorum ama bilmeni istedim.</p>
+            <div class="mektup-icerik" id="mektupIcerik1">
+                Sandığından çok daha güzelsin. Benim için çok değerlisin. Sana yansıtmamış olabilirim ama gerçekten benim için apayrı birisin.
+            </div>
+        </div>
+        <button type="button" class="ana-buton mektup-ac-buton" id="mektupButon1">ZARFI AÇ</button>
+    </section>
+
     <section class="ekran" id="ekran-anilar">
         <div class="ani-ust-bilgi">
             <span id="aniSayac">1 / 5</span>
@@ -796,6 +876,26 @@
             </div>
         </div>
         <button type="button" class="ana-buton" id="btnMolaDevam">Hadi anılara devam edelim</button>
+    </section>
+
+    <section class="ekran" id="ekran-mektup-2">
+        <div class="mektup-kutu">
+            <span class="mektup-ust-etiket">Biraz da senden bahsedelim</span>
+            <div class="mektup-zarf" aria-hidden="true">💌</div>
+            <h2 class="mektup-baslik">Sende sevdiğim 5 özellik</h2>
+            <p class="mektup-aciklama">Aklıma gelenlerden sadece beşi...</p>
+            <div class="mektup-icerik" id="mektupIcerik2">
+                <ol class="mektup-liste">
+                    <li>1. Sesin</li>
+                    <li>2. Gülüşün</li>
+                    <li>3. Güzelliğin</li>
+                    <li>4. Ufak triplerin</li>
+                    <li>5. Sen</li>
+                </ol>
+                <p class="mektup-dipnot">(Sıralama daha farklı da olabilir, aynı sıraya koyabilseydim hepsini 1 yapardım.)</p>
+            </div>
+        </div>
+        <button type="button" class="ana-buton mektup-ac-buton" id="mektupButon2">ZARFI AÇ</button>
     </section>
 
     <div class="buyuk-pencere" id="buyukPencere">
@@ -833,6 +933,24 @@
             <p class="test-son-mesaj">Kaç doğru yaptığının pek önemi yok. Benim 2027'deki en güzel dileğim seninle aynı yerde, yan yana olabilmek. 🤎</p>
         </div>
         <button type="button" class="ana-buton" id="btnGerisayimaGec">GERİ SAYIMA GEÇ</button>
+    </section>
+
+    <section class="ekran" id="ekran-mektup-3">
+        <div class="mektup-kutu">
+            <span class="mektup-ust-etiket">Birlikte yaşayacağımız güzelliklere</span>
+            <div class="mektup-zarf" aria-hidden="true">💌</div>
+            <h2 class="mektup-baslik">Seninle yapmak istediklerim</h2>
+            <p class="mektup-aciklama">Aklımda seninle gerçekleştirmek istediğim birkaç şey var.</p>
+            <div class="mektup-icerik" id="mektupIcerik3">
+                <ol class="mektup-liste">
+                    <li>1. Seninle beraber fotoğraf çekmek</li>
+                    <li>2. Fotoğrafımızla TikTok akımı yapmak</li>
+                    <li>3. Beraber gitmediğimiz yerlere gitmek</li>
+                    <li>4. Herkesi kıskandırmak ;)</li>
+                </ol>
+            </div>
+        </div>
+        <button type="button" class="ana-buton mektup-ac-buton" id="mektupButon3">ZARFI AÇ</button>
     </section>
 
     <section class="ekran" id="ekran-gerisayim">
@@ -1122,6 +1240,12 @@
                 function uygula() {
                     if (hedefEkranId === 'ekran-tarih') {
                         birliktelikSuresiniGuncelle();
+                    } else if (hedefEkranId.indexOf('ekran-mektup-') === 0) {
+                        var mektupNo = hedefEkranId.slice(-1);
+                        var mektupIcerik = document.getElementById('mektupIcerik' + mektupNo);
+                        var mektupButon = document.getElementById('mektupButon' + mektupNo);
+                        if (mektupIcerik) mektupIcerik.classList.remove('acik');
+                        if (mektupButon) mektupButon.textContent = 'ZARFI AÇ';
                     } else if (hedefEkranId === 'ekran-gerisayim') {
                         geriSayimiGuncelle();
                     }
@@ -1235,7 +1359,7 @@
                         molaGosterildi = false;
                         molaEkraniniSifirla();
                         aniKartiniGoster(aktifAniIndeksi);
-                        ekranDegistir('ekran-anilar', true);
+                        ekranDegistir('ekran-mektup-1', true);
                     });
                 }
 
@@ -1250,7 +1374,7 @@
                         aktifAniIndeksi += 1;
                         aniKartiniGoster(aktifAniIndeksi);
                     } else {
-                        ekranDegistir('ekran-yeniyil-not', true);
+                        ekranDegistir('ekran-mektup-2', true);
                     }
                 }
 
@@ -1333,9 +1457,27 @@
                 var btnGerisayimaGec = document.getElementById('btnGerisayimaGec');
                 if (btnGerisayimaGec) {
                     btnGerisayimaGec.addEventListener('click', function () {
-                        ekranDegistir('ekran-gerisayim', true);
+                        ekranDegistir('ekran-mektup-3', true);
                     });
                 }
+
+                function mektupAcVeIlerle(numara, sonrakiEkran) {
+                    var icerik = document.getElementById('mektupIcerik' + numara);
+                    var buton = document.getElementById('mektupButon' + numara);
+                    if (!icerik || !buton) return;
+                    if (!icerik.classList.contains('acik')) {
+                        icerik.classList.add('acik');
+                        buton.textContent = numara === 1 ? 'ANILARA GEÇ' : (numara === 2 ? 'DEVAM ET' : 'GERİ SAYIMA GEÇ');
+                    } else {
+                        ekranDegistir(sonrakiEkran, true);
+                    }
+                }
+                var mektupButon1 = document.getElementById('mektupButon1');
+                var mektupButon2 = document.getElementById('mektupButon2');
+                var mektupButon3 = document.getElementById('mektupButon3');
+                if (mektupButon1) mektupButon1.addEventListener('click', function () { mektupAcVeIlerle(1, 'ekran-anilar'); });
+                if (mektupButon2) mektupButon2.addEventListener('click', function () { mektupAcVeIlerle(2, 'ekran-yeniyil-not'); });
+                if (mektupButon3) mektupButon3.addEventListener('click', function () { mektupAcVeIlerle(3, 'ekran-gerisayim'); });
 
                 var dilekGorButon = document.getElementById('dilekGorButon');
                 if (dilekGorButon) {
