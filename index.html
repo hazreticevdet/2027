@@ -652,6 +652,64 @@
             touch-action: manipulation;
             margin-top: 16px;
         }
+
+        /* Uygulama boyunca devam eden hafif kar efekti */
+        #karKatmani {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 12;
+            contain: strict;
+        }
+        .kar-tanesi {
+            position: absolute;
+            top: -14px;
+            left: var(--kar-x);
+            width: var(--kar-boyut);
+            height: var(--kar-boyut);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 0 5px rgba(170, 153, 133, 0.24);
+            opacity: var(--kar-opaklik);
+            animation: karDususu var(--kar-sure) linear var(--kar-gecikme) infinite;
+            will-change: transform;
+        }
+        @keyframes karDususu {
+            0% { transform: translate3d(0, -3vh, 0); }
+            50% { transform: translate3d(24px, 52vh, 0); }
+            100% { transform: translate3d(-14px, 108vh, 0); }
+        }
+        body.son-mesaj .kar-tanesi {
+            background: #fff;
+            box-shadow: 0 0 9px rgba(255,255,255,0.95), 0 0 15px rgba(198,174,148,0.35);
+            animation-duration: calc(var(--kar-sure) * 0.72);
+        }
+        body.son-mesaj .dilek-kutu.acik {
+            animation: dilekBuyuluGiris 1.15s cubic-bezier(.2,.8,.2,1) both;
+            box-shadow: 0 14px 38px rgba(122, 92, 67, 0.18), 0 0 0 1px rgba(255,255,255,0.8) inset;
+        }
+        body.son-mesaj .dilek-etiket::before,
+        body.son-mesaj .dilek-etiket::after {
+            content: '✦';
+            display: inline-block;
+            color: #B58B62;
+            margin: 0 10px;
+            animation: parilti 1.8s ease-in-out infinite alternate;
+        }
+        @keyframes dilekBuyuluGiris {
+            0% { opacity: 0; transform: translateY(22px) scale(.94); filter: blur(7px); }
+            65% { opacity: 1; transform: translateY(-3px) scale(1.015); filter: blur(0); }
+            100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        }
+        @keyframes parilti {
+            from { opacity: .45; transform: scale(.8) rotate(-12deg); }
+            to { opacity: 1; transform: scale(1.2) rotate(12deg); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .kar-tanesi { animation-duration: 28s !important; }
+            body.son-mesaj .dilek-kutu.acik { animation: none; }
+        }
     </style>
 </head>
 <body>
@@ -810,6 +868,8 @@
 
         <button type="button" class="ikincil-buton" id="btnAnaMenu">Ana Menüye Dön</button>
     </section>
+
+    <div id="karKatmani" aria-hidden="true"></div>
 
     <script>
         (function () {
@@ -1028,6 +1088,7 @@
             function dilegiAc() {
                 if (!geriSayimTamamlandi && !TEST_MODU_DILEK_ACIK) return;
                 var dilekKutu = document.getElementById('dilekKutu');
+                document.body.classList.add('son-mesaj');
                 if (dilekKutu) dilekKutu.classList.add('acik');
             }
 
@@ -1121,7 +1182,24 @@
                 }
             }
 
+            function karEfektiniBaslat() {
+                var katman = document.getElementById('karKatmani');
+                if (!katman || katman.childElementCount) return;
+                var adet = window.matchMedia && window.matchMedia('(max-width: 600px)').matches ?  30 :  42;
+                for (var i = 0; i < adet; i++) {
+                    var tane = document.createElement('span');
+                    tane.className = 'kar-tanesi';
+                    tane.style.setProperty('--kar-x', (Math.random() * 100) + 'vw');
+                    tane.style.setProperty('--kar-boyut', (2 + Math.random() * 4) + 'px');
+                    tane.style.setProperty('--kar-opaklik', (0.35 + Math.random() * 0.55).toFixed(2));
+                    tane.style.setProperty('--kar-sure', (9 + Math.random() * 13) + 's');
+                    tane.style.setProperty('--kar-gecikme', (-Math.random() * 22) + 's');
+                    katman.appendChild(tane);
+                }
+            }
+
             function olaylariBagla() {
+                karEfektiniBaslat();
                 var btnBasla = document.getElementById('btnBasla');
                 if (btnBasla) {
                     btnBasla.addEventListener('click', function () {
