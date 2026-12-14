@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#FAF6F0">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -24,6 +24,7 @@
             --hata: #9E3B33;
             --pasif-bg: #DFD3C3;
             --pasif-yazi: #9C8570;
+            --yazi-mektup: 'New York', ui-serif, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Noto Serif', serif;
         }
 
         * {
@@ -43,7 +44,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 18px;
+            padding: 58px 18px 18px;
             overflow-x: hidden;
         }
 
@@ -76,6 +77,32 @@
         @keyframes nefesNokta {
             from { opacity: 0.35; transform: scale(0.85); }
             to { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Geri butonu */
+        .geri-buton {
+            position: fixed;
+            top: max(14px, env(safe-area-inset-top));
+            left: 14px;
+            z-index: 70;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--kart-krem);
+            color: var(--kahve-koyu);
+            border: 1px solid var(--sinir);
+            border-radius: 99px;
+            padding: 8px 16px 8px 12px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            touch-action: manipulation;
+            box-shadow: 0 4px 10px rgba(74, 55, 40, 0.08);
+            animation: yumusakGecis 0.3s ease both;
+        }
+
+        .geri-buton:active {
+            transform: scale(0.96);
         }
 
         .ekran {
@@ -187,7 +214,7 @@
             cursor: pointer;
             touch-action: manipulation;
             box-shadow: 0 6px 0 var(--kahve-buton-basili);
-            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.25s ease;
             width: 100%;
             max-width: 260px;
         }
@@ -202,6 +229,11 @@
             color: var(--pasif-yazi);
             box-shadow: 0 4px 0 #C7B8A5;
             cursor: not-allowed;
+        }
+
+        .ana-buton.bekliyor {
+            opacity: 0.55;
+            pointer-events: none;
         }
 
         .sifre-input {
@@ -324,7 +356,7 @@
             padding-top: 12px;
         }
 
-
+        /* ===== MEKTUPLAR ===== */
         .mektup-kutu {
             width: 100%;
             background: var(--kart-krem);
@@ -343,32 +375,103 @@
             text-transform: uppercase;
             margin-bottom: 13px;
         }
-        .mektup-zarf {
-            width: 108px;
-            height: 76px;
-            margin: 5px auto 18px;
-            border: 2px solid #C7AE94;
-            border-radius: 10px;
-            background: linear-gradient(145deg, #E8D8C6, #DCC7B0);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            box-shadow: 0 7px 14px rgba(74,55,40,.10);
+
+        /* Kapağı açılan zarf */
+        .zarf {
+            --z1: #E8D8C6;
+            --z2: #DCC7B0;
+            --z-kapak: #D6BFA5;
+            --z-on: #E2CFB9;
             position: relative;
+            width: 124px;
+            height: 84px;
+            margin: 44px auto 20px;
+            perspective: 520px;
             animation: zarfNefes 2.4s ease-in-out infinite;
         }
-        .mektup-zarf::before {
-            content: '';
+        .zarf.b { --z1: #EBD8CF; --z2: #E0C5B8; --z-kapak: #D9B9AA; --z-on: #E6CDC1; }
+        .zarf.c { --z1: #E6E0CC; --z2: #D9D1B8; --z-kapak: #CFC5A8; --z-on: #DED6BD; }
+
+        .zarf-arka {
             position: absolute;
             inset: 0;
-            background: linear-gradient(35deg, transparent 49%, rgba(122,92,67,.18) 50%, transparent 51%),
-                        linear-gradient(-35deg, transparent 49%, rgba(122,92,67,.18) 50%, transparent 51%);
-            border-radius: 8px;
+            border-radius: 10px;
+            border: 2px solid #C7AE94;
+            background: linear-gradient(145deg, var(--z1), var(--z2));
+            box-shadow: 0 7px 14px rgba(74, 55, 40, .10);
         }
+        .zarf-kagit {
+            position: absolute;
+            left: 13px;
+            right: 13px;
+            top: 6px;
+            height: 68px;
+            z-index: 1;
+            background:
+                repeating-linear-gradient(transparent 0 11px, rgba(205,183,159,.5) 11px 12px),
+                #FBF8F3;
+            border: 1px solid #CDB79F;
+            border-radius: 6px;
+            transition: transform .85s cubic-bezier(.3,.8,.3,1) .5s;
+        }
+        .zarf-on {
+            position: absolute;
+            inset: 2px;
+            z-index: 2;
+            border-radius: 8px;
+            background: var(--z-on);
+            clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+        }
+        .zarf-kapak {
+            position: absolute;
+            left: 2px;
+            right: 2px;
+            top: 2px;
+            height: 50px;
+            z-index: 3;
+            background: var(--z-kapak);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: 50% 0;
+            transition: transform .65s cubic-bezier(.4,.1,.3,1), z-index 0s .3s;
+        }
+        .zarf-muhur {
+            position: absolute;
+            left: 50%;
+            top: 46px;
+            width: 22px;
+            height: 22px;
+            z-index: 4;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: var(--hata);
+            color: #FBF1EA;
+            font-size: .72rem;
+            line-height: 22px;
+            box-shadow: 0 2px 4px rgba(74, 55, 40, .25);
+            transition: opacity .25s ease, transform .35s ease;
+        }
+        .mektup-kutu.acildi .zarf { animation: none; }
+        .mektup-kutu.acildi .zarf-kapak { transform: rotateX(180deg); z-index: 0; }
+        .mektup-kutu.acildi .zarf-kagit { transform: translateY(-34px); }
+        .mektup-kutu.acildi .zarf-muhur { opacity: 0; transform: translate(-50%, -50%) scale(.4) rotate(40deg); }
+
         @keyframes zarfNefes { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-5px) rotate(1deg); } }
-        .mektup-baslik { font-size: 1.35rem; line-height: 1.35; margin-bottom: 10px; }
-        .mektup-aciklama { color: var(--kahve-orta); font-size: .9rem; line-height: 1.5; margin-bottom: 17px; }
+
+        .mektup-baslik {
+            font-family: var(--yazi-mektup);
+            font-size: 1.4rem;
+            font-weight: 600;
+            line-height: 1.35;
+            margin-bottom: 10px;
+        }
+        .mektup-aciklama {
+            font-family: var(--yazi-mektup);
+            font-style: italic;
+            color: var(--kahve-orta);
+            font-size: .95rem;
+            line-height: 1.55;
+            margin-bottom: 17px;
+        }
         .mektup-icerik {
             display: none;
             text-align: left;
@@ -377,22 +480,76 @@
             border-radius: 17px;
             padding: 19px 17px;
             color: var(--kahve-koyu);
-            font-size: .98rem;
-            line-height: 1.75;
+            font-family: var(--yazi-mektup);
+            font-size: 1.04rem;
+            line-height: 1.8;
             margin-top: 17px;
-            animation: mektupAc  .55s ease both;
         }
-        .mektup-icerik.acik { display: block; }
+        .mektup-icerik.acik {
+            display: block;
+            animation: mektupAc .6s ease .75s both;
+        }
         .mektup-icerik p + p { margin-top: 12px; }
-        .mektup-liste { list-style: none; padding: 0; margin: 4px 0 14px; }
-        .mektup-liste li { padding: 7px 0; border-bottom: 1px solid rgba(205,183,159,.45); }
+
+        /* Mektup 1: klasik mektup */
+        .mektup-selam { font-style: italic; font-size: 1.12rem; margin-bottom: 8px; }
+        .mektup-imza { text-align: right; margin-top: 16px; font-style: italic; color: var(--kahve-orta); }
+
+        /* Mektup 2: numaralı özellikler */
+        .mektup-liste { list-style: none; padding: 0; margin: 2px 0 14px; counter-reset: madde; }
+        .mektup-liste li {
+            counter-increment: madde;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(205,183,159,.45);
+        }
         .mektup-liste li:last-child { border-bottom: 0; }
-        .mektup-dipnot { color: var(--kahve-orta); font-size: .88rem; font-style: italic; line-height: 1.55; text-align: center; }
+        .mektup-liste.numarali li::before {
+            content: counter(madde);
+            flex: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--kahve-orta);
+            color: var(--bg-vanilya);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: .8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        /* Mektup 3: yapılacaklar listesi */
+        .mektup-liste.yapilacak li::before {
+            content: '♡';
+            flex: none;
+            width: 26px;
+            text-align: center;
+            color: #B58B62;
+            font-size: 1.15rem;
+            line-height: 1;
+        }
+        .mektup-icerik.acik .mektup-liste li { animation: maddeGiris .55s ease both; }
+        .mektup-icerik.acik .mektup-liste li:nth-child(1) { animation-delay: 1.0s; }
+        .mektup-icerik.acik .mektup-liste li:nth-child(2) { animation-delay: 1.2s; }
+        .mektup-icerik.acik .mektup-liste li:nth-child(3) { animation-delay: 1.4s; }
+        .mektup-icerik.acik .mektup-liste li:nth-child(4) { animation-delay: 1.6s; }
+        .mektup-icerik.acik .mektup-liste li:nth-child(5) { animation-delay: 1.8s; }
+        .mektup-icerik.acik .mektup-dipnot { animation: maddeGiris .6s ease 2.1s both; }
+
+        .mektup-dipnot { color: var(--kahve-orta); font-size: .9rem; font-style: italic; line-height: 1.6; text-align: center; }
         @keyframes mektupAc { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        @media (prefers-reduced-motion: reduce) { .mektup-zarf { animation: none; } }
+        @keyframes maddeGiris { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+        @media (prefers-reduced-motion: reduce) {
+            .zarf { animation: none; }
+            .zarf-kapak, .zarf-kagit, .zarf-muhur { transition-duration: 0s; transition-delay: 0s; }
+            .mektup-icerik.acik, .mektup-icerik.acik .mektup-liste li, .mektup-icerik.acik .mektup-dipnot { animation: none; }
+        }
 
         #ekran-anilar.aktif {
-            padding-top: 24px;
+            padding-top: 4px;
             padding-bottom: 12px;
         }
 
@@ -458,6 +615,7 @@
             width: 100%;
             height: auto;
             max-height: 52vh;
+            max-height: 52dvh;
             object-fit: contain;
             display: block;
             border-radius: 18px;
@@ -495,6 +653,7 @@
         .buyuk-gorsel {
             max-width: 100%;
             max-height: 78vh;
+            max-height: 78dvh;
             object-fit: contain;
             border-radius: 20px;
             background-color: var(--bg-vanilya);
@@ -785,15 +944,17 @@
         <div class="sahne-nokta"></div>
     </div>
 
+    <button type="button" class="geri-buton" id="btnGeri" hidden aria-label="Bir önceki ekrana dön">← Geri</button>
+
     <section class="ekran aktif" id="ekran-kurulum">
         <div class="kurulum-kart">
-            <h1 class="kurulum-baslik">Lütfen uygulamayı ana ekranınıza ekleyin</h1>
-            <p class="kurulum-aciklama">Sürprizi iPhone'unda tam ekran ve uygulama gibi açabilmen için önce ana ekranına eklemen gerekiyor.</p>
+            <h1 class="kurulum-baslik">Lütfen uygulamayı ana ekranına ekle</h1>
+            <p class="kurulum-aciklama">Sürprizi iPhone’unda tam ekran ve uygulama gibi açabilmen için önce ana ekranına eklemen gerekiyor.</p>
             <div class="iphone-rehber" id="iphoneRehber">
-                <strong>iPhone'da nasıl eklenir?</strong><br>
-                1. Safari'nin altındaki <strong>Paylaş</strong> simgesine dokun.<br>
-                2. <strong>"Ana Ekrana Ekle"</strong> seçeneğine bas.<br>
-                3. Sağ üstten <strong>"Ekle"</strong> de; ardından ana ekrandaki <strong>2027</strong> simgesine dokunarak gir.
+                <strong>iPhone’da nasıl eklenir?</strong><br>
+                1. Safari’nin altındaki <strong>Paylaş</strong> simgesine dokun.<br>
+                2. <strong>“Ana Ekrana Ekle”</strong> seçeneğine bas.<br>
+                3. Sağ üstten <strong>“Ekle”</strong> de; ardından ana ekrandaki <strong>2027</strong> simgesine dokunarak gir.
             </div>
         </div>
     </section>
@@ -804,7 +965,7 @@
 
     <main class="ekran" id="ekran-giris">
         <span class="minik-etiket">Melike Ebrar</span>
-        <h1 class="ana-baslik">2027'ye Hoş Geldin</h1>
+        <h1 class="ana-baslik">2027’ye Hoş Geldin</h1>
         <p class="alt-aciklama">Senin için hazırladığım küçük bir yolculuk...</p>
         <button type="button" class="ana-buton" id="btnBasla">BAŞLA</button>
     </main>
@@ -829,19 +990,28 @@
     <section class="ekran" id="ekran-tarih">
         <div class="tarih-kutu">
             <div class="tarih-ana-metin" id="tarihAnaMetin">Tam olarak 1 yıl 6 ay 6 gün oldu</div>
-            <div class="tarih-alt-metin" id="tarihAltMetin">26 Haziran 2025'ten bu yana</div>
+            <div class="tarih-alt-metin" id="tarihAltMetin">26 Haziran 2025’ten bu yana</div>
         </div>
         <button type="button" class="ana-buton" id="btnTarihDevam">DEVAM</button>
     </section>
 
+    <!-- Mektup 1: klasik mektup -->
     <section class="ekran" id="ekran-mektup-1">
         <div class="mektup-kutu">
             <span class="mektup-ust-etiket">Sana özel küçük bir not</span>
-            <div class="mektup-zarf" aria-hidden="true">💌</div>
+            <div class="zarf" aria-hidden="true">
+                <div class="zarf-arka"></div>
+                <div class="zarf-kagit"></div>
+                <div class="zarf-on"></div>
+                <div class="zarf-kapak"></div>
+                <div class="zarf-muhur">♥</div>
+            </div>
             <h2 class="mektup-baslik">Sana söylemek istediklerim</h2>
             <p class="mektup-aciklama">Bunu belki her zaman söyleyemiyorum ama bilmeni istedim.</p>
             <div class="mektup-icerik" id="mektupIcerik1">
-                Sandığından çok daha güzelsin. Benim için çok değerlisin. Sana yansıtmamış olabilirim ama gerçekten benim için apayrı birisin.
+                <p class="mektup-selam">Sevgilim,</p>
+                <p>Sandığından çok daha güzelsin. Benim için çok değerlisin. Bunu sana yeterince yansıtamamış olabilirim, ama gerçekten benim için apayrı birisin.</p>
+                <p class="mektup-imza">İbrahim</p>
             </div>
         </div>
         <button type="button" class="ana-buton mektup-ac-buton" id="mektupButon1">ZARFI AÇ</button>
@@ -857,7 +1027,7 @@
             <div class="ani-foto-cerceve">
                 <img id="aniFoto" class="ani-foto" src="1.jpg" alt="Anı fotoğrafı">
             </div>
-            <div class="ani-not" id="aniNot">ilk çıkma teklifim :)</div>
+            <div class="ani-not" id="aniNot">İlk çıkma teklifim :)</div>
         </div>
         <div class="ani-ipucu">Sıradaki fotoğrafa geçmek için karta veya butona dokun</div>
         <button type="button" class="ana-buton" id="aniIleriButon">SONRAKİ</button>
@@ -866,10 +1036,10 @@
     <section class="ekran" id="ekran-mola">
         <div class="mola-cerceve">
             <span class="mola-ust-rozet">Küçük Bir Mola</span>
-            <h2 class="mola-metin">Buraya kadar geldiysen bi öpücüğü hakettin</h2>
+            <h2 class="mola-metin">Buraya kadar geldiysen bir öpücüğü hak ettin</h2>
             <div class="opucuk-alan" id="opucukAlan">
                 <div class="opucuk-simge" id="opucukSimge">💋</div>
-                <div class="opucuk-durum" id="opucukDurum">Öpücüğüne dokunup incele</div>
+                <div class="opucuk-durum" id="opucukDurum">Öpücüğüne dokun</div>
             </div>
             <div class="mola-detay-not">
                 Acele etme, biraz soluklan. Hazır olunca aşağıdan anılara devam edebilirsin.
@@ -878,21 +1048,28 @@
         <button type="button" class="ana-buton" id="btnMolaDevam">Hadi anılara devam edelim</button>
     </section>
 
+    <!-- Mektup 2: numaralı özellikler -->
     <section class="ekran" id="ekran-mektup-2">
         <div class="mektup-kutu">
             <span class="mektup-ust-etiket">Biraz da senden bahsedelim</span>
-            <div class="mektup-zarf" aria-hidden="true">💌</div>
+            <div class="zarf b" aria-hidden="true">
+                <div class="zarf-arka"></div>
+                <div class="zarf-kagit"></div>
+                <div class="zarf-on"></div>
+                <div class="zarf-kapak"></div>
+                <div class="zarf-muhur">♥</div>
+            </div>
             <h2 class="mektup-baslik">Sende sevdiğim 5 özellik</h2>
             <p class="mektup-aciklama">Aklıma gelenlerden sadece beşi...</p>
             <div class="mektup-icerik" id="mektupIcerik2">
-                <ol class="mektup-liste">
-                    <li>1. Sesin</li>
-                    <li>2. Gülüşün</li>
-                    <li>3. Güzelliğin</li>
-                    <li>4. Ufak triplerin</li>
-                    <li>5. Sen</li>
+                <ol class="mektup-liste numarali">
+                    <li>Sesin</li>
+                    <li>Gülüşün</li>
+                    <li>Güzelliğin</li>
+                    <li>Ufak triplerin</li>
+                    <li>Sen</li>
                 </ol>
-                <p class="mektup-dipnot">(Sıralama daha farklı da olabilir, aynı sıraya koyabilseydim hepsini 1 yapardım.)</p>
+                <p class="mektup-dipnot">(Sıralama farklı da olabilirdi. Hepsini aynı sıraya koyabilseydim, hepsini 1 yapardım.)</p>
             </div>
         </div>
         <button type="button" class="ana-buton mektup-ac-buton" id="mektupButon2">ZARFI AÇ</button>
@@ -906,7 +1083,7 @@
     <section class="ekran" id="ekran-yeniyil-not">
         <div class="not-kutu">
             <div class="not-baslik">Yeni Yıla Girerken</div>
-            <p class="not-metin">Yeni yıla girerken aramızdaki kilometreleri hiç sevmiyorum ama bu yılın da en güzel yanının sen olacağını biliyorum. Bugün yan yana olamasak da aklımın ve kalbimin en sakin, en sıcak yeri yine sensin.</p>
+            <p class="not-metin">Yeni yıla girerken aramızdaki kilometreleri hiç sevmiyorum, ama bu yılın da en güzel yanının sen olacağını biliyorum. Bugün yan yana olamasak da aklımın ve kalbimin en sakin, en sıcak yeri yine sensin.</p>
         </div>
         <button type="button" class="ana-buton" id="btnTesteGec">TESTE GEÇ</button>
     </section>
@@ -930,24 +1107,31 @@
             <h2>Test tamamlandı!</h2>
             <div class="test-puan" id="testPuan">0 / 5</div>
             <p id="testSonucBaslik">Anılarımızı birlikte biriktirmeye devam edelim.</p>
-            <p class="test-son-mesaj">Kaç doğru yaptığının pek önemi yok. Benim 2027'deki en güzel dileğim seninle aynı yerde, yan yana olabilmek. 🤎</p>
+            <p class="test-son-mesaj">Kaç doğru yaptığının pek önemi yok. Benim 2027’deki en güzel dileğim, seninle aynı yerde, yan yana olabilmek. 🤎</p>
         </div>
         <button type="button" class="ana-buton" id="btnGerisayimaGec">GERİ SAYIMA GEÇ</button>
     </section>
 
+    <!-- Mektup 3: yapılacaklar listesi -->
     <section class="ekran" id="ekran-mektup-3">
         <div class="mektup-kutu">
             <span class="mektup-ust-etiket">Birlikte yaşayacağımız güzelliklere</span>
-            <div class="mektup-zarf" aria-hidden="true">💌</div>
+            <div class="zarf c" aria-hidden="true">
+                <div class="zarf-arka"></div>
+                <div class="zarf-kagit"></div>
+                <div class="zarf-on"></div>
+                <div class="zarf-kapak"></div>
+                <div class="zarf-muhur">♥</div>
+            </div>
             <h2 class="mektup-baslik">Seninle yapmak istediklerim</h2>
             <p class="mektup-aciklama">Aklımda seninle gerçekleştirmek istediğim birkaç şey var.</p>
             <div class="mektup-icerik" id="mektupIcerik3">
-                <ol class="mektup-liste">
-                    <li>1. Seninle beraber fotoğraf çekmek</li>
-                    <li>2. Fotoğrafımızla TikTok akımı yapmak</li>
-                    <li>3. Beraber gitmediğimiz yerlere gitmek</li>
-                    <li>4. Herkesi kıskandırmak ;)</li>
-                </ol>
+                <ul class="mektup-liste yapilacak">
+                    <li>Seninle birlikte fotoğraf çekmek</li>
+                    <li>Fotoğrafımızla TikTok akımı yapmak</li>
+                    <li>Birlikte gitmediğimiz yerlere gitmek</li>
+                    <li>Herkesi kıskandırmak ;)</li>
+                </ul>
             </div>
         </div>
         <button type="button" class="ana-buton mektup-ac-buton" id="mektupButon3">ZARFI AÇ</button>
@@ -955,7 +1139,7 @@
 
     <section class="ekran" id="ekran-gerisayim">
         <div class="sayim-kutu">
-            <div class="sayim-baslik">2027'ye Geri Sayım</div>
+            <div class="sayim-baslik">2027’ye Geri Sayım</div>
             <div class="sayim-grid">
                 <div class="sayim-birim">
                     <div class="sayim-sayi" id="sayimGun">00</div>
@@ -981,7 +1165,7 @@
 
         <div class="dilek-kutu" id="dilekKutu">
             <div class="dilek-etiket">2027 Dileğim</div>
-            <div class="dilek-metin">2027den tek dileğim umarım bu yıl seninle buluşabiliriz</div>
+            <div class="dilek-metin">2027’den tek dileğim, umarım bu yıl seninle buluşabiliriz.</div>
         </div>
 
         <button type="button" class="ikincil-buton" id="btnAnaMenu">Ana Menüye Dön</button>
@@ -997,16 +1181,22 @@
             var TEST_MODU_DILEK_ACIK = false;
 
             var ANILAR = [
-                { foto: '1.jpg', tarih: '26 Haziran 2025', not: 'ilk çıkma teklifim :)', egim: '-1.5deg', kaydirX: '-4px' },
-                { foto: '2.jpg', tarih: '26 Temmuz 2025', not: '1. ay kutlama mesajın , hala özlüyorum', egim: '1.8deg', kaydirX: '5px' },
-                { foto: '3.jpg', tarih: '5 Şubat 2026', not: 'doğum günümü kutladığın mesaj , hayatımda aldığım en güzel mesajlardan biri , daha iyileride senden gelmişti zaten', egim: '-1.2deg', kaydirX: '3px' },
-                { foto: '4.jpg', tarih: '14 Şubat 2026', not: 'sevgililer gününde de unutmadın bizi aşkım', egim: '1.4deg', kaydirX: '-5px' },
-                { foto: '5.jpg', tarih: '26 Haziran 2026', not: '1. yıl mesajın ama aramız o zamanlar birazcık kavgalıydı , biz yinede iyi tarafına bakalım hayatım', egim: '-1.8deg', kaydirX: '4px' }
+                { foto: '1.jpg', tarih: '26 Haziran 2025', not: 'İlk çıkma teklifim :)', egim: '-1.5deg', kaydirX: '-4px' },
+                { foto: '2.jpg', tarih: '26 Temmuz 2025', not: '1. ay kutlama mesajın, hâlâ özlüyorum.', egim: '1.8deg', kaydirX: '5px' },
+                { foto: '3.jpg', tarih: '5 Şubat 2026', not: 'Doğum günümü kutladığın mesaj, hayatımda aldığım en güzel mesajlardan biri. Daha iyileri de senden gelmişti zaten.', egim: '-1.2deg', kaydirX: '3px' },
+                { foto: '4.jpg', tarih: '14 Şubat 2026', not: 'Sevgililer Günü’nde de unutmadın bizi aşkım.', egim: '1.4deg', kaydirX: '-5px' },
+                { foto: '5.jpg', tarih: '26 Haziran 2026', not: '1. yıl mesajın, ama aramız o zamanlar birazcık kavgalıydı. Biz yine de iyi tarafına bakalım hayatım.', egim: '-1.8deg', kaydirX: '4px' }
             ];
 
+            // Fotoğrafları önceden yükle (geçişlerde bekleme olmasın)
+            ANILAR.forEach(function (a) { var img = new Image(); img.src = a.foto; });
+
+            var GECMISE_ALINMAZ = ['ekran-kurulum', 'ekran-intro', 'ekran-giris', 'ekran-sifre'];
+            var gecmis = [];
             var aktifAniIndeksi = 0;
             var molaGosterildi = false;
             var gecisKilidi = false;
+            var aniKilidi = false;
             var gecisZamanlayici = null;
             var introZamanlayici = null;
             var opucukSayisi = 0;
@@ -1040,7 +1230,7 @@
                     yanlisMesaj: 'O güzel doğum günü mesajın 5 Şubat 2026’daydı.'
                 },
                 {
-                    soru: 'Sevgililer Günü’nde beni hangi tarihte unutmamıştın?',
+                    soru: 'Sevgililer Günü’nde beni unutmadığın tarih hangisiydi?',
                     ipucu: 'Şubat ayındaki güzel anılarımızdan biri...',
                     secenekler: ['5 Şubat 2026', '14 Şubat 2026', '26 Temmuz 2025', '26 Haziran 2025'],
                     dogru: 1,
@@ -1056,6 +1246,10 @@
                     yanlisMesaj: 'Birinci yıl mesajın 26 Haziran 2026’daydı.'
                 }
             ];
+
+            function azHareketMi() {
+                return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+            }
 
             function testiBaslat() {
                 testSoruIndeksi = 0;
@@ -1158,7 +1352,7 @@
                 var anaMetin = document.getElementById('tarihAnaMetin');
                 var altMetin = document.getElementById('tarihAltMetin');
                 if (anaMetin) anaMetin.textContent = 'Tam olarak ' + parcalar.join(' ') + ' oldu';
-                if (altMetin) altMetin.textContent = toplamGun + " gün • 26 Haziran 2025'ten bu yana";
+                if (altMetin) altMetin.textContent = toplamGun + ' gün • 26 Haziran 2025’ten bu yana';
             }
 
             function ikiBasamak(n) {
@@ -1210,7 +1404,8 @@
                 if (dilekKutu) dilekKutu.classList.add('acik');
             }
 
-            function aniKartiniGoster(indeks) {
+            /* ===== ANILAR ===== */
+            function aniKartiniGoster(indeks, donusumuAtla) {
                 var ani = ANILAR[indeks];
                 if (!ani) return;
                 var kartEl = document.getElementById('aniKart');
@@ -1220,7 +1415,11 @@
                 var sayacEl = document.getElementById('aniSayac');
                 var ileriButon = document.getElementById('aniIleriButon');
 
-                if (kartEl) kartEl.style.transform = 'translateX(' + ani.kaydirX + ') rotate(' + ani.egim + ')';
+                if (kartEl && !donusumuAtla) {
+                    kartEl.style.transition = '';
+                    kartEl.style.opacity = '';
+                    kartEl.style.transform = 'translateX(' + ani.kaydirX + ') rotate(' + ani.egim + ')';
+                }
                 if (fotoEl) { fotoEl.src = ani.foto; fotoEl.alt = ani.tarih + ' fotoğrafı'; }
                 if (tarihEl) tarihEl.textContent = ani.tarih;
                 if (notEl) notEl.textContent = ani.not;
@@ -1228,24 +1427,99 @@
                 if (ileriButon) ileriButon.textContent = indeks === ANILAR.length - 1 ? 'DEVAM' : 'SONRAKİ';
             }
 
+            // yon: 1 = ileri (sola kayar), -1 = geri (sağa kayar)
+            function aniGit(yeniIndeks, yon) {
+                if (aniKilidi || !ANILAR[yeniIndeks]) return;
+                var kart = document.getElementById('aniKart');
+                if (!kart || azHareketMi()) {
+                    aktifAniIndeksi = yeniIndeks;
+                    aniKartiniGoster(yeniIndeks);
+                    geriButonunuGuncelle();
+                    return;
+                }
+                aniKilidi = true;
+                kart.style.transition = 'transform .22s ease, opacity .22s ease';
+                kart.style.opacity = '0';
+                kart.style.transform = 'translateX(' + (-yon * 46) + 'px) rotate(' + (-yon * 5) + 'deg)';
+
+                setTimeout(function () {
+                    aktifAniIndeksi = yeniIndeks;
+                    var ani = ANILAR[yeniIndeks];
+                    aniKartiniGoster(yeniIndeks, true);
+                    kart.style.transition = 'none';
+                    kart.style.transform = 'translateX(' + (yon * 46) + 'px) rotate(' + (yon * 5) + 'deg)';
+                    void kart.offsetWidth;
+                    kart.style.transition = 'transform .32s ease, opacity .32s ease';
+                    kart.style.opacity = '1';
+                    kart.style.transform = 'translateX(' + ani.kaydirX + ') rotate(' + ani.egim + ')';
+                    geriButonunuGuncelle();
+                    setTimeout(function () {
+                        kart.style.transition = '';
+                        aniKilidi = false;
+                    }, 340);
+                }, 230);
+            }
+
             function molaEkraniniSifirla() {
                 opucukSayisi = 0;
                 var simge = document.getElementById('opucukSimge');
                 var durum = document.getElementById('opucukDurum');
                 if (simge) simge.classList.remove('dokunuldu');
-                if (durum) durum.textContent = 'Öpücüğüne dokunup incele';
+                if (durum) durum.textContent = 'Öpücüğüne dokun';
             }
 
-            function ekranDegistir(hedefEkranId, sahneArasiKullan, sonraCalis) {
+            /* ===== EKRAN GEÇİŞİ + GERİ ===== */
+            function aktifEkranId() {
+                var a = document.querySelector('.ekran.aktif');
+                return a ? a.id : '';
+            }
+
+            function geriButonunuGuncelle() {
+                var buton = document.getElementById('btnGeri');
+                if (!buton) return;
+                var goster = gecmis.length > 0 || (aktifEkranId() === 'ekran-anilar' && aktifAniIndeksi > 0);
+                buton.hidden = !goster;
+            }
+
+            function geriGit() {
+                if (gecisKilidi || aniKilidi) return;
+                if (aktifEkranId() === 'ekran-anilar' && aktifAniIndeksi > 0) {
+                    aniGit(aktifAniIndeksi - 1, -1);
+                    return;
+                }
+                if (gecmis.length) {
+                    var onceki = gecmis.pop();
+                    ekranDegistir(onceki, true, null, { gecmisEkle: false });
+                }
+            }
+
+            function ekranDegistir(hedefEkranId, sahneArasiKullan, sonraCalis, secenek) {
+                secenek = secenek || {};
+                if (gecisKilidi && sahneArasiKullan) return;
+
                 function uygula() {
+                    var mevcutId = aktifEkranId();
+
+                    if (hedefEkranId === 'ekran-giris' || hedefEkranId === 'ekran-tarih') {
+                        gecmis = [];
+                    } else if (secenek.gecmisEkle !== false && mevcutId && GECMISE_ALINMAZ.indexOf(mevcutId) === -1 && mevcutId !== hedefEkranId) {
+                        gecmis.push(mevcutId);
+                    }
+
                     if (hedefEkranId === 'ekran-tarih') {
                         birliktelikSuresiniGuncelle();
                     } else if (hedefEkranId.indexOf('ekran-mektup-') === 0) {
                         var mektupNo = hedefEkranId.slice(-1);
                         var mektupIcerik = document.getElementById('mektupIcerik' + mektupNo);
                         var mektupButon = document.getElementById('mektupButon' + mektupNo);
+                        var mektupEkran = document.getElementById(hedefEkranId);
+                        var mektupKutu = mektupEkran ? mektupEkran.querySelector('.mektup-kutu') : null;
                         if (mektupIcerik) mektupIcerik.classList.remove('acik');
-                        if (mektupButon) mektupButon.textContent = 'ZARFI AÇ';
+                        if (mektupKutu) mektupKutu.classList.remove('acildi');
+                        if (mektupButon) {
+                            mektupButon.textContent = 'ZARFI AÇ';
+                            mektupButon.classList.remove('bekliyor');
+                        }
                     } else if (hedefEkranId === 'ekran-gerisayim') {
                         geriSayimiGuncelle();
                     }
@@ -1258,6 +1532,7 @@
                     var hedef = document.getElementById(hedefEkranId) || document.getElementById('ekran-giris');
                     if (hedef) hedef.classList.add('aktif');
 
+                    geriButonunuGuncelle();
                     if (typeof sonraCalis === 'function') sonraCalis();
                 }
 
@@ -1288,6 +1563,7 @@
                 introZamanlayici = setTimeout(function () {
                     var aktifIntro = document.getElementById('ekran-intro');
                     if (aktifIntro && aktifIntro.classList.contains('aktif')) {
+                        gecisKilidi = false;
                         ekranDegistir('ekran-giris', true);
                     }
                 }, 2400);
@@ -1299,7 +1575,8 @@
             }
 
             function uygulamaModunuKontrolEt() {
-                if (standaloneModdaMi()) {
+                // Bilgisayarda test için adresin sonuna ?test ekleyebilirsin (örn. index.html?test)
+                if (standaloneModdaMi() || /[?&]test(=|&|$)/.test(window.location.search)) {
                     introAkisiniBaslat(false);
                 } else {
                     ekranDegistir('ekran-kurulum', false);
@@ -1324,6 +1601,10 @@
 
             function olaylariBagla() {
                 karEfektiniBaslat();
+
+                var btnGeri = document.getElementById('btnGeri');
+                if (btnGeri) btnGeri.addEventListener('click', geriGit);
+
                 var btnBasla = document.getElementById('btnBasla');
                 if (btnBasla) {
                     btnBasla.addEventListener('click', function () {
@@ -1364,6 +1645,7 @@
                 }
 
                 function aniIlerle() {
+                    if (gecisKilidi || aniKilidi) return;
                     if (!molaGosterildi && aktifAniIndeksi === 1) {
                         molaGosterildi = true;
                         molaEkraniniSifirla();
@@ -1371,8 +1653,7 @@
                         return;
                     }
                     if (aktifAniIndeksi < ANILAR.length - 1) {
-                        aktifAniIndeksi += 1;
-                        aniKartiniGoster(aktifAniIndeksi);
+                        aniGit(aktifAniIndeksi + 1, 1);
                     } else {
                         ekranDegistir('ekran-mektup-2', true);
                     }
@@ -1419,7 +1700,7 @@
                         if (durum) {
                             durum.textContent = opucukSayisi === 1
                                 ? 'Öpücük kabul edildi :)'
-                                : (opucukSayisi === 2 ? 'Bir tane daha aldın, tamamdır' : opucukSayisi + ' öpücük oldu, yetmez mi?');
+                                : (opucukSayisi === 2 ? 'Bir tane daha aldın, tamamdır.' : opucukSayisi + ' öpücük oldu, yetmez mi?');
                         }
                     });
                 }
@@ -1427,15 +1708,19 @@
                 var btnMolaDevam = document.getElementById('btnMolaDevam');
                 if (btnMolaDevam) {
                     btnMolaDevam.addEventListener('click', function () {
+                        if (gecisKilidi) return;
                         aktifAniIndeksi = MOLA_SONRASI_INDEKS;
                         aniKartiniGoster(aktifAniIndeksi);
-                        ekranDegistir('ekran-anilar', true);
+                        // Mola ekranına "geri" ile dönülmesin: anılar ekranı geçmişten çıkarılır
+                        if (gecmis.length && gecmis[gecmis.length - 1] === 'ekran-anilar') gecmis.pop();
+                        ekranDegistir('ekran-anilar', true, null, { gecmisEkle: false });
                     });
                 }
 
                 var btnTesteGec = document.getElementById('btnTesteGec');
                 if (btnTesteGec) {
                     btnTesteGec.addEventListener('click', function () {
+                        if (gecisKilidi) return;
                         testiBaslat();
                         ekranDegistir('ekran-test', true);
                     });
@@ -1461,13 +1746,23 @@
                     });
                 }
 
+                // Zarf: ilk dokunuşta kapak açılır, mektup görünür; ikinci dokunuşta ilerler.
+                // Animasyon bitmeden ikinci dokunuş sayılmaz (çift dokunuşla atlanmaz).
                 function mektupAcVeIlerle(numara, sonrakiEkran) {
                     var icerik = document.getElementById('mektupIcerik' + numara);
                     var buton = document.getElementById('mektupButon' + numara);
-                    if (!icerik || !buton) return;
+                    var ekran = document.getElementById('ekran-mektup-' + numara);
+                    var kutu = ekran ? ekran.querySelector('.mektup-kutu') : null;
+                    if (!icerik || !buton || gecisKilidi) return;
+                    if (buton.classList.contains('bekliyor')) return;
+
                     if (!icerik.classList.contains('acik')) {
                         icerik.classList.add('acik');
+                        if (kutu) kutu.classList.add('acildi');
                         buton.textContent = numara === 1 ? 'ANILARA GEÇ' : (numara === 2 ? 'DEVAM ET' : 'GERİ SAYIMA GEÇ');
+                        var bekleme = azHareketMi() ? 300 : (numara === 1 ? 1500 : 2500);
+                        buton.classList.add('bekliyor');
+                        setTimeout(function () { buton.classList.remove('bekliyor'); }, bekleme);
                     } else {
                         ekranDegistir(sonrakiEkran, true);
                     }
